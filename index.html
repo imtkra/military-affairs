@@ -133,6 +133,34 @@
 </head>
 
 <body>
+<div id="lock-screen" style="position:fixed;inset:0;background:#0f172a;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:99999;font-family:sans-serif;direction:rtl;">
+  <h2 style="margin-bottom:16px;">الرجاء إدخال كلمة المرور للدخول</h2>
+  <input type="password" id="site-pass" placeholder="كلمة المرور" style="padding:10px 14px;font-size:16px;border-radius:6px;border:none;margin-bottom:12px;text-align:center;" />
+  <button onclick="checkPass()" style="padding:10px 24px;font-size:16px;border-radius:6px;border:none;background:#2563eb;color:#fff;cursor:pointer;">دخول</button>
+  <p id="pass-error" style="color:#f87171;margin-top:10px;display:none;">كلمة المرور غير صحيحة</p>
+</div>
+
+<script>
+  const CORRECT_PASS = "RealityMT.2(FA)(mtkra)$$##@@!!!!@@##$$%%^^&&(mbs)";
+
+  if (sessionStorage.getItem("unlocked") === "true") {
+    document.getElementById("lock-screen").style.display = "none";
+  }
+
+  function checkPass() {
+    const input = document.getElementById("site-pass").value;
+    if (input === CORRECT_PASS) {
+      sessionStorage.setItem("unlocked", "true");
+      document.getElementById("lock-screen").style.display = "none";
+    } else {
+      document.getElementById("pass-error").style.display = "block";
+    }
+  }
+
+  document.getElementById("site-pass").addEventListener("keypress", function (e) {
+    if (e.key === "Enter") checkPass();
+  });
+</script>
 
 <div class="container">
   <h1>الشرطة العسكرية</h1>
