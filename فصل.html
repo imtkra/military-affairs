@@ -1,237 +1,325 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>برقية فصل (جندي - جندي أول)</title>
-<link rel="icon" type="image/png" href="https://i.postimg.cc/28B0910P/snapedit-1754626983902.png">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>تحويل ملف تحقيق إلى قرار حكم</title>
 <style>
+  :root {
+    --bg: #0b132b;
+    --card: #1c2541;
+    --input-bg: #2a3a5e;
+    --accent: #5bc0be;
+    --accent-hover: #6fffe9;
+    --text: #ffffff;
+    --muted: #9aa8c7;
+  }
+
+  * {
+    box-sizing: border-box;
+    font-family: "Tajawal", Tahoma, Arial, sans-serif;
+  }
+
   body {
-    background-color: #0b132b;
-    color: #fff;
-    font-family: "Cairo", sans-serif;
+    margin: 0;
+    background: radial-gradient(circle at top, #16213e 0%, var(--bg) 70%);
+    color: var(--text);
+    min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
-    margin: 0;
-    position: relative;
-    overflow: hidden;
-    min-height: 100vh !important;
-    overflow-y: auto !important;
+    padding: 20px;
   }
 
-  body::before {
-    content: "";
-    position: fixed;
-    top: 0%;
-    left: -4%;
+  .wrap {
     width: 100%;
-    height: 100%;
-    background: url(https://i.postimg.cc/2585wyj6/Chat-GPT-Image-21-2026-11-00-56.png) no-repeat;
-    background-size: 50%;
-    background-position: left top;
-    opacity: 0.08;
-    z-index: 0;
+    max-width: 560px;
+    background: rgba(28, 37, 65, 0.92);
+    border: 1px solid rgba(91, 192, 190, 0.18);
+    border-radius: 18px;
+    padding: 26px 22px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(8px);
   }
 
-  body::after {
-    content: "";
-    position: fixed;
-    top: 11%;
-    right: -4%;
-    width: 100%;
-    height: 100%;
-    background: url(https://i.postimg.cc/FKJBwgHW/Chat-GPT-Image-21-2026-08-52-13.png) no-repeat;
-    background-size: 50%;
-    background-position: right top;
-    opacity: 0.08;
-    z-index: 0;
-  }
-
-  .container {
-    background: #1c2541;
-    padding: 40px;
-    border-radius: 20px;
-    box-shadow: 0 0 15px rgba(255,255,255,0.1);
-    width: 380px;
-    position: relative;
-    z-index: 1;
-    max-height: 90vh;
-    overflow-y: auto;
-    opacity: 0;
-    transform: translateY(20px);
-    animation: fadeIn 0.9s ease forwards;
-  }
-
-  @keyframes fadeIn {
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  h2 {
-    color: #5bc0be;
+  .title {
     text-align: center;
-    margin-bottom: 20px;
+    color: var(--accent);
+    font-weight: 800;
+    font-size: 22px;
+    margin-bottom: 6px;
+  }
+
+  .subtitle {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 22px;
   }
 
   label {
-    display: block;
-    margin-top: 15px;
-    font-weight: bold;
-    text-align: right;
-  }
-
-  input, select {
-    width: 100%;
-    box-sizing: border-box;
-    margin-top: 5px;
-    padding: 10px;
-    border-radius: 10px;
-    border: 2px solid transparent;
-    background: #3a506b;
-    color: white;
-    font-family: "Cairo", sans-serif;
-    text-align: center;
-    transition: 0.3s ease;
-  }
-
-  input:focus, select:focus {
-    outline: none;
-    border-color: #5bc0be;
-    box-shadow: 0 0 10px #5bc0be80;
-  }
-
-  .buttons {
     display: flex;
-    flex-direction: column;
+    justify-content: space-between;
     align-items: center;
-    gap: 12px;
-    margin-top: 25px;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #e6eefc;
   }
 
-  button {
-    width: 100%;
-    background: #5bc0be;
-    color: #000;
+  .clear-btn {
+    background: transparent;
     border: none;
-    padding: 10px;
-    border-radius: 10px;
-    font-size: 16px;
+    color: var(--muted);
+    font-size: 12px;
     cursor: pointer;
-    transition: 0.3s ease;
+    padding: 2px 6px;
+    flex: unset;
+    font-weight: normal;
   }
-
-  button:hover {
-    background: #a1dfd5;
-    transform: scale(1.03);
+  .clear-btn:hover {
+    color: #ff6b6b;
   }
 
   textarea {
+    width: 100%;
+    height: 190px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 14px;
+    line-height: 1.7;
+    outline: none;
+    resize: none;
+    background: var(--input-bg);
+    color: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  textarea::placeholder {
+    color: #8fa1c4;
+  }
+
+  textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(91, 192, 190, 0.2);
+  }
+
+  .actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  button.main-btn {
+    width: 100%;
+    border: none;
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    background: var(--accent);
+    color: #062524;
+    transition: transform 0.12s, background 0.2s;
+  }
+
+  button.main-btn:hover {
+    background: var(--accent-hover);
+  }
+
+  button.main-btn:active {
+    transform: scale(0.98);
+  }
+
+  button.sec-btn {
+    width: 100%;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    background: rgba(11, 19, 43, 0.55);
+    color: #d9e4f8;
+    transition: background 0.2s;
+  }
+
+  button.sec-btn:hover {
+    background: rgba(11, 19, 43, 0.9);
+  }
+
+  .preview-box {
     display: none;
+    margin-top: 14px;
+    background: #0b132b;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 14px;
   }
 
-  ::-webkit-scrollbar {
-    width: 10px;
-  }
-  ::-webkit-scrollbar-track {
-    background: #1c2541;
-    border-radius: 10px;
-  }
-  ::-webkit-scrollbar-thumb {
-    background: #5bc0be;
-    border-radius: 10px;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: #a1dfd5;
+  .preview-box.open {
+    display: block;
   }
 
-  @media (max-width: 768px) {
-    body::before, body::after { display: none; }
-    .container {
-      width: 90%;
-      padding: 25px;
-    }
-    ::-webkit-scrollbar { display: none; }
+  pre {
+    margin: 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-size: 13px;
+    line-height: 1.8;
+    color: #e6eefc;
+    max-height: 260px;
+    overflow-y: auto;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #10b981;
+    color: #042419;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 800;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s ease;
+    z-index: 999;
+  }
+
+  .toast.error {
+    background: #ef4444;
+    color: #fff;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
   }
 </style>
 </head>
 <body>
 
-<div class="container">
-  <h2>برقية فصل (جندي - جندي أول)</h2>
+<div class="wrap">
+  <div class="title">حكم عسكري ( تحويل ملف تحقيق )</div>
+  <div class="subtitle">الصق ملف التحقيق واضغط نسخ لتجهيز قرار الحكم فوراً</div>
 
-  <label>الرتبة:</label>
-  <select id="rank">
-    <option value="جندي">جندي</option>
-    <option value="جندي أول">جندي أول</option>
-  </select>
+  <label for="input">
+    <span>ملف التحقيق:</span>
+    <button type="button" class="clear-btn" onclick="clearInput()">مسح النص</button>
+  </label>
+  <textarea id="input" placeholder="الصق نص ملف التحقيق هنا..."></textarea>
 
-  <label>ايدي العسكري:</label>
-  <input type="text" id="soldierId" placeholder="مثال : 713958915850633307">
-
-  <label>اسم العسكري:</label>
-  <input type="text" id="soldierName" placeholder="مثال : زياد الحربي">
-
-  <label>كود العسكري:</label>
-  <input type="text" id="soldierCode" placeholder="مثال : 674">
-
-  <div class="buttons">
-    <button onclick="copyBanner()">📋 نسخ البانر</button>
-    <button onclick="generateMessage()">📜 نسخ البرقية</button>
+  <div class="actions">
+    <button type="button" class="main-btn" onclick="copyOut()">📋 نسخ قرار الحكم</button>
+    <button type="button" class="sec-btn" onclick="togglePreview()">👁️ معاينة القرار قبل النسخ</button>
   </div>
 
-  <textarea id="output" readonly></textarea>
+  <div class="preview-box" id="previewBox">
+    <pre id="output"></pre>
+  </div>
 </div>
 
+<div class="toast" id="toast"></div>
+
 <script>
-function getRankMention(rank) {
-  const ranks = {
-    "جندي": "استقالة برتبة جندي",
-    "جندي أول": "استقالة برتبة جندي أول"
+let toastTimer;
+
+function showToast(msg, isError = false) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.className = "toast show" + (isError ? " error" : "");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    t.className = "toast";
+  }, 2400);
+}
+
+function buildDecision() {
+  const raw = (document.getElementById("input").value || "").replace(/\r/g, "");
+  const out = document.getElementById("output");
+
+  const lines = raw.split("\n").map(l => l.trim());
+  const normLines = lines.map(l => l.replace(/^\*+\s*/, "").replace(/\s*\*+$/, "").trim());
+
+  const getField = (labels) => {
+    const labelAlt = labels.map(s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
+    const re = new RegExp("^\\s*(?:" + labelAlt + ")\\s*[:：]\\s*(.+?)\\s*$", "i");
+    for (const l of normLines) {
+      const m = l.match(re);
+      if (m && m[1]) return m[1].replace(/^\*+\s*|\s*\*+$/g, "").trim();
+    }
+    return "";
   };
-  return ranks[rank] || "";
-}
 
-function copyBanner() {
-  navigator.clipboard.writeText("https://cdn.discordapp.com/attachments/1492395437104037979/1514036735829479424/35ad094ea649a541.gif");
-}
+  // قبل التعديل:
+  // const getFileNo = () => {
+  //   const re = /فتح\s*ملف\s*تحقيق\s*رقم\s*[:：]\s*(\d+)/i;
+  //   for (const l of normLines) {
+  //     const m = l.match(re);
+  //     if (m && m[1]) return m[1].trim();
+  //   }
+  //   return "";
+  // };
 
-function generateMessage() {
-  const id = document.getElementById("soldierId").value || "xxxxxx";
-  const name = document.getElementById("soldierName").value || "الاسم غير محدد";
-  const code = document.getElementById("soldierCode").value || "000";
-  const rank = document.getElementById("rank").value;
-  const reason = getRankMention(rank);
+  // بعد التعديل:
+  const getFileNo = () => {
+    const re = /فتح\s*ملف\s*تحقيق\s*رقم\s*[:：]\s*(?:\*+\s*)?(\d+)/i;
+    for (const l of normLines) {
+      const m = l.match(re);
+      if (m && m[1]) return m[1].trim();
+    }
 
-  const msg = `**﷽**
+    for (const l of normLines) {
+      if (/ملف\s*تحقيق/.test(l)) {
+        const m = l.match(/(\d{3,})/);
+        if (m) return m[1];
+      }
+    }
+
+    const cleanText = raw.replace(/<@!?\d+>/g, " ").replace(/<@&\d+>/g, " ");
+    const fallbackNum = cleanText.match(/\b(\d{3,})\b/);
+    return fallbackNum ? fallbackNum[1] : "";
+  };
+
+  const fileNo   = getFileNo() || "0000";
+  const accused  = getField(["على العسكري المذكور", "على العسكري المذكور أدناه"]) || "<@xxxxxx>";
+  const reason   = getField(["التهمة الموجهة اليه", "التهمة الموجهة إليه", "التهمة"]) || "غير محدد";
+  const judgment = getField(["الحكم الأنسب", "الحكم"]) || "غير محدد";
+
+  const decision =
+`**﷽**
 
 **  قرار حكم صادر من :**
 
-<@&1071933312588857395> 
+<@&1071933312588857395>  
 
-** على العسكري المذكور أدناه :**  
+**وبناء على ماورد في ملف التحقيق ${fileNo}  **
 
-<@${id}>       
+** على العسكري المذكور أدناه :**
 
-**[P-${code}] ${name}**
+${accused}
 
-** وبعد ماتم مناقشته مع المجلس العسكري والقُضاه فقد تقرر على المُدين اعلاه بالحكم :**
-
+ ** وبعد ماتم مناقشته مع المجلس العسكري والقُضاه فقد تقرر على المُدين اعلاه بالحكم**
+ 
 **الحكم :**
 
-**\`فصل من السلك العسكري + منع توظيف 14 يوم + غرامة مليون\`**
-
+** \`${judgment}\`  **
+ 
 **السبب :**
 
-**\`${reason}\` ** 
+** \`${reason}\`  **
 
-**ترسل نسخة لـ** <@&1071933319362654329>  
+**ترسل نسخة لـ** <@&1071933319362654329> 
 
-**رئاسة الشرطة العسكرية ** 
+**رئاسة الشرطة العسكرية  ** 
 
-<@775653582779318283> 
-
-<@1265729094902087783>  
+<@715012981171159060>        
 
 <@&1071933293865480192> 
 
@@ -241,10 +329,59 @@ function generateMessage() {
 
 <@697432773639536661>`;
 
-  navigator.clipboard.writeText(msg);
+  out.textContent = decision;
+  return decision;
+}
+
+function copyOut() {
+  const raw = (document.getElementById("input").value || "").trim();
+  if (!raw) {
+    showToast("الصق ملف التحقيق أولاً!", true);
+    return;
+  }
+
+  const finalText = buildDecision();
+
+  const fallback = () => {
+    const ta = document.createElement("textarea");
+    ta.value = finalText;
+    ta.style.position = "fixed";
+    ta.style.top = "-9999px";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try {
+      document.execCommand("copy");
+      showToast("تم نسخ قرار الحكم بنجاح ✅");
+    } catch {
+      showToast("تعذر النسخ، افتح المعاينة وانسخ يدوياً", true);
+    }
+    document.body.removeChild(ta);
+  };
+
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(finalText).then(
+      () => showToast("تم نسخ قرار الحكم بنجاح ✅"),
+      () => fallback()
+    );
+  } else {
+    fallback();
+  }
+}
+
+function togglePreview() {
+  const box = document.getElementById("previewBox");
+  buildDecision();
+  box.classList.toggle("open");
+}
+
+function clearInput() {
+  document.getElementById("input").value = "";
+  document.getElementById("output").textContent = "";
+  document.getElementById("previewBox").classList.remove("open");
 }
 </script>
 
 </body>
 </html>
-
