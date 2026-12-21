@@ -5,91 +5,628 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>ملف تحقيق</title>
 <link rel="icon" type="image/png" href="https://i.postimg.cc/28B0910P/snapedit-1754626983902.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&display=swap" rel="stylesheet">
+
 <style>
-  :root { --bg-dark:#07080c; --gold:#d4af37; --gold-bright:#f3d26b; --gold-soft:rgba(212,175,55,0.16); --border-gold:rgba(212,175,55,0.34); --text-main:#f8f6f0; }
-  * { box-sizing:border-box; }
-  body { margin:0; min-height:100vh; padding:20px; display:flex; justify-content:center; align-items:center; font-family:"Cairo",Tahoma,Arial,sans-serif; color:var(--text-main); background:radial-gradient(circle at 50% 0%,rgba(212,175,55,0.14),transparent 55%),linear-gradient(180deg,#050609 0%,var(--bg-dark) 100%); }
-  .container { width:420px; max-width:100%; max-height:92vh; overflow-y:auto; padding:32px 24px; border-radius:22px; border:1px solid var(--border-gold); background:linear-gradient(165deg,rgba(20,24,36,0.96),rgba(11,13,20,0.98)); }
-  .badge { display:block; width:fit-content; margin:0 auto 10px; padding:4px 12px; border-radius:999px; background:var(--gold-soft); border:1px solid var(--border-gold); color:var(--gold-bright); font-size:12px; font-weight:700; }
-  h2 { margin:0 0 18px; text-align:center; color:var(--gold-bright); font-size:24px; font-weight:800; }
-  label { display:block; margin-top:12px; font-weight:700; font-size:14px; }
-  input, select { width:100%; margin-top:6px; padding:10px 12px; border-radius:11px; border:1px solid rgba(212,175,55,0.26); background:#0d1018; color:var(--text-main); font-family:inherit; text-align:center; }
-  .inline-fields { display:flex; gap:6px; align-items:center; }
-  .plus-sign { font-weight:800; color:var(--gold-bright); }
-  button { width:100%; margin-top:18px; padding:12px; border-radius:12px; border:1px solid rgba(255,236,179,0.45); background:linear-gradient(135deg,var(--gold),var(--gold-bright)); color:#090a0f; font-family:inherit; font-size:15px; font-weight:800; cursor:pointer; }
-  .toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(20px); background:linear-gradient(135deg,var(--gold),var(--gold-bright)); color:#090a0f; padding:11px 22px; border-radius:11px; font-weight:800; opacity:0; transition:0.25s; z-index:999; }
-  .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+  :root {
+    --bg-dark: #07080c;
+    --gold: #d4af37;
+    --gold-bright: #f3d26b;
+    --gold-soft: rgba(212, 175, 55, 0.16);
+    --border-gold: rgba(212, 175, 55, 0.34);
+    --text-main: #f8f6f0;
+    --text-muted: #b5ad96;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    background:
+      radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.14), transparent 55%),
+      linear-gradient(180deg, #050609 0%, var(--bg-dark) 100%);
+    color: var(--text-main);
+    font-family: "Cairo", Tahoma, Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    position: relative;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    top: 11%;
+    left: -4%;
+    width: 75%;
+    height: 100%;
+    background: url(https://i.postimg.cc/sgqktMqH/111.png) no-repeat;
+    background-size: 40%;
+    background-position: left top;
+    opacity: 0.06;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    top: 11%;
+    right: -4%;
+    width: 100%;
+    height: 100%;
+    background: url(https://i.postimg.cc/FKJBwgHW/Chat-GPT-Image-21-2026-08-52-13.png) no-repeat;
+    background-size: 50%;
+    background-position: right top;
+    opacity: 0.06;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    background: linear-gradient(165deg, rgba(20, 24, 36, 0.96), rgba(11, 13, 20, 0.98));
+    padding: 34px 26px;
+    border-radius: 22px;
+    border: 1px solid var(--border-gold);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), 0 0 28px rgba(212, 175, 55, 0.08);
+    width: 420px;
+    max-width: 100%;
+    position: relative;
+    z-index: 1;
+    max-height: 92vh;
+    overflow-y: auto;
+    opacity: 0;
+    transform: translateY(18px);
+    animation: fadeIn 0.75s ease forwards;
+  }
+
+  @keyframes fadeIn {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .badge {
+    display: block;
+    width: fit-content;
+    margin: 0 auto 10px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--gold-soft);
+    border: 1px solid var(--border-gold);
+    color: var(--gold-bright);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  h2 {
+    color: var(--gold-bright);
+    text-align: center;
+    margin: 0 0 20px;
+    font-size: 24px;
+    font-weight: 800;
+    text-shadow: 0 2px 14px rgba(212, 175, 55, 0.22);
+  }
+
+  label {
+    display: block;
+    margin-top: 14px;
+    font-weight: 700;
+    font-size: 14px;
+    color: #e6eefc;
+    text-align: right;
+  }
+
+  input, select {
+    width: 100%;
+    margin-top: 6px;
+    padding: 11px 12px;
+    border-radius: 11px;
+    border: 1px solid rgba(212, 175, 55, 0.26);
+    background: #0d1018;
+    color: var(--text-main);
+    font-family: "Cairo", sans-serif;
+    font-size: 14px;
+    text-align: center;
+    outline: none;
+    transition: 0.25s ease;
+  }
+
+  input::placeholder {
+    color: #8b8575;
+  }
+
+  input:focus, select:focus {
+    border-color: var(--gold-bright);
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.16);
+  }
+
+  .dropdown {
+    position: relative;
+  }
+
+  .suggestions {
+    display: none;
+    position: absolute;
+    top: 100%;
+    width: 100%;
+    background: #101420;
+    border-radius: 12px;
+    border: 1px solid var(--border-gold);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
+    margin-top: 6px;
+    max-height: 180px;
+    overflow-y: auto;
+    z-index: 20;
+  }
+
+  .suggestions.active {
+    display: block;
+  }
+
+  .group-title {
+    color: var(--gold-bright);
+    font-weight: 800;
+    font-size: 12px;
+    padding: 7px 12px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    background: rgba(212, 175, 55, 0.1);
+    text-align: right;
+  }
+
+  .suggestion {
+    padding: 9px 12px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.18s ease;
+    text-align: right;
+    color: var(--text-main);
+  }
+
+  .suggestion:hover {
+    background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+    color: #090a0f;
+    font-weight: 700;
+  }
+
+  .inline-fields {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .plus-sign {
+    font-weight: 800;
+    color: var(--gold-bright);
+    padding: 0 3px;
+    margin-top: 6px;
+  }
+
+  button {
+    width: 100%;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-bright) 100%);
+    color: #090a0f;
+    border: 1px solid rgba(255, 236, 179, 0.45);
+    padding: 12px;
+    border-radius: 12px;
+    font-family: "Cairo", sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    transition: 0.25s ease;
+    margin-top: 20px;
+  }
+
+  button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(212, 175, 55, 0.28);
+    filter: brightness(1.05);
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+    color: #090a0f;
+    padding: 11px 22px;
+    border-radius: 11px;
+    font-size: 14px;
+    font-weight: 800;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s ease;
+    z-index: 999;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: #0c0e15; border-radius: 10px; }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
+
+  @media (max-width: 768px) {
+    body::before, body::after { display: none; }
+  }
 </style>
 </head>
+
 <body>
+
 <div class="container">
   <div class="badge">الشرطة العسكرية • بوليتو</div>
   <h2>ملف تحقيق</h2>
 
   <label>رقم ملف التحقيق:</label>
   <input type="text" id="caseNumber" placeholder="أدخل رقم الملف">
+
   <label>ايدي المحقق:</label>
-  <input type="text" id="investigatorId">
+  <input type="text" id="investigatorId" placeholder="مثال : 1336482574851244092">
+
   <label>ايدي العسكري:</label>
-  <input type="text" id="soldierId">
+  <input type="text" id="soldierId" placeholder="مثال : 1428884804656562229">
+
   <label>العسكري:</label>
-  <select id="soldierType"><option value="فرد">فرد</option><option value="ضابط">ضابط</option></select>
+  <select id="soldierType">
+    <option value="فرد">فرد</option>
+    <option value="ضابط">ضابط</option>
+  </select>
+
   <label>التهمة الموجهة:</label>
-  <input type="text" id="accuseInput" list="accuseList" placeholder="اكتب أو اختر التهمة">
-  <datalist id="accuseList">
-    <option value="التهرب الوظيفي">
-    <option value="مخالفة قوانين الميدان بشكل عام">
-    <option value="عدم احترام ضابط">
-    <option value="إساءة للشرطة العسكرية بأي شكل">
-  </datalist>
+  <div class="dropdown">
+    <input type="text" id="accuseInput" placeholder="ابحث أو اكتب التهمة" autocomplete="off">
+    <div class="suggestions" id="suggestions"></div>
+  </div>
+
   <label>هل تم حضور الاستدعاء؟</label>
-  <select id="attend"><option value="نعم">نعم</option><option value="لا">لا</option></select>
+  <select id="attend">
+    <option value="نعم">نعم</option>
+    <option value="لا">لا</option>
+  </select>
+
   <label>هل سبق وحصل على إنذار وظيفي؟</label>
-  <select id="hasWarning"><option value="لا">لا</option><option value="نعم">نعم</option></select>
+  <select id="hasWarning">
+    <option value="لا">لا</option>
+    <option value="نعم">نعم</option>
+  </select>
+
   <label>الحكم الأنسب:</label>
   <div class="inline-fields">
-    <input type="text" id="warningType" placeholder="إنذار شفهي / وظيفي">
+    <input type="text" id="warningType" placeholder="إنذار شفهي / وظيفي" list="warningList">
+    <datalist id="warningList">
+      <option value="إنذار شفهي أول">
+      <option value="إنذار شفهي ثاني">
+      <option value="إنذار شفهي أخير">
+      <option value="إنذار وظيفي أول">
+      <option value="إنذار وظيفي ثاني">
+      <option value="إنذار وظيفي ثالث">
+      <option value="فصل من السلك العسكري + منع توظيف 14 يوم + غرامة مليون">
+    </datalist>
+
     <span class="plus-sign">+</span>
+
     <input type="text" id="fineValue" placeholder="القيمة" style="max-width:110px;">
-    <select id="fineUnit" style="max-width:110px;"><option value="ألف">ألف</option><option value="مليون">مليون</option></select>
+    <select id="fineUnit" style="max-width:110px;">
+      <option value="ألف">ألف</option>
+      <option value="مليون">مليون</option>
+    </select>
   </div>
+
   <label>دليل القضية:</label>
-  <select id="proof"><option value="ميداني">ميداني</option><option value="فيديو">فيديو</option><option value="صورة">صورة</option><option value="أمر">أمر</option></select>
+  <select id="proof">
+    <option value="ميداني">ميداني</option>
+    <option value="فيديو">فيديو</option>
+    <option value="صورة">صورة</option>
+    <option value="أمر">أمر</option>
+  </select>
+
   <button type="button" onclick="generateMessage()">📋 نسخ ملف التحقيق</button>
 </div>
+
 <div class="toast" id="toast"></div>
-<script src="mp-tracker.js"></script>
+
 <script>
-  window.mpTracker.mountHomeButton("index.html");
-  let toastTimer;
-  function showToast(msg){ const t=document.getElementById("toast"); t.textContent=msg; t.className="toast show"; clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.className="toast",2400); }
-  function generateMessage(){
-    const num=document.getElementById("caseNumber").value.trim();
-    const inv=document.getElementById("investigatorId").value.trim();
-    const sol=document.getElementById("soldierId").value.trim();
-    const acc=document.getElementById("accuseInput").value.trim() || "غير محدد";
-    const att=document.getElementById("attend").value;
-    const hasWarn=document.getElementById("hasWarning").value;
-    const proofType=document.getElementById("proof").value;
-    const type=document.getElementById("soldierType").value;
-    const warn=document.getElementById("warningType").value.trim();
-    const fineVal=document.getElementById("fineValue").value.trim();
-    const fineUnit=document.getElementById("fineUnit").value;
-    let delayText="";
-    if(warn.includes("وظيفي")){
-      if(type==="فرد"){ if(warn.includes("ثاني")) delayText=" + تأخير ترقية 7 أيام"; if(warn.includes("ثالث")) delayText=" + تأخير ترقية 14 يوم"; }
-      else { if(warn.includes("أول")) delayText=" + تأخير ترقية 7 أيام"; if(warn.includes("ثاني")) delayText=" + تأخير ترقية 14 يوم"; if(warn.includes("ثالث")) delayText=" + تأخير ترقية 21 يوم"; }
-    }
-    const parts=[]; if(warn) parts.push(warn); if(fineVal) parts.push(`غرامة ${fineVal} ${fineUnit}`); if(delayText) parts.push(delayText.replace(/^ \+ /,""));
-    const finalJudgment=parts.length?parts.join(" + "):"غير محدد";
-    const msg=`** الموضوع : فتح ملف تحقيق رقم : ${num}**\n\n** المحقق : <@${inv}> **  \n\n** على العسكري المذكور : <@${sol}> **\n\n** التهمة الموجهة اليه : ${acc} **\n\n** هل تم حضور الاستدعاء : ${att} **\n\n** اثناء التحقيق مع العسكري هل اتضح انه مذنب : نعم **\n\n** هل سبق وحصل العسكري على انذار وظيفي : ${hasWarn} **\n\n** الحكم الأنسب : ${finalJudgment} **\n\n** في الختام نرجو من مجلس القضاء العسكري النظر في القضية واعطاء الحكم المناسب **\n\n** دليل القضية : ${proofType} **`;
-    const onCopied=()=>{
-      const st=window.mpTracker.recordAction("file",num);
-      showToast(st.counted?"تم نسخ الملف وتسجيله ✅":"تم النسخ (نفس رقم الملف مُسجل مسبقاً)");
-    };
-    if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(msg).then(onCopied,()=>onCopied()); } else { onCopied(); }
+const STATS_KEY = "mp_copy_stats_v1";
+let toastTimer;
+
+const reasons = {
+  "بنود الدرجة الأولى": [
+    "استيقاف مروري أو التصدي للمجرمين بشكل خاطئ",
+    "مخالفة قوانين نقاط التفتيش",
+    "إبقاء المجرم في الدورية والتوجه لحالات أخرى",
+    "مخالفة قوانين الميدان بشكل عام",
+    "مخالفة قوانين المشتركة",
+    "عدم تسليم الممنوعات",
+    "عدم تغيير المسمى الميداني",
+    "مخالفة قوانين الغفوة",
+    "دخول الحرم العسكري بالمركبة الشخصية",
+    "التفاعل مع برقية رسمية",
+    "إعطاء مخالفات غير مستحقة",
+    "عدم مباشرة الميدان"
+  ],
+  "بنود الدرجة الثانية": [
+    "تخطي المراجع",
+    "التغيب عن الموجة",
+    "عدم التجاوب أو إهمال التوجيهات في الراديو",
+    "عدم الإلتزام بالعهدة العسكرية",
+    "الصعود للفرود بشكل مخالف",
+    "عدم الالتزام بالمظهر العسكري",
+    "عدم الالتزام بالأنظمة المرورية",
+    "وضع حواجز أو كشك بدون إذن",
+    "تكرار طلب رتبة عالية بلا مبرر",
+    "مخالفة قوانين تسجيل الدخول والخروج",
+    "استخدام المنشن بشكل خاطئ",
+    "التأخر عن الاصطفاف",
+    "رفع السلاح في غير الحالات الجنائية",
+    "عدم الإلتزام ببروتوكولات الراديو",
+    "سوء التعامل مع الحالات",
+    "عدم الالتزام بالقيافة العسكرية"
+  ],
+  "بنود الدرجة الثالثة": [
+    "عدم التقيد بقواعد المطاردات",
+    "مخالفة قوانين الإعتقال أو التعامل مع المتهمين",
+    "التهاون مع مجرم",
+    "الانسحاب قبل انتهاء الحالة",
+    "مخالفة قوانين التوجه إلى الحالات",
+    "مخالفة تعاميم أو قوانين إدارة الشيرف المحدثة",
+    "دخول موجّه الرقابة دون إذن أعلى رتبة في الميدان",
+    "التهرب من إستلام مهام مركز العمليات",
+    "مخالفة قوانين العمليات",
+    "التدخل في مهمات أو صلاحيات الغير بأي شكل من الأشكال",
+    "تسجيل دخول لمباشرة حالة ثم تسجيل خروجه",
+    "إضافة شروط هروب غير محددة ضمن التعميمات",
+    "إطلاق النار بطريقة غير نظامية",
+    "تحرير الرهائن بدون إذن أو الفشل في تحريرها",
+    "مخالفة قوانين المركبات",
+    "مخالفة قوانين السجن ",
+    "سجن غير صحيح",
+    "كشف هوية البحث الجنائي",
+    "الانسحاب من موقع التوجيه بدون إذن",
+    "عدم الإلتزام بضوابط التفاوض",
+    "عدم احترام مدرب الدورة",
+    "إعطاء أمر مخالف",
+    "استخدام التيزر بشكل مخالف",
+    "استعمال المركبة كسلاح",
+    "اسقاط أعزل",
+    "عدم احترام الأفراد فيما بينهم",
+    "مخالفة قوانين السجلات الجنائية",
+    "استعمال سلاح غير مخصص للحالة",
+    "عدم الالتزام بضوابط السيناريوهات",
+    "مخالفة قوانين الدورات",
+    "مخالفة قوانين الإجازة الداخلية",
+    "التهرب من التوجه إلى المنارة"
+  ],
+  "بنود الدرجة الرابعة": [
+    "العبث بالعهدة العسكرية",
+    "التقصير في العمل الإداري أو الميداني",
+    "عدم الالتزام بالزي العسكري المحدد لرتبتك",
+    "عدم الجدية أثناء الدوام كعسكري",
+    "استخدام السلطة بغير حق",
+    "إهمال الرتب العليا للميدان",
+    "الإساءة للشرطة العسكرية بأي شكل",
+    "حيازة سلاح غير مصرح له",
+    "تعاطي الممنوعات",
+    "عدم تقدير الحياة",
+    "مجادلة ضابط",
+    "مخالفة قوانين المصادرة سواء بالأخذ أو التخزين",
+    "التعامل مع حالة دون تصريح مباشر من مستلم الحالة",
+    "تخريب سيناريو"
+  ],
+  "بنود الدرجة الخامسة": [
+    "المناقشة أمام الأفراد",
+    "الكذب على المسؤولين",
+    "استخدام السلطة أو الوظيفة للمصلحة الشخصية",
+    "مخالفة أمر مباشر أو عدم الانصياع للأوامر",
+    "مباشرة الميدان دون كسر إجازة داخلية أو خارجية",
+    "التلفظ على مواطن أو الإساءة له بأي شكل",
+    "استعمال السنايبر بشكل غير نظامي",
+    "عدم احترام ضابط"
+  ],
+  "بنود الدرجة السادسة": [
+    "الترصد لزملائك بدافع الحقد",
+    "عدم احترام الرتب العليا",
+    "التخريب برتبة عسكرية",
+    "الإساءة لإدارة الشيرف داخل أو خارج الرول بلايي",
+    "تسريب معلومات أو نسخ جداول إدارة الشيرف",
+    "فساد عسكري",
+    "عدم تمثيل العسكري بصورة صحيحة"
+  ],
+  "بنود الدرجة السابعة": [
+    "عدم تنفيذ الجزاء الصادر بحقك",
+    "عدم التواجد لفترة طويلة",
+    "عدم الانصياع لأوامر القادة",
+    "التهرب الوظيفي",
+    "عدم تسديد الغرامات لأكثر من أسبوعين",
+    "التستر على أمر مخالف بأي شكل"
+  ],
+  "المخالفات الثابتة": [
+    "الاعتراض على حكم صحيح",
+    "عدم تسجيل الدخول في الخدمة",
+    "عدم الالتزام بنموذج الفصل أثناء السيناريو",
+    "اهمال المركبة",
+    "مخالفة قوانين رسائل إدارة الشيرف",
+    "التعرض للسجن الرقابي أثناء الإجازة",
+    "عدم مطابقة المسمى في فايف إم للأفراد",
+    "عدم مطابقة المسمى في فايف إم للضباط"
+  ]
+};
+
+function recordFileCopy() {
+  if (window.mpStats && typeof window.mpStats.increment === "function") {
+    window.mpStats.increment("file");
+    return;
   }
+  try {
+    const current = JSON.parse(localStorage.getItem(STATS_KEY) || "{}");
+    current.judgment = Number(current.judgment) || 0;
+    current.file = (Number(current.file) || 0) + 1;
+    current.report = Number(current.report) || 0;
+    localStorage.setItem(STATS_KEY, JSON.stringify(current));
+  } catch {
+    // تجاهل أي خطأ في التخزين المحلي
+  }
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.className = "toast show";
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    t.className = "toast";
+  }, 2200);
+}
+
+const accuseInput = document.getElementById("accuseInput");
+const suggestionsBox = document.getElementById("suggestions");
+
+accuseInput.addEventListener("focus", () => {
+  renderSuggestions("");
+  suggestionsBox.classList.add("active");
+});
+
+accuseInput.addEventListener("input", () => {
+  renderSuggestions(accuseInput.value.trim());
+});
+
+function renderSuggestions(q) {
+  suggestionsBox.innerHTML = "";
+  const query = (q || "").toLowerCase();
+  let found = false;
+
+  for (const group in reasons) {
+    const arr = reasons[group].filter(r => r.toLowerCase().includes(query));
+    if (arr.length) {
+      found = true;
+      const title = document.createElement("div");
+      title.className = "group-title";
+      title.textContent = group;
+      suggestionsBox.appendChild(title);
+
+      arr.forEach(text => {
+        const div = document.createElement("div");
+        div.className = "suggestion";
+        div.textContent = text;
+        div.onclick = () => selectAccuse(text);
+        suggestionsBox.appendChild(div);
+      });
+    }
+  }
+
+  suggestionsBox.classList.toggle("active", found);
+}
+
+function selectAccuse(text) {
+  accuseInput.value = text;
+  suggestionsBox.classList.remove("active");
+}
+
+document.addEventListener("click", (e) => {
+  if (!document.querySelector(".dropdown").contains(e.target)) {
+    suggestionsBox.classList.remove("active");
+  }
+});
+
+function copyFinal(text) {
+  const onSuccess = () => {
+    recordFileCopy();
+    showToast("تم نسخ ملف التحقيق ✅");
+  };
+
+  const fallback = () => {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.top = "-9999px";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try {
+      document.execCommand("copy");
+      onSuccess();
+    } catch {
+      showToast("تعذر النسخ، حاول مرة أخرى");
+    }
+    ta.remove();
+  };
+
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(onSuccess, fallback);
+  } else {
+    fallback();
+  }
+}
+
+function generateMessage() {
+  const num       = document.getElementById("caseNumber").value;
+  const inv       = document.getElementById("investigatorId").value;
+  const sol       = document.getElementById("soldierId").value;
+  const acc       = document.getElementById("accuseInput").value;
+  const att       = document.getElementById("attend").value;
+  const hasWarn   = document.getElementById("hasWarning").value;
+  const proofType = document.getElementById("proof").value;
+  const type      = document.getElementById("soldierType").value;
+
+  const warn      = document.getElementById("warningType").value.trim();
+  const fineVal   = document.getElementById("fineValue").value.trim();
+  const fineUnit  = document.getElementById("fineUnit").value;
+
+  let delayText = "";
+  if (warn.includes("وظيفي")) {
+    if (type === "فرد") {
+      if (warn.includes("ثاني")) delayText = " + تأخير ترقية 7 أيام";
+      if (warn.includes("ثالث")) delayText = " + تأخير ترقية 14 يوم";
+    } else {
+      if (warn.includes("أول"))  delayText = " + تأخير ترقية 7 أيام";
+      if (warn.includes("ثاني")) delayText = " + تأخير ترقية 14 يوم";
+      if (warn.includes("ثالث")) delayText = " + تأخير ترقية 21 يوم";
+    }
+  }
+
+  const parts = [];
+  if (warn) parts.push(warn);
+  if (fineVal) parts.push(`غرامة ${fineVal} ${fineUnit}`);
+  if (delayText) parts.push(delayText.replace(/^ \+ */, ""));
+
+  const finalJudgment = parts.length ? parts.join(" + ") : "غير محدد";
+
+  const msg =
+`** الموضوع : فتح ملف تحقيق رقم : ${num}**
+
+** المحقق : <@${inv}> **  
+
+** على العسكري المذكور : <@${sol}> **
+
+** التهمة الموجهة اليه : ${acc} **
+
+** هل تم حضور الاستدعاء : ${att} **
+
+** اثناء التحقيق مع العسكري هل اتضح انه مذنب : نعم **
+
+** هل سبق وحصل العسكري على انذار وظيفي : ${hasWarn} **
+
+** الحكم الأنسب : ${finalJudgment} **
+
+** في الختام نرجو من مجلس القضاء العسكري النظر في القضية واعطاء الحكم المناسب **
+
+** دليل القضية : ${proofType} **`;
+
+  copyFinal(msg);
+}
 </script>
+
 </body>
 </html>
