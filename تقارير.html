@@ -5,21 +5,40 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>تقرير الـشـرطــة الـعـسـكـريـة</title>
 <link rel="icon" type="image/png" href="https://i.postimg.cc/28B0910P/snapedit-1754626983902.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&display=swap" rel="stylesheet">
 
 <style>
+  :root {
+    --bg-dark: #07080c;
+    --gold: #d4af37;
+    --gold-bright: #f3d26b;
+    --gold-soft: rgba(212, 175, 55, 0.16);
+    --border-gold: rgba(212, 175, 55, 0.34);
+    --text-main: #f8f6f0;
+    --text-muted: #b5ad96;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
   body {
-    background-color: #0b132b;
-    color: #fff;
-    font-family: "Cairo", sans-serif;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.14), transparent 55%),
+      linear-gradient(180deg, #050609 0%, var(--bg-dark) 100%);
+    color: var(--text-main);
+    font-family: "Cairo", Tahoma, Arial, sans-serif;
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    min-height: 100vh;
     margin: 0;
+    padding: 20px;
     position: relative;
-    overflow: hidden;
-    min-height: 100vh !important;
-    overflow-y: auto !important;
+    overflow-x: hidden;
+    overflow-y: auto;
   }
 
   body::before {
@@ -32,7 +51,8 @@
     background: url(https://i.postimg.cc/sgqktMqH/111.png) no-repeat;
     background-size: 40%;
     background-position: left top;
-    opacity: 0.08;
+    opacity: 0.06;
+    pointer-events: none;
     z-index: 0;
   }
 
@@ -46,63 +66,90 @@
     background: url(https://i.postimg.cc/FKJBwgHW/Chat-GPT-Image-21-2026-08-52-13.png) no-repeat;
     background-size: 50%;
     background-position: right top;
-    opacity: 0.08;
+    opacity: 0.06;
+    pointer-events: none;
     z-index: 0;
   }
 
-
   .container {
-    background: #1c2541;
-    padding: 40px;
-    border-radius: 20px;
-    box-shadow: 0 0 15px rgba(255,255,255,0.1);
-    width: 380px;
+    background: linear-gradient(165deg, rgba(20, 24, 36, 0.96), rgba(11, 13, 20, 0.98));
+    padding: 34px 26px;
+    border-radius: 22px;
+    border: 1px solid var(--border-gold);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), 0 0 28px rgba(212, 175, 55, 0.08);
+    width: 420px;
+    max-width: 100%;
     position: relative;
     z-index: 1;
-    max-height: 90vh;
+    max-height: 92vh;
     overflow-y: auto;
     opacity: 0;
-    transform: translateY(20px);
-    animation: fadeIn 0.9s ease forwards;
+    transform: translateY(18px);
+    animation: fadeIn 0.75s ease forwards;
   }
 
   @keyframes fadeIn {
     to { opacity: 1; transform: translateY(0); }
   }
 
+  .badge {
+    display: block;
+    width: fit-content;
+    margin: 0 auto 10px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--gold-soft);
+    border: 1px solid var(--border-gold);
+    color: var(--gold-bright);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
   h2 {
-    color: #5bc0be;
+    color: var(--gold-bright);
     text-align: center;
-    margin-bottom: 20px;
+    margin: 0 0 20px;
+    font-size: 24px;
+    font-weight: 800;
+    text-shadow: 0 2px 14px rgba(212, 175, 55, 0.22);
   }
 
   label {
     display: block;
-    margin-top: 15px;
-    font-weight: bold;
+    margin-top: 14px;
+    font-weight: 700;
+    font-size: 14px;
+    color: #e6eefc;
     text-align: right;
   }
 
   input, select, textarea {
     width: 100%;
-    box-sizing: border-box;
-    margin-top: 5px;
-    padding: 10px;
-    border-radius: 10px;
-    border: 2px solid transparent;
-    background: #3a506b;
-    color: white;
+    margin-top: 6px;
+    padding: 11px 12px;
+    border-radius: 11px;
+    border: 1px solid rgba(212, 175, 55, 0.26);
+    background: #0d1018;
+    color: var(--text-main);
     font-family: "Cairo", sans-serif;
+    font-size: 14px;
     text-align: center;
-    transition: 0.3s ease;
+    outline: none;
+    transition: 0.25s ease;
   }
 
-  textarea { height: 70px; resize: none; }
+  textarea {
+    height: 76px;
+    resize: none;
+  }
+
+  input::placeholder, textarea::placeholder {
+    color: #8b8575;
+  }
 
   input:focus, select:focus, textarea:focus {
-    outline: none;
-    border-color: #5bc0be;
-    box-shadow: 0 0 10px #5bc0be80;
+    border-color: var(--gold-bright);
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.16);
   }
 
   .inline-fields {
@@ -111,40 +158,83 @@
     align-items: center;
   }
 
+  .double-buttons {
+    margin-top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
   button {
     width: 100%;
-    background: #5bc0be;
-    color: #000;
-    border: none;
-    padding: 10px;
-    border-radius: 10px;
-    font-size: 16px;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-bright) 100%);
+    color: #090a0f;
+    border: 1px solid rgba(255, 236, 179, 0.45);
+    padding: 12px;
+    border-radius: 12px;
+    font-family: "Cairo", sans-serif;
+    font-size: 15px;
+    font-weight: 800;
     cursor: pointer;
-    transition: 0.3s ease;
-    margin-top: 10px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    transition: 0.25s ease;
   }
 
   button:hover {
-    background: #a1dfd5;
-    transform: scale(1.03);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(212, 175, 55, 0.28);
+    filter: brightness(1.05);
   }
 
-  .double-buttons button {
-    margin-top: 10px !important;
+  button.secondary {
+    background: rgba(212, 175, 55, 0.12);
+    color: var(--gold-bright);
+    border: 1px solid var(--border-gold);
+    box-shadow: none;
+  }
+
+  button.secondary:hover {
+    background: rgba(212, 175, 55, 0.22);
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+    color: #090a0f;
+    padding: 11px 22px;
+    border-radius: 11px;
+    font-size: 14px;
+    font-weight: 800;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s ease;
+    z-index: 999;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
   }
 
   ::-webkit-scrollbar { width: 8px; }
-  ::-webkit-scrollbar-track { background: #1c2541; }
-  ::-webkit-scrollbar-thumb { background: #5bc0be; border-radius: 10px; }
-  ::-webkit-scrollbar-thumb:hover { background: #a1dfd5; }
+  ::-webkit-scrollbar-track { background: #0c0e15; border-radius: 10px; }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
 
+  @media (max-width: 768px) {
+    body::before, body::after { display: none; }
+  }
 </style>
 </head>
 
 <body>
 
 <div class="container">
-  <h2> تقرير الشؤون العسكرية</h2>
+  <div class="badge">الشرطة العسكرية • بوليتو</div>
+  <h2>تقرير الشؤون العسكرية</h2>
 
   <label>من الساعة:</label>
   <div class="inline-fields">
@@ -197,7 +287,7 @@
   </div>
 
   <label>الملاحظات بالميدان:</label>
-  <textarea id="notes"></textarea>
+  <textarea id="notes" placeholder="اكتب الملاحظات هنا..."></textarea>
 
   <label>رتبتك ؟:</label>
   <select id="rank">
@@ -215,39 +305,86 @@
   </select>
 
   <label>ايدي العسكري:</label>
-  <input type="text" id="soldierId" placeholder="مثال :1009196640927744131 ">
+  <input type="text" id="soldierId" placeholder="مثال : 1009196640927744131">
 
   <div class="double-buttons">
-    <button onclick="copyPolice()">📜 نسخ تقرير الشؤون العسكرية</button>
-    <button onclick="copyCourse()">📜 نسخ تقرير الدورات</button>
+    <button type="button" onclick="copyPolice()">📜 نسخ تقرير الشؤون العسكرية</button>
+    <button type="button" class="secondary" onclick="copyCourse()">📜 نسخ تقرير الدورات</button>
   </div>
-
 </div>
 
-<script>
+<div class="toast" id="toast"></div>
 
-function safeCopy(text){
-  navigator.clipboard.writeText(text).catch(()=>{
-    let ta=document.createElement("textarea");
-    ta.value=text;
-    document.body.appendChild(ta);
-    ta.select();
-    document.execCommand("copy");
-    ta.remove();
-  });
+<script>
+const STATS_KEY = "mp_copy_stats_v1";
+let toastTimer;
+
+function recordReportCopy() {
+  if (window.mpStats && typeof window.mpStats.increment === "function") {
+    window.mpStats.increment("report");
+    return;
+  }
+  try {
+    const current = JSON.parse(localStorage.getItem(STATS_KEY) || "{}");
+    current.judgment = Number(current.judgment) || 0;
+    current.file = Number(current.file) || 0;
+    current.report = (Number(current.report) || 0) + 1;
+    localStorage.setItem(STATS_KEY, JSON.stringify(current));
+  } catch {
+    // تجاهل أي خطأ في التخزين المحلي
+  }
 }
 
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.className = "toast show";
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    t.className = "toast";
+  }, 2200);
+}
+
+function safeCopy(text, successMsg = "تم نسخ التقرير ✅") {
+  const onSuccess = () => {
+    recordReportCopy();
+    showToast(successMsg);
+  };
+
+  const fallback = () => {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.top = "-9999px";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try {
+      document.execCommand("copy");
+      onSuccess();
+    } catch {
+      showToast("تعذر النسخ، حاول مرة أخرى");
+    }
+    ta.remove();
+  };
+
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(onSuccess, fallback);
+  } else {
+    fallback();
+  }
+}
 
 function copyPolice(){
+  const t1 = `${t1_h.value}:${t1_m.value} ${period1.value}`;
+  const t2 = `${t2_h.value}:${t2_m.value} ${period2.value}`;
 
-  let t1 = `${t1_h.value}:${t1_m.value} ${period1.value}`;
-  let t2 = `${t2_h.value}:${t2_m.value} ${period2.value}`;
+  const notes = document.getElementById("notes").value;
+  const rank = document.getElementById("rank").value;
+  const id = document.getElementById("soldierId").value;
 
-  let notes = document.getElementById("notes").value;
-  let rank = document.getElementById("rank").value;
-  let id = document.getElementById("soldierId").value;
-
-  let txt =
+  const txt =
 `\`تم استلام  مهام ( الـشـرطــة الـعـسـكـريـة ) من الساعة ${t1} حتى الساعة ${t2}\`
 
 \`الموقع ساندي - بوليتو\`
@@ -262,19 +399,17 @@ function copyPolice(){
 
 \` تم رفع التقرير من قبل ( ${rank} ) :\` <@${id}>`;
 
-  safeCopy(txt);
+  safeCopy(txt, "تم نسخ تقرير الشؤون العسكرية ✅");
 }
 
-
 function copyCourse(){
+  const t1 = `${t1_h.value}:${t1_m.value} ${period1.value}`;
+  const t2 = `${t2_h.value}:${t2_m.value} ${period2.value}`;
 
-  let t1 = `${t1_h.value}:${t1_m.value} ${period1.value}`;
-  let t2 = `${t2_h.value}:${t2_m.value} ${period2.value}`;
+  const rank = document.getElementById("rank").value;
+  const id = document.getElementById("soldierId").value;
 
-  let rank = document.getElementById("rank").value;
-  let id = document.getElementById("soldierId").value;
-
-  let txt =
+  const txt =
 `***\`تـم اسـتـلام مـهـام ( الـشـرطــة الـعـسـكـريـة ) مـن السـاعة ${t1} اٍلـى الـساعة ${t2}\`
 
 \`الـمـوقـع : ساندي + بوليتو \`
@@ -283,11 +418,9 @@ function copyCourse(){
 
 \`تم رفـــع التـقـريـر من قبــل (${rank}) :\` <@${id}>     ***`;
 
-  safeCopy(txt);
+  safeCopy(txt, "تم نسخ تقرير الدورات ✅");
 }
-
 </script>
 
 </body>
 </html>
-

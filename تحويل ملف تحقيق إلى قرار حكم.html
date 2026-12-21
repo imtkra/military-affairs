@@ -4,55 +4,116 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>تحويل ملف تحقيق إلى قرار حكم</title>
+<link rel="icon" type="image/png" href="https://i.postimg.cc/28B0910P/snapedit-1754626983902.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0b132b;
-    --card: #1c2541;
-    --input-bg: #2a3a5e;
-    --accent: #5bc0be;
-    --accent-hover: #6fffe9;
-    --text: #ffffff;
-    --muted: #9aa8c7;
+    --bg-dark: #07080c;
+    --gold: #d4af37;
+    --gold-bright: #f3d26b;
+    --gold-soft: rgba(212, 175, 55, 0.16);
+    --border-gold: rgba(212, 175, 55, 0.34);
+    --text-main: #f8f6f0;
+    --text-muted: #b5ad96;
+    --danger: #ef4444;
   }
 
   * {
     box-sizing: border-box;
-    font-family: "Tajawal", Tahoma, Arial, sans-serif;
+    font-family: "Cairo", Tahoma, Arial, sans-serif;
   }
 
   body {
     margin: 0;
-    background: radial-gradient(circle at top, #16213e 0%, var(--bg) 70%);
-    color: var(--text);
+    background:
+      radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.14), transparent 55%),
+      linear-gradient(180deg, #050609 0%, var(--bg-dark) 100%);
+    color: var(--text-main);
     min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
     padding: 20px;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    top: 11%;
+    left: -4%;
+    width: 75%;
+    height: 100%;
+    background: url(https://i.postimg.cc/sgqktMqH/111.png) no-repeat;
+    background-size: 40%;
+    background-position: left top;
+    opacity: 0.06;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    top: 11%;
+    right: -4%;
+    width: 100%;
+    height: 100%;
+    background: url(https://i.postimg.cc/FKJBwgHW/Chat-GPT-Image-21-2026-08-52-13.png) no-repeat;
+    background-size: 50%;
+    background-position: right top;
+    opacity: 0.06;
+    pointer-events: none;
+    z-index: 0;
   }
 
   .wrap {
     width: 100%;
-    max-width: 560px;
-    background: rgba(28, 37, 65, 0.92);
-    border: 1px solid rgba(91, 192, 190, 0.18);
-    border-radius: 18px;
-    padding: 26px 22px;
-    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
-    backdrop-filter: blur(8px);
+    max-width: 580px;
+    background: linear-gradient(165deg, rgba(20, 24, 36, 0.96), rgba(11, 13, 20, 0.98));
+    border: 1px solid var(--border-gold);
+    border-radius: 22px;
+    padding: 28px 24px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), 0 0 28px rgba(212, 175, 55, 0.08);
+    position: relative;
+    z-index: 1;
+    opacity: 0;
+    transform: translateY(18px);
+    animation: fadeIn 0.75s ease forwards;
+  }
+
+  @keyframes fadeIn {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .badge {
+    display: block;
+    width: fit-content;
+    margin: 0 auto 10px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--gold-soft);
+    border: 1px solid var(--border-gold);
+    color: var(--gold-bright);
+    font-size: 12px;
+    font-weight: 700;
   }
 
   .title {
     text-align: center;
-    color: var(--accent);
+    color: var(--gold-bright);
     font-weight: 800;
     font-size: 22px;
     margin-bottom: 6px;
+    text-shadow: 0 2px 14px rgba(212, 175, 55, 0.22);
   }
 
   .subtitle {
     text-align: center;
-    color: var(--muted);
+    color: var(--text-muted);
     font-size: 13px;
     margin-bottom: 22px;
   }
@@ -69,40 +130,43 @@
 
   .clear-btn {
     background: transparent;
-    border: none;
-    color: var(--muted);
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    color: var(--text-muted);
     font-size: 12px;
     cursor: pointer;
-    padding: 2px 6px;
-    flex: unset;
-    font-weight: normal;
+    padding: 3px 10px;
+    border-radius: 8px;
+    font-weight: 700;
+    transition: 0.2s ease;
   }
   .clear-btn:hover {
-    color: #ff6b6b;
+    color: #fff;
+    border-color: var(--danger);
+    background: rgba(239, 68, 68, 0.18);
   }
 
   textarea {
     width: 100%;
-    height: 190px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    height: 195px;
+    border: 1px solid rgba(212, 175, 55, 0.28);
     border-radius: 12px;
     padding: 14px;
     font-size: 14px;
-    line-height: 1.7;
+    line-height: 1.75;
     outline: none;
     resize: none;
-    background: var(--input-bg);
-    color: #fff;
+    background: #0d1018;
+    color: var(--text-main);
     transition: border-color 0.2s, box-shadow 0.2s;
   }
 
   textarea::placeholder {
-    color: #8fa1c4;
+    color: #8b8575;
   }
 
   textarea:focus {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(91, 192, 190, 0.2);
+    border-color: var(--gold-bright);
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.16);
   }
 
   .actions {
@@ -114,19 +178,22 @@
 
   button.main-btn {
     width: 100%;
-    border: none;
+    border: 1px solid rgba(255, 236, 179, 0.45);
     border-radius: 12px;
-    padding: 14px;
-    font-size: 16px;
+    padding: 13px;
+    font-size: 15px;
     font-weight: 800;
     cursor: pointer;
-    background: var(--accent);
-    color: #062524;
-    transition: transform 0.12s, background 0.2s;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-bright) 100%);
+    color: #090a0f;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    transition: transform 0.15s, box-shadow 0.2s, filter 0.2s;
   }
 
   button.main-btn:hover {
-    background: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(212, 175, 55, 0.28);
+    filter: brightness(1.05);
   }
 
   button.main-btn:active {
@@ -135,26 +202,26 @@
 
   button.sec-btn {
     width: 100%;
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    border: 1px solid var(--border-gold);
     border-radius: 12px;
     padding: 12px;
     font-size: 14px;
     font-weight: 700;
     cursor: pointer;
-    background: rgba(11, 19, 43, 0.55);
-    color: #d9e4f8;
+    background: rgba(212, 175, 55, 0.1);
+    color: var(--gold-bright);
     transition: background 0.2s;
   }
 
   button.sec-btn:hover {
-    background: rgba(11, 19, 43, 0.9);
+    background: rgba(212, 175, 55, 0.2);
   }
 
   .preview-box {
     display: none;
     margin-top: 14px;
-    background: #0b132b;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: #0b0e16;
+    border: 1px solid var(--border-gold);
     border-radius: 12px;
     padding: 14px;
   }
@@ -168,9 +235,9 @@
     white-space: pre-wrap;
     word-break: break-word;
     font-size: 13px;
-    line-height: 1.8;
-    color: #e6eefc;
-    max-height: 260px;
+    line-height: 1.85;
+    color: var(--text-main);
+    max-height: 270px;
     overflow-y: auto;
   }
 
@@ -179,13 +246,13 @@
     bottom: 24px;
     left: 50%;
     transform: translateX(-50%) translateY(20px);
-    background: #10b981;
-    color: #042419;
+    background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+    color: #090a0f;
     padding: 12px 22px;
-    border-radius: 10px;
+    border-radius: 11px;
     font-size: 14px;
     font-weight: 800;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
     opacity: 0;
     pointer-events: none;
     transition: all 0.25s ease;
@@ -193,7 +260,7 @@
   }
 
   .toast.error {
-    background: #ef4444;
+    background: var(--danger);
     color: #fff;
   }
 
@@ -201,11 +268,30 @@
     opacity: 1;
     transform: translateX(-50%) translateY(0);
   }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0c0e15;
+    border-radius: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--gold);
+    border-radius: 10px;
+  }
+
+  @media (max-width: 768px) {
+    body::before, body::after {
+      display: none;
+    }
+  }
 </style>
 </head>
 <body>
 
 <div class="wrap">
+  <div class="badge">الشرطة العسكرية • بوليتو</div>
   <div class="title">حكم عسكري ( تحويل ملف تحقيق )</div>
   <div class="subtitle">الصق ملف التحقيق واضغط نسخ لتجهيز قرار الحكم فوراً</div>
 
@@ -228,7 +314,24 @@
 <div class="toast" id="toast"></div>
 
 <script>
+const STATS_KEY = "mp_copy_stats_v1";
 let toastTimer;
+
+function recordJudgmentCopy() {
+  if (window.mpStats && typeof window.mpStats.increment === "function") {
+    window.mpStats.increment("judgment");
+    return;
+  }
+  try {
+    const current = JSON.parse(localStorage.getItem(STATS_KEY) || "{}");
+    current.judgment = (Number(current.judgment) || 0) + 1;
+    current.file = Number(current.file) || 0;
+    current.report = Number(current.report) || 0;
+    localStorage.setItem(STATS_KEY, JSON.stringify(current));
+  } catch {
+    // تجاهل أي خطأ في التخزين المحلي
+  }
+}
 
 function showToast(msg, isError = false) {
   const t = document.getElementById("toast");
@@ -257,17 +360,6 @@ function buildDecision() {
     return "";
   };
 
-  // قبل التعديل:
-  // const getFileNo = () => {
-  //   const re = /فتح\s*ملف\s*تحقيق\s*رقم\s*[:：]\s*(\d+)/i;
-  //   for (const l of normLines) {
-  //     const m = l.match(re);
-  //     if (m && m[1]) return m[1].trim();
-  //   }
-  //   return "";
-  // };
-
-  // بعد التعديل:
   const getFileNo = () => {
     const re = /فتح\s*ملف\s*تحقيق\s*رقم\s*[:：]\s*(?:\*+\s*)?(\d+)/i;
     for (const l of normLines) {
@@ -342,6 +434,11 @@ function copyOut() {
 
   const finalText = buildDecision();
 
+  const onSuccess = () => {
+    recordJudgmentCopy();
+    showToast("تم نسخ قرار الحكم بنجاح ✅");
+  };
+
   const fallback = () => {
     const ta = document.createElement("textarea");
     ta.value = finalText;
@@ -353,7 +450,7 @@ function copyOut() {
     ta.select();
     try {
       document.execCommand("copy");
-      showToast("تم نسخ قرار الحكم بنجاح ✅");
+      onSuccess();
     } catch {
       showToast("تعذر النسخ، افتح المعاينة وانسخ يدوياً", true);
     }
@@ -361,10 +458,7 @@ function copyOut() {
   };
 
   if (navigator.clipboard && window.isSecureContext) {
-    navigator.clipboard.writeText(finalText).then(
-      () => showToast("تم نسخ قرار الحكم بنجاح ✅"),
-      () => fallback()
-    );
+    navigator.clipboard.writeText(finalText).then(onSuccess, fallback);
   } else {
     fallback();
   }

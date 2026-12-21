@@ -5,18 +5,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>الـشـرطــة الـعـسـكـريـة</title>
 <link rel="icon" type="image/png" href="https://i.postimg.cc/28B0910P/snapedit-1754626983902.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&display=swap" rel="stylesheet">
 
 <style>
+  :root {
+    --bg-dark: #07080c;
+    --bg-panel: #10131c;
+    --bg-card: #171b27;
+    --gold: #d4af37;
+    --gold-bright: #f3d26b;
+    --gold-soft: rgba(212, 175, 55, 0.16);
+    --border-gold: rgba(212, 175, 55, 0.34);
+    --text-main: #f8f6f0;
+    --text-muted: #b5ad96;
+    --danger: #ef4444;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
   body {
-    background-color: #0b132b;
-    color: #fff;
-    font-family: "Cairo", sans-serif;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.14), transparent 55%),
+      linear-gradient(180deg, #050609 0%, var(--bg-dark) 100%);
+    color: var(--text-main);
+    font-family: "Cairo", Tahoma, Arial, sans-serif;
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 100vh !important;
+    min-height: 100vh;
     margin: 0;
-    overflow: hidden;
+    padding: 20px;
+    overflow-x: hidden;
     position: relative;
   }
 
@@ -30,7 +53,8 @@
     background: url(https://i.postimg.cc/sgqktMqH/111.png) no-repeat;
     background-size: 40%;
     background-position: left top;
-    opacity: 0.08;
+    opacity: 0.06;
+    pointer-events: none;
     z-index: 0;
   }
 
@@ -44,75 +68,240 @@
     background: url(https://i.postimg.cc/FKJBwgHW/Chat-GPT-Image-21-2026-08-52-13.png) no-repeat;
     background-size: 50%;
     background-position: right top;
-    opacity: 0.08;
+    opacity: 0.06;
+    pointer-events: none;
     z-index: 0;
   }
 
   .container {
-    background: #1c2541;
-    padding: 40px;
-    border-radius: 20px;
-    box-shadow: 0 0 15px rgba(255,255,255,0.1);
-    width: 380px;
+    background: linear-gradient(165deg, rgba(20, 24, 36, 0.96), rgba(11, 13, 20, 0.98));
+    padding: 32px 26px;
+    border-radius: 22px;
+    border: 1px solid var(--border-gold);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), 0 0 28px rgba(212, 175, 55, 0.08);
+    width: 430px;
+    max-width: 100%;
     position: relative;
     z-index: 1;
-    max-height: 90vh;
+    max-height: 92vh;
     overflow-y: auto;
     text-align: center;
     opacity: 0;
-    transform: translateY(20px);
-    animation: fadeIn 0.9s ease forwards;
+    transform: translateY(18px);
+    animation: fadeIn 0.75s ease forwards;
   }
 
   @keyframes fadeIn {
     to { opacity: 1; transform: translateY(0); }
   }
 
+  .badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--gold-soft);
+    border: 1px solid var(--border-gold);
+    color: var(--gold-bright);
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
   h1 {
-    color: #5bc0be;
-    margin-bottom: 25px;
+    color: var(--gold-bright);
+    margin: 0 0 20px;
     font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-shadow: 0 2px 14px rgba(212, 175, 55, 0.22);
+  }
+
+  /* خانة إحصائيات النسخ */
+  .stats-box {
+    background: rgba(9, 11, 17, 0.85);
+    border: 1px solid var(--border-gold);
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 20px;
+  }
+
+  .stats-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gold-bright);
+  }
+
+  .reset-stats-btn {
+    background: transparent;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    color: var(--text-muted);
+    border-radius: 8px;
+    padding: 3px 9px;
+    font-size: 11px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.2s ease;
+  }
+
+  .reset-stats-btn:hover {
+    color: #fff;
+    border-color: var(--danger);
+    background: rgba(239, 68, 68, 0.18);
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .stat-card {
+    background: linear-gradient(180deg, rgba(212, 175, 55, 0.12), rgba(20, 24, 36, 0.7));
+    border: 1px solid rgba(212, 175, 55, 0.24);
+    border-radius: 12px;
+    padding: 10px 6px;
+  }
+
+  .stat-value {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--gold-bright);
+    line-height: 1.2;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 4px;
+    font-weight: 700;
+  }
+
+  /* أزرار القائمة */
+  .nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
   }
 
   .btn {
-    display: block;
-    background: #2984a0;
-    color: #0f0c0e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-bright) 100%);
+    color: #090a0f;
     text-decoration: none;
-    padding: 12px;
+    padding: 12px 16px;
     border-radius: 12px;
-    margin: 10px 0;
-    font-weight: bold;
-    transition: 0.3s ease;
+    font-weight: 800;
+    font-size: 15px;
+    border: 1px solid rgba(255, 236, 179, 0.45);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    transition: 0.25s ease;
   }
 
   .btn:hover {
-    background: #a1dfd5;
-    transform: scale(1.05);
+    transform: translateY(-2px) scale(1.015);
+    box-shadow: 0 10px 24px rgba(212, 175, 55, 0.28);
+    filter: brightness(1.05);
+  }
+
+  .btn.secondary {
+    background: rgba(212, 175, 55, 0.09);
+    color: var(--gold-bright);
+    border: 1px solid var(--border-gold);
+    box-shadow: none;
+  }
+
+  .btn.secondary:hover {
+    background: rgba(212, 175, 55, 0.18);
   }
 
   footer {
-    margin-top: 25px;
-    font-size: 13px;
-    opacity: 0.8;
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(212, 175, 55, 0.18);
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* شاشة القفل */
+  #lock-screen {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, #151926 0%, #06070b 75%);
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 99999;
+    padding: 20px;
+  }
+
+  .lock-card {
+    background: #10131d;
+    border: 1px solid var(--border-gold);
+    border-radius: 18px;
+    padding: 30px 24px;
+    width: 340px;
+    max-width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+  }
+
+  .lock-card h2 {
+    margin: 0 0 16px;
+    font-size: 19px;
+    color: var(--gold-bright);
+  }
+
+  .lock-card input {
+    width: 100%;
+    padding: 11px 14px;
+    font-size: 16px;
+    font-family: inherit;
+    border-radius: 10px;
+    border: 1px solid var(--border-gold);
+    background: #080a10;
+    color: #fff;
+    margin-bottom: 12px;
+    text-align: center;
+    outline: none;
+  }
+
+  .lock-card input:focus {
+    border-color: var(--gold-bright);
+  }
+
+  .lock-card button {
+    width: 100%;
+    padding: 11px 20px;
+    font-size: 15px;
+    font-weight: 800;
+    font-family: inherit;
+    border-radius: 10px;
+    border: none;
+    background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+    color: #090a0f;
+    cursor: pointer;
   }
 
   ::-webkit-scrollbar {
-    width: 10px;
+    width: 8px;
   }
 
   ::-webkit-scrollbar-track {
-    background: #1c2541;
+    background: #0c0e15;
     border-radius: 10px;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #5bc0be;
+    background: var(--gold);
     border-radius: 10px;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background: #a1dfd5;
   }
 
   @media (max-width: 768px) {
@@ -121,27 +310,118 @@
     }
 
     .container {
-      width: 90%;
-      padding: 25px;
+      padding: 24px 18px;
     }
 
-    ::-webkit-scrollbar {
-      display: none;
+    .stats-grid {
+      gap: 7px;
+    }
+
+    .stat-value {
+      font-size: 17px;
     }
   }
 </style>
 </head>
 
 <body>
-<div id="lock-screen" style="position:fixed;inset:0;background:#0f172a;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:99999;font-family:sans-serif;direction:rtl;">
-  <h2 style="margin-bottom:16px;">الرجاء إدخال كلمة المرور للدخول</h2>
-  <input type="password" id="site-pass" placeholder="كلمة المرور" style="padding:10px 14px;font-size:16px;border-radius:6px;border:none;margin-bottom:12px;text-align:center;" />
-  <button onclick="checkPass()" style="padding:10px 24px;font-size:16px;border-radius:6px;border:none;background:#2563eb;color:#fff;cursor:pointer;">دخول</button>
-  <p id="pass-error" style="color:#f87171;margin-top:10px;display:none;">كلمة المرور غير صحيحة</p>
+<div id="lock-screen">
+  <div class="lock-card">
+    <h2>الرجاء إدخال كلمة المرور للدخول</h2>
+    <input type="password" id="site-pass" placeholder="كلمة المرور" />
+    <button onclick="checkPass()">دخول</button>
+    <p id="pass-error" style="color:#f87171;margin:10px 0 0;font-size:13px;display:none;">كلمة المرور غير صحيحة</p>
+  </div>
+</div>
+
+<div class="container">
+  <div class="badge">بوليتو • قطاع إدارة الشيرف</div>
+  <h1>الشرطة العسكرية</h1>
+
+  <!-- خانة إحصائيات النسخ -->
+  <section class="stats-box" aria-label="إحصائيات النسخ">
+    <div class="stats-header">
+      <span>📊 سجل مرات النسخ</span>
+      <button type="button" class="reset-stats-btn" onclick="resetStats()">تصفير</button>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value" id="count-judgment">0</div>
+        <div class="stat-label">نسخ تحويل لحكم</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="count-file">0</div>
+        <div class="stat-label">نسخ الملف</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="count-report">0</div>
+        <div class="stat-label">نسخ التقرير</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- بالترتيب المطلوب -->
+  <div class="nav-list">
+    <a href="الاستدعاء.html" class="btn secondary">📢 استدعاء</a>
+    <a href="ملف.html" class="btn">📂 ملف التحقيق</a>
+    <a href="قضاء.html" class="btn secondary">⚖️ حكم عسكري (مجلس القضاء )</a>
+    <a href="مسؤولين.html" class="btn secondary">⚖️ حكم عسكري (المسؤولين )</a>
+    <a href="رئاسة.html" class="btn secondary">⚖️ حكم عسكري (الرئاسة )</a>
+    <a href="تقارير.html" class="btn">📝 تقارير الشرطة العسكرية</a>
+    <a href="اسقاط.html" class="btn secondary">🔽 إسقاط حكم عسكري</a>
+    <a href="تحويل ملف تحقيق إلى قرار حكم.html" class="btn">⚖️ تحويل ملف تحقيق إلى قرار حكم</a>
+  </div>
+
+  <footer>الشرطة العسكرية التابعة لقطاع إدارة الشيرف بمقاطعة بوليتو © 2026</footer>
 </div>
 
 <script>
   const CORRECT_PASS = "5548";
+  const STATS_KEY = "mp_copy_stats_v1";
+
+  function getStats() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(STATS_KEY) || "{}");
+      return {
+        judgment: Number(parsed.judgment) || 0,
+        file: Number(parsed.file) || 0,
+        report: Number(parsed.report) || 0
+      };
+    } catch {
+      return { judgment: 0, file: 0, report: 0 };
+    }
+  }
+
+  function renderStats() {
+    const s = getStats();
+    document.getElementById("count-judgment").textContent = s.judgment;
+    document.getElementById("count-file").textContent = s.file;
+    document.getElementById("count-report").textContent = s.report;
+  }
+
+  function incrementStat(type) {
+    if (!["judgment", "file", "report"].includes(type)) return;
+    const s = getStats();
+    s[type] += 1;
+    localStorage.setItem(STATS_KEY, JSON.stringify(s));
+    renderStats();
+  }
+
+  function resetStats() {
+    localStorage.setItem(STATS_KEY, JSON.stringify({ judgment: 0, file: 0, report: 0 }));
+    renderStats();
+  }
+
+  // واجهة مساعدة لربط صفحات النسخ الأخرى بالعداد
+  window.mpStats = {
+    get: getStats,
+    increment: incrementStat,
+    reset: resetStats
+  };
+
+  window.addEventListener("storage", (e) => {
+    if (e.key === STATS_KEY) renderStats();
+  });
 
   if (sessionStorage.getItem("unlocked") === "true") {
     document.getElementById("lock-screen").style.display = "none";
@@ -160,23 +440,8 @@
   document.getElementById("site-pass").addEventListener("keypress", function (e) {
     if (e.key === "Enter") checkPass();
   });
+
+  renderStats();
 </script>
-
-<div class="container">
-  <h1>الشرطة العسكرية</h1>
-
-  <!-- بالترتيب المطلوب -->
-  <a href="الاستدعاء.html" class="btn">📢 استدعاء</a>
-  <a href="ملف.html" class="btn">📂 ملف التحقيق</a>
-  <a href="قضاء.html" class="btn">⚖️ حكم عسكري (مجلس القضاء )</a>
-  <a href="مسؤولين.html" class="btn">⚖️ حكم عسكري (المسؤولين )</a>
-  <a href="رئاسة.html" class="btn">⚖️ حكم عسكري (الرئاسة )</a>
-  <a href="تقارير.html" class="btn">📝 تقارير الشرطة العسكرية</a>
-  <a href="اسقاط.html" class="btn">🔽 إسقاط حكم عسكري</a>
-  <a href="تحويل ملف تحقيق إلى قرار حكم.html" class="btn">⚖️ تحويل ملف تحقيق إلى قرار حكم</a>
-
-  <footer>الشرطة العسكرية التابعة لقطاع إدارة الشيرف بمقاطعة بوليتو © 2026</footer>
-</div>
-
 </body>
 </html>
