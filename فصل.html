@@ -1,352 +1,174 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>الـشـرطــة الـعـسـكـريـة</title>
-<link rel="icon" type="image/png" href="https://i.postimg.cc/28B0910P/snapedit-1754626983902.png">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg-dark: #07080c;
-    --gold: #d4af37;
-    --gold-bright: #f3d26b;
-    --gold-soft: rgba(212, 175, 55, 0.16);
-    --border-gold: rgba(212, 175, 55, 0.34);
-    --text-main: #f8f6f0;
-    --text-muted: #b5ad96;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    min-height: 100vh;
-    padding: 20px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-family: "Cairo", Tahoma, Arial, sans-serif;
-    color: var(--text-main);
-    background: radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.14), transparent 55%), linear-gradient(180deg, #050609 0%, var(--bg-dark) 100%);
-  }
-  .home-top-right {
-    position: fixed;
-    top: 16px;
-    right: 16px;
-    z-index: 10;
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
-    font-size: 20px;
-    background: linear-gradient(135deg, var(--gold), var(--gold-bright));
-    color: #090a0f;
-    border: 1px solid rgba(255, 236, 179, 0.55);
-  }
-  .container {
-    width: 460px;
-    max-width: 100%;
-    max-height: 92vh;
-    overflow-y: auto;
-    padding: 28px 22px;
-    border-radius: 22px;
-    border: 1px solid var(--border-gold);
-    background: linear-gradient(165deg, rgba(20, 24, 36, 0.96), rgba(11, 13, 20, 0.98));
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
-    text-align: center;
-  }
-  .badge {
-    display: inline-block;
-    padding: 4px 12px;
-    border-radius: 999px;
-    background: var(--gold-soft);
-    border: 1px solid var(--border-gold);
-    color: var(--gold-bright);
-    font-size: 12px;
-    font-weight: 700;
-    margin-bottom: 8px;
-  }
-  h1 { margin: 0 0 14px; color: var(--gold-bright); font-size: 26px; font-weight: 800; }
-  .user-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 12px;
-    border-radius: 14px;
-    background: rgba(212, 175, 55, 0.08);
-    border: 1px solid var(--border-gold);
-    margin-bottom: 14px;
-    font-size: 13px;
-  }
-  .logout-btn {
-    border: 1px solid var(--border-gold);
-    background: transparent;
-    color: var(--gold-bright);
-    border-radius: 8px;
-    padding: 4px 10px;
-    font-family: inherit;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .stats-box {
-    background: rgba(9, 11, 17, 0.85);
-    border: 1px solid var(--border-gold);
-    border-radius: 16px;
-    padding: 14px;
-    margin-bottom: 16px;
-  }
-  .stats-title { font-size: 13px; font-weight: 800; color: var(--gold-bright); margin-bottom: 10px; text-align: right; }
-  .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .stat-card {
-    background: linear-gradient(180deg, rgba(212, 175, 55, 0.12), rgba(20, 24, 36, 0.7));
-    border: 1px solid rgba(212, 175, 55, 0.24);
-    border-radius: 12px;
-    padding: 10px 6px;
-  }
-  .stat-value { font-size: 20px; font-weight: 800; color: var(--gold-bright); }
-  .stat-label { font-size: 11px; color: var(--text-muted); font-weight: 700; margin-top: 2px; }
-  .team-table { margin-top: 12px; width: 100%; border-collapse: collapse; font-size: 12px; }
-  .team-table th, .team-table td { padding: 6px; border-bottom: 1px solid rgba(212, 175, 55, 0.16); text-align: center; }
-  .team-table th { color: var(--gold-bright); }
-  .nav-list { display: flex; flex-direction: column; gap: 9px; }
-  .btn {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-decoration: none;
-    padding: 11px 14px;
-    border-radius: 12px;
-    font-weight: 800;
-    font-size: 14px;
-    background: linear-gradient(135deg, var(--gold), var(--gold-bright));
-    color: #090a0f;
-  }
-  .btn.secondary {
-    background: rgba(212, 175, 55, 0.09);
-    color: var(--gold-bright);
-    border: 1px solid var(--border-gold);
-  }
-  #lock-screen {
-    position: fixed;
-    inset: 0;
-    z-index: 99999;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    background: radial-gradient(circle at center, #151926 0%, #06070b 75%);
-  }
-  #lock-screen.hidden { display: none !important; }
-  .lock-card {
-    width: 350px;
-    max-width: 100%;
-    padding: 28px 22px;
-    border-radius: 18px;
-    border: 1px solid var(--border-gold);
-    background: #10131d;
-    text-align: center;
-  }
-  .lock-card h2 { margin: 0 0 14px; color: var(--gold-bright); font-size: 19px; }
-  .lock-card input {
-    width: 100%;
-    padding: 10px 12px;
-    margin-bottom: 10px;
-    border-radius: 10px;
-    border: 1px solid var(--border-gold);
-    background: #080a10;
-    color: #fff;
-    font-family: inherit;
-    text-align: center;
-  }
-  .lock-card button {
-    width: 100%;
-    padding: 11px;
-    border-radius: 10px;
-    border: none;
-    background: linear-gradient(135deg, var(--gold), var(--gold-bright));
-    color: #090a0f;
-    font-family: inherit;
-    font-weight: 800;
-    cursor: pointer;
-  }
-  .lock-card .guest-btn {
-    margin-top: 8px;
-    background: transparent;
-    color: var(--gold-bright);
-    border: 1px solid var(--border-gold);
-  }
-  footer { margin-top: 18px; font-size: 12px; color: var(--text-muted); }
-</style>
-</head>
-<body>
-<a href="index.html" class="home-top-right" title="القائمة الرئيسية">🏠</a>
-
-<div id="lock-screen">
-  <div class="lock-card">
-    <h2>تسجيل الاسم للنظام</h2>
-    <input type="text" id="login-user" placeholder="الاسم أو الرقم الوظيفي (اختياري)" />
-    <button type="button" id="btn-login">دخول</button>
-    <button type="button" class="guest-btn" id="btn-guest">دخول سريع كزائر</button>
-  </div>
-</div>
-
-<div class="container">
-  <div class="badge">بوليتو • قطاع إدارة الشيرف</div>
-  <h1>الشرطة العسكرية</h1>
-
-  <div class="user-bar">
-    <span>المستخدم: <strong id="active-user-label">-</strong></span>
-    <button type="button" class="logout-btn" id="btn-logout">تبديل الحساب</button>
-  </div>
-
-  <section class="stats-box">
-    <div class="stats-title" id="month-title">📊 إحصائيات الشهر الميلادي</div>
-    <div class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-value" id="count-judgment">0</div>
-        <div class="stat-label">تحويل لحكم</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-value" id="count-file">0</div>
-        <div class="stat-label">ملفات (بدون تكرار)</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-value" id="count-report">0</div>
-        <div class="stat-label">تقارير</div>
-      </div>
-    </div>
-
-    <table class="team-table">
-      <thead>
-        <tr>
-          <th>العضو</th>
-          <th>تحويل</th>
-          <th>ملفات</th>
-          <th>تقارير</th>
-        </tr>
-      </thead>
-      <tbody id="team-stats-body"></tbody>
-    </table>
-  </section>
-
-  <div class="nav-list">
-    <a href="الاستدعاء.html" class="btn secondary">📢 استدعاء</a>
-    <a href="ملف.html" class="btn">📂 ملف التحقيق</a>
-    <a href="قضاء.html" class="btn secondary">⚖️ حكم عسكري (مجلس القضاء )</a>
-    <a href="مسؤولين.html" class="btn secondary">⚖️ حكم عسكري (المسؤولين )</a>
-    <a href="رئاسة.html" class="btn secondary">⚖️ حكم عسكري (الرئاسة )</a>
-    <a href="تقارير.html" class="btn">📝 تقارير الشرطة العسكرية</a>
-    <a href="اسقاط.html" class="btn secondary">🔽 إسقاط حكم عسكري</a>
-    <a href="تحويل ملف تحقيق إلى قرار حكم.html" class="btn">⚖️ تحويل ملف تحقيق إلى قرار حكم</a>
-  </div>
-
-  <footer>الشرطة العسكرية التابعة لقطاع إدارة الشيرف بمقاطعة بوليتو © 2026</footer>
-</div>
-
-<script>
-  const SESSION_USER_KEY = "mp_active_user_v1";
+(function () {
+  const SAVED_USER_KEY = "mp_saved_user_v1";
   const DB_KEY = "mp_monthly_tracker_db_v1";
-  const memStore = { user: "", db: {} };
 
-  function getMonthKey() {
-    const d = new Date();
-    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+  function getGregorianMonthKey(date = new Date()) {
+    const y = date.getFullYear();
+    const m = String(date.getMonth() + 1).padStart(2, "0");
+    return `${y}-${m}`;
   }
 
-  function readUser() {
-    try { return sessionStorage.getItem(SESSION_USER_KEY) || localStorage.getItem(SESSION_USER_KEY) || memStore.user || ""; }
-    catch { return memStore.user || ""; }
+  function loadDB() {
+    try {
+      return JSON.parse(localStorage.getItem(DB_KEY) || "{}");
+    } catch {
+      return {};
+    }
   }
 
-  function writeUser(u) {
-    const clean = String(u || "زائر").trim().replace(/\s+/g, " ") || "زائر";
-    memStore.user = clean;
-    try { sessionStorage.setItem(SESSION_USER_KEY, clean); localStorage.setItem(SESSION_USER_KEY, clean); }
-    catch {}
+  function saveDB(db) {
+    try {
+      localStorage.setItem(DB_KEY, JSON.stringify(db));
+    } catch {}
+  }
+
+  function normalizeUser(user) {
+    return String(user || "زائر").trim().replace(/\s+/g, " ") || "زائر";
+  }
+
+  function getSavedUser() {
+    try {
+      return (localStorage.getItem(SAVED_USER_KEY) || "").trim();
+    } catch {
+      return "";
+    }
+  }
+
+  function setSavedUser(user) {
+    const clean = normalizeUser(user);
+    try {
+      localStorage.setItem(SAVED_USER_KEY, clean);
+    } catch {}
     return clean;
   }
 
-  function clearUser() {
-    memStore.user = "";
-    try { sessionStorage.removeItem(SESSION_USER_KEY); localStorage.removeItem(SESSION_USER_KEY); }
-    catch {}
+  function clearSavedUser() {
+    try {
+      localStorage.removeItem(SAVED_USER_KEY);
+    } catch {}
   }
 
-  function readDB() {
-    try { return JSON.parse(localStorage.getItem(DB_KEY) || "{}"); }
-    catch { return memStore.db || {}; }
-  }
-
-  function writeDB(db) {
-    memStore.db = db;
-    try { localStorage.setItem(DB_KEY, JSON.stringify(db)); }
-    catch {}
-  }
-
-  function ensureRecord(user, monthKey = getMonthKey()) {
-    const db = readDB();
+  function ensureUserMonthRecord(user, monthKey = getGregorianMonthKey()) {
+    const u = normalizeUser(user);
+    const db = loadDB();
     if (!db[monthKey]) db[monthKey] = {};
-    if (!db[monthKey][user]) {
-      db[monthKey][user] = { judgmentCount: 0, reportCount: 0, uniqueFiles: [] };
-      writeDB(db);
+    if (!db[monthKey][u]) {
+      db[monthKey][u] = {
+        judgmentCount: 0,
+        reportCount: 0,
+        uniqueFiles: [],
+        updatedAt: new Date().toISOString()
+      };
+      saveDB(db);
     }
-    return db;
+    return { db, record: db[monthKey][u], monthKey, user: u };
   }
 
-  function renderDashboard() {
-    const monthKey = getMonthKey();
-    const user = readUser() || "زائر";
-    const db = ensureRecord(user, monthKey);
-    const rec = db[monthKey][user] || { judgmentCount: 0, reportCount: 0, uniqueFiles: [] };
-
-    document.getElementById("month-title").textContent = `📊 إحصائيات الشهر الميلادي (${monthKey})`;
-    document.getElementById("active-user-label").textContent = user;
-    document.getElementById("count-judgment").textContent = Number(rec.judgmentCount) || 0;
-    document.getElementById("count-file").textContent = Array.isArray(rec.uniqueFiles) ? rec.uniqueFiles.length : 0;
-    document.getElementById("count-report").textContent = Number(rec.reportCount) || 0;
-
-    const rows = Object.entries(db[monthKey] || {});
-    const tbody = document.getElementById("team-stats-body");
-    tbody.innerHTML = rows.length
-      ? rows.map(([name, r]) => `
-          <tr>
-            <td>${name}</td>
-            <td>${Number(r.judgmentCount) || 0}</td>
-            <td>${Array.isArray(r.uniqueFiles) ? r.uniqueFiles.length : 0}</td>
-            <td>${Number(r.reportCount) || 0}</td>
-          </tr>
-        `).join("")
-      : `<tr><td colspan="4" style="color:#b5ad96;">لا يوجد نشاط مسجل هذا الشهر</td></tr>`;
+  function cleanCaseNumber(raw) {
+    const digits = String(raw || "").match(/\d{2,}/);
+    return digits ? digits[0] : "";
   }
 
-  function openApp(name) {
-    const clean = writeUser(name);
-    ensureRecord(clean);
-    document.getElementById("lock-screen").classList.add("hidden");
-    renderDashboard();
+  function recordAction(type, rawCaseNumber = "") {
+    const user = normalizeUser(getSavedUser() || "زائر");
+    const monthKey = getGregorianMonthKey();
+    const { db, record } = ensureUserMonthRecord(user, monthKey);
+
+    let counted = false;
+    let reason = "ok";
+
+    if (type === "file") {
+      const fileNo = cleanCaseNumber(rawCaseNumber);
+      if (!fileNo) {
+        return { counted: false, reason: "no_file_number", record, monthKey };
+      }
+      if (!Array.isArray(record.uniqueFiles)) record.uniqueFiles = [];
+      if (!record.uniqueFiles.includes(fileNo)) {
+        record.uniqueFiles.push(fileNo);
+        counted = true;
+      } else {
+        reason = "duplicate_file";
+      }
+    } else if (type === "report") {
+      record.reportCount = (Number(record.reportCount) || 0) + 1;
+      counted = true;
+    } else if (type === "judgment") {
+      record.judgmentCount = (Number(record.judgmentCount) || 0) + 1;
+      counted = true;
+    }
+
+    record.updatedAt = new Date().toISOString();
+    db[monthKey][user] = record;
+    saveDB(db);
+
+    window.dispatchEvent(
+      new CustomEvent("mp:stats-updated", {
+        detail: { user, monthKey, record, type, counted, reason }
+      })
+    );
+    return { counted, reason, record, monthKey };
   }
 
-  document.getElementById("btn-login").addEventListener("click", () => {
-    openApp(document.getElementById("login-user").value);
-  });
-  document.getElementById("btn-guest").addEventListener("click", () => {
-    openApp("زائر");
-  });
-  document.getElementById("btn-logout").addEventListener("click", () => {
-    clearUser();
-    document.getElementById("lock-screen").classList.remove("hidden");
-  });
-  document.getElementById("login-user").addEventListener("keydown", (e) => {
-    if (e.key === "Enter") openApp(e.target.value);
-  });
-
-  if (readUser()) {
-    document.getElementById("lock-screen").classList.add("hidden");
+  function getUserMonthStats(user = getSavedUser(), monthKey = getGregorianMonthKey()) {
+    const u = normalizeUser(user);
+    const db = loadDB();
+    const rec = (db[monthKey] && db[monthKey][u]) || {
+      judgmentCount: 0,
+      reportCount: 0,
+      uniqueFiles: []
+    };
+    return {
+      monthKey,
+      user: u,
+      judgmentCount: Number(rec.judgmentCount) || 0,
+      reportCount: Number(rec.reportCount) || 0,
+      fileCount: Array.isArray(rec.uniqueFiles) ? rec.uniqueFiles.length : 0,
+      uniqueFiles: Array.isArray(rec.uniqueFiles) ? rec.uniqueFiles : []
+    };
   }
-  renderDashboard();
-</script>
-</body>
-</html>
+
+  function mountHomeButton(href = "index.html") {
+    if (document.getElementById("mp-home-btn")) return;
+    const a = document.createElement("a");
+    a.id = "mp-home-btn";
+    a.href = href;
+    a.title = "القائمة الرئيسية";
+    a.innerHTML = "🏠";
+    a.style.cssText = [
+      "position:fixed",
+      "top:16px",
+      "right:16px",
+      "z-index:9998",
+      "width:44px",
+      "height:44px",
+      "border-radius:12px",
+      "display:flex",
+      "align-items:center",
+      "justify-content:center",
+      "text-decoration:none",
+      "font-size:20px",
+      "background:linear-gradient(135deg,#d4af37,#f3d26b)",
+      "color:#090a0f",
+      "border:1px solid rgba(255,236,179,0.55)",
+      "box-shadow:0 8px 22px rgba(0,0,0,0.45)"
+    ].join(";");
+    document.body.appendChild(a);
+  }
+
+  function registerOnce(username) {
+    const cleanName = setSavedUser(username);
+    ensureUserMonthRecord(cleanName);
+    return { ok: true, user: cleanName };
+  }
+
+  window.mpTracker = {
+    getGregorianMonthKey,
+    getSavedUser,
+    setSavedUser,
+    clearSavedUser,
+    registerOnce,
+    recordAction,
+    getUserMonthStats,
+    mountHomeButton
+  };
+})();
