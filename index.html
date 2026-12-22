@@ -53,6 +53,13 @@
     padding: 22px 14px;
     overflow-x: hidden;
     position: relative;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  input, textarea {
+    user-select: text;
+    -webkit-user-select: text;
   }
 
   body::before,
@@ -120,7 +127,6 @@
     to { opacity: 1; transform: translateY(0) scale(1); }
   }
 
-  /* الشريط العلوي (الحالة + الساعة) */
   .top-meta {
     display: flex;
     justify-content: space-between;
@@ -209,7 +215,7 @@
     font-size: 28px;
     font-weight: 900;
     background: linear-gradient(180deg, #fff6d6 0%, var(--gold-bright) 50%, var(--gold) 100%);
-   -webkit-background-clip: text;
+    -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     line-height: 1.25;
   }
@@ -221,7 +227,6 @@
     margin-top: 2px;
   }
 
-  /* صندوق الإحصائيات */
   .stats-box {
     background: rgba(6, 8, 13, 0.84);
     border: 1px solid rgba(212, 175, 55, 0.26);
@@ -316,7 +321,6 @@
     font-weight: 700;
   }
 
-  /* اختصار آخر نموذج مفتوح */
   .recent-bar {
     display: none;
     align-items: center;
@@ -341,7 +345,6 @@
     text-decoration: underline;
   }
 
-  /* البحث السريع */
   .search-wrap {
     position: relative;
     margin-bottom: 13px;
@@ -396,7 +399,6 @@
     pointer-events: none;
   }
 
-  /* تصنيف الأقسام */
   .section-label {
     font-size: 11.5px;
     font-weight: 800;
@@ -527,8 +529,57 @@
     font-weight: 700;
   }
 
+  /* خانة عداد الزوار أسفل القائمة */
+  .visitors-box {
+    margin-top: 16px;
+    background: rgba(6, 8, 13, 0.86);
+    border: 1px solid rgba(212, 175, 55, 0.28);
+    border-radius: 14px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .visitors-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .visitors-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    background: rgba(212, 175, 55, 0.14);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    color: var(--gold-bright);
+  }
+
+  .visitors-label {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--text-muted);
+  }
+
+  .visitors-count {
+    font-size: 17px;
+    font-weight: 900;
+    color: var(--gold-bright);
+    font-variant-numeric: tabular-nums;
+    background: rgba(212, 175, 55, 0.12);
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    padding: 2px 12px;
+    border-radius: 999px;
+  }
+
   footer {
-    margin-top: 18px;
+    margin-top: 14px;
     padding-top: 12px;
     border-top: 1px solid rgba(212, 175, 55, 0.18);
     text-align: center;
@@ -541,7 +592,6 @@
     color: var(--gold-bright);
   }
 
-  /* إشعار التوست */
   .toast {
     position: fixed;
     bottom: 22px;
@@ -685,7 +735,7 @@
           <span class="btn-main"><span class="btn-icon">🏛️</span><span>حكم عسكري للمجلس</span></span>
           <span class="btn-arrow">❮</span>
         </a>
-        <a href="رئاسة.html" class="btn secondary" data-label="حكم عسكرية للرئاسه">
+        <a href="رئاسة.html" class="btn secondary" data-label="حكم عسكري للرئاسه">
           <span class="btn-main"><span class="btn-icon">👑</span><span>حكم عسكرية للرئاسه</span></span>
           <span class="btn-arrow">❮</span>
         </a>
@@ -705,6 +755,14 @@
 
   <div class="empty-state" id="empty-state">لا توجد نتائج مطابقة لبحثك.</div>
 
+  <section class="visitors-box" aria-label="عدد الزوار">
+    <div class="visitors-left">
+      <span class="visitors-icon" aria-hidden="true">👁️</span>
+      <span class="visitors-label">عدد الزوار</span>
+    </div>
+    <span class="visitors-count" id="visitor-count">0</span>
+  </section>
+
   <footer>
     الشرطة العسكرية التابعة لقطاع إدارة الشيرف بمقاطعة بوليتو © <strong>2026</strong>
   </footer>
@@ -716,6 +774,8 @@
   (() => {
     const STATS_KEY = "mp_copy_stats_v1";
     const RECENT_KEY = "mp_last_opened_v1";
+    const VISITORS_KEY = "mp_visitors_count_v1";
+    const LOG_ENDPOINT = "https://weathered-pond-3909.jkla-at-1119.workers.dev";
 
     const $panel = document.getElementById("panel");
     const $clock = document.getElementById("live-clock");
@@ -728,6 +788,7 @@
     const $emptyState = document.getElementById("empty-state");
     const $recentBar = document.getElementById("recent-bar");
     const $recentLink = document.getElementById("recent-link");
+    const $visitorCount = document.getElementById("visitor-count");
     const $toast = document.getElementById("toast");
     const $groups = Array.from(document.querySelectorAll("[data-group]"));
     const $links = Array.from(document.querySelectorAll("nav a.btn"));
@@ -741,6 +802,49 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => $toast.classList.remove("show"), 2200);
     }
+
+    function sendAuditLog(eventType, detail) {
+      if (!LOG_ENDPOINT) return;
+      const body = JSON.stringify({
+        event: eventType,
+        detail,
+        path: location.pathname,
+        timestamp: new Date().toISOString()
+      });
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(LOG_ENDPOINT, new Blob([body], { type: "application/json" }));
+      } else {
+        fetch(LOG_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body,
+          keepalive: true
+        }).catch(() => {});
+      }
+    }
+
+    // منع بسيط للكليك يمين واختصارات النسخ خارج حقول الإدخال
+    document.addEventListener("contextmenu", (e) => {
+      if (e.target.closest("input, textarea")) return;
+      e.preventDefault();
+      showToast("النسخ المباشر مقيد في البوابة");
+    });
+
+    document.addEventListener("keydown", (e) => {
+      const key = e.key.toLowerCase();
+      if ((e.ctrlKey || e.metaKey) && ["u", "s", "c"].includes(key) && !e.target.closest("input, textarea")) {
+        e.preventDefault();
+        sendAuditLog("blocked_shortcut", key);
+      }
+      if (e.key === "/" && document.activeElement !== $search) {
+        e.preventDefault();
+        $search.focus();
+      } else if (e.key === "Escape" && document.activeElement === $search) {
+        $search.value = "";
+        $search.dispatchEvent(new Event("input"));
+        $search.blur();
+      }
+    });
 
     // الساعة الحية
     function updateClock() {
@@ -763,6 +867,18 @@
       $panel.style.setProperty("--mouse-y", `${y.toFixed(1)}%`);
     });
 
+    // عداد الزوار المحلي
+    function updateVisitorCount() {
+      let current = 0;
+      try {
+        current = Math.max(0, Number(localStorage.getItem(VISITORS_KEY) || 0)) + 1;
+        localStorage.setItem(VISITORS_KEY, String(current));
+      } catch {
+        current = 1;
+      }
+      $visitorCount.textContent = current.toLocaleString("ar-SA");
+    }
+
     // حفظ وعرض آخر نموذج تم فتحه
     function renderRecent() {
       try {
@@ -784,6 +900,7 @@
         try {
           localStorage.setItem(RECENT_KEY, JSON.stringify(payload));
         } catch {}
+        sendAuditLog("open_form", payload.label);
       });
     });
 
@@ -815,12 +932,14 @@
       s[type] += 1;
       localStorage.setItem(STATS_KEY, JSON.stringify(s));
       renderStats();
+      sendAuditLog("copy_increment", type);
     }
 
     function resetStats() {
       localStorage.setItem(STATS_KEY, JSON.stringify({ judgment: 0, file: 0, report: 0 }));
       renderStats();
       showToast("تم تصفير سجل الإحصائيات بنجاح");
+      sendAuditLog("stats_reset", "manual");
     }
 
     $resetBtn.addEventListener("click", () => {
@@ -863,18 +982,6 @@
       $emptyState.style.display = anyVisible ? "none" : "block";
     });
 
-    // اختصارات الكيبورد: "/" للبحث، و "Esc" لمسح البحث
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "/" && document.activeElement !== $search) {
-        e.preventDefault();
-        $search.focus();
-      } else if (e.key === "Escape" && document.activeElement === $search) {
-        $search.value = "";
-        $search.dispatchEvent(new Event("input"));
-        $search.blur();
-      }
-    });
-
     window.mpStats = {
       get: getStats,
       increment: incrementStat,
@@ -885,8 +992,10 @@
       if (e.key === STATS_KEY) renderStats();
     });
 
+    updateVisitorCount();
     renderRecent();
     renderStats();
+    sendAuditLog("portal_open", document.title);
   })();
 </script>
 </body>
