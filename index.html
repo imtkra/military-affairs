@@ -3,144 +3,267 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>الـشـرطــة الـعـسـكـريـة</title>
-<link rel="icon" type="image/png" href="https://i.postimg.cc/28B0910P/snapedit-1754626983902.png">
+<meta name="theme-color" content="#06070b">
+<title>الشرطة العسكرية | قطاع إدارة الشيرف</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 6L54 15v21c0 13-9 21-22 25-13-4-22-12-22-25V15L32 6z' fill='%230d111b' stroke='%23e5be46' stroke-width='4'/%3E%3Cpath d='M32 18l4 8 9 1-7 6 2 9-8-4-8 4 2-9-7-6 9-1 4-8z' fill='%23f8de84'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
   :root {
-    --bg-dark: #07080c;
-    --bg-panel: #10131c;
-    --bg-card: #171b27;
+    --bg-void: #040508;
+    --bg-dark: #080a10;
     --gold: #d4af37;
-    --gold-bright: #f3d26b;
-    --gold-soft: rgba(212, 175, 55, 0.16);
+    --gold-bright: #f8de84;
+    --gold-deep: #967318;
+    --gold-soft: rgba(212, 175, 55, 0.13);
     --border-gold: rgba(212, 175, 55, 0.34);
-    --text-main: #f8f6f0;
-    --text-muted: #b5ad96;
+    --text-main: #faf8f3;
+    --text-muted: #b0a78f;
     --danger: #ef4444;
+    --radius-lg: 26px;
+    --radius-md: 14px;
+    --mouse-x: 50%;
+    --mouse-y: 0%;
   }
 
   * {
     box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
   }
 
   body {
-    background:
-      radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.14), transparent 55%),
-      linear-gradient(180deg, #050609 0%, var(--bg-dark) 100%);
+    background-color: var(--bg-void);
+    background-image:
+      radial-gradient(circle at 50% -12%, rgba(212, 175, 55, 0.25), transparent 55%),
+      radial-gradient(circle at 12% 88%, rgba(212, 175, 55, 0.08), transparent 42%),
+      radial-gradient(circle at 88% 82%, rgba(212, 175, 55, 0.07), transparent 42%),
+      linear-gradient(rgba(212, 175, 55, 0.032) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(212, 175, 55, 0.032) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 40px 40px, 40px 40px;
     color: var(--text-main);
-    font-family: "Cairo", Tahoma, Arial, sans-serif;
+    font-family: "Cairo", system-ui, -apple-system, sans-serif;
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    margin: 0;
-    padding: 20px;
+    padding: 22px 14px;
     overflow-x: hidden;
     position: relative;
   }
 
-  body::before {
-    content: "";
-    position: fixed;
-    top: 11%;
-    left: -4%;
-    width: 75%;
-    height: 100%;
-    background: url(https://i.postimg.cc/sgqktMqH/111.png) no-repeat;
-    background-size: 40%;
-    background-position: left top;
-    opacity: 0.06;
-    pointer-events: none;
-    z-index: 0;
-  }
-
+  body::before,
   body::after {
     content: "";
     position: fixed;
-    top: 11%;
-    right: -4%;
-    width: 100%;
-    height: 100%;
-    background: url(https://i.postimg.cc/FKJBwgHW/Chat-GPT-Image-21-2026-08-52-13.png) no-repeat;
-    background-size: 50%;
-    background-position: right top;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 34vw;
+    height: 76vh;
+    background-repeat: no-repeat;
+    background-size: contain;
     opacity: 0.06;
     pointer-events: none;
     z-index: 0;
+    filter: drop-shadow(0 0 28px rgba(212, 175, 55, 0.22));
+  }
+
+  body::before {
+    left: -2%;
+    background-image: url("https://i.postimg.cc/sgqktMqH/111.png");
+    background-position: left center;
+  }
+
+  body::after {
+    right: -2%;
+    background-image: url("https://i.postimg.cc/FKJBwgHW/Chat-GPT-Image-21-2026-08-52-13.png");
+    background-position: right center;
   }
 
   .container {
-    background: linear-gradient(165deg, rgba(20, 24, 36, 0.96), rgba(11, 13, 20, 0.98));
-    padding: 32px 26px;
-    border-radius: 22px;
-    border: 1px solid var(--border-gold);
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), 0 0 28px rgba(212, 175, 55, 0.08);
-    width: 430px;
+    width: 500px;
     max-width: 100%;
+    background:
+      radial-gradient(420px circle at var(--mouse-x) var(--mouse-y), rgba(248, 222, 132, 0.09), transparent 55%),
+      linear-gradient(165deg, rgba(19, 23, 35, 0.95), rgba(7, 9, 15, 0.98));
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border-gold);
+    border-radius: var(--radius-lg);
+    padding: 24px 24px 20px;
+    box-shadow:
+      0 32px 76px rgba(0, 0, 0, 0.88),
+      0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+      0 0 46px rgba(212, 175, 55, 0.1);
     position: relative;
     z-index: 1;
-    max-height: 92vh;
-    overflow-y: auto;
-    text-align: center;
+    animation: panelEnter 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     opacity: 0;
-    transform: translateY(18px);
-    animation: fadeIn 0.75s ease forwards;
+    transform: translateY(16px) scale(0.985);
   }
 
-  @keyframes fadeIn {
-    to { opacity: 1; transform: translateY(0); }
+  .container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 16%;
+    right: 16%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+    border-radius: 999px;
+  }
+
+  @keyframes panelEnter {
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* الشريط العلوي (الحالة + الساعة) */
+  .top-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.14);
+  }
+
+  .status-online {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--gold-bright);
+  }
+
+  .badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold-bright);
+    box-shadow: 0 0 9px var(--gold-bright);
+    animation: pulseDot 2.2s infinite;
+  }
+
+  @keyframes pulseDot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.8); }
+  }
+
+  .live-clock {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.4px;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 18px;
+  }
+
+  .emblem-frame {
+    width: 88px;
+    height: 88px;
+    margin: 0 auto 10px;
+    border-radius: 50%;
+    padding: 3px;
+    background: linear-gradient(135deg, #fff1be, var(--gold), var(--gold-deep));
+    box-shadow: 0 0 30px rgba(212, 175, 55, 0.32);
+  }
+
+  .emblem-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 35%, #191f2e, #07090f 78%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 236, 179, 0.25);
+  }
+
+  .emblem-inner svg {
+    width: 82%;
+    height: 82%;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.65));
   }
 
   .badge {
-    display: inline-block;
-    padding: 4px 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 13px;
     border-radius: 999px;
     background: var(--gold-soft);
     border: 1px solid var(--border-gold);
     color: var(--gold-bright);
-    font-size: 12px;
-    font-weight: 700;
-    margin-bottom: 10px;
+    font-size: 11px;
+    font-weight: 800;
+    margin-bottom: 6px;
   }
 
   h1 {
-    color: var(--gold-bright);
-    margin: 0 0 20px;
     font-size: 28px;
-    font-weight: 800;
-    letter-spacing: 0.5px;
-    text-shadow: 0 2px 14px rgba(212, 175, 55, 0.22);
+    font-weight: 900;
+    background: linear-gradient(180deg, #fff6d6 0%, var(--gold-bright) 50%, var(--gold) 100%);
+   -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.25;
   }
 
+  .subtitle {
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  /* صندوق الإحصائيات */
   .stats-box {
-    background: rgba(9, 11, 17, 0.85);
-    border: 1px solid var(--border-gold);
+    background: rgba(6, 8, 13, 0.84);
+    border: 1px solid rgba(212, 175, 55, 0.26);
     border-radius: 16px;
-    padding: 14px;
-    margin-bottom: 20px;
+    padding: 13px;
+    margin-bottom: 14px;
   }
 
   .stats-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 12px;
-    font-size: 13px;
-    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .stats-title {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12.5px;
+    font-weight: 800;
     color: var(--gold-bright);
   }
 
+  .total-pill {
+    background: rgba(212, 175, 55, 0.16);
+    border: 1px solid rgba(212, 175, 55, 0.28);
+    color: var(--text-main);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1px 9px;
+    border-radius: 999px;
+  }
+
   .reset-stats-btn {
-    background: transparent;
-    border: 1px solid rgba(212, 175, 55, 0.3);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(212, 175, 55, 0.28);
     color: var(--text-muted);
     border-radius: 8px;
-    padding: 3px 9px;
+    padding: 3px 10px;
     font-size: 11px;
+    font-weight: 700;
     font-family: inherit;
     cursor: pointer;
     transition: 0.2s ease;
@@ -149,131 +272,359 @@
   .reset-stats-btn:hover {
     color: #fff;
     border-color: var(--danger);
-    background: rgba(239, 68, 68, 0.18);
+    background: rgba(239, 68, 68, 0.16);
+  }
+
+  .reset-stats-btn.confirming {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: #fff;
   }
 
   .stats-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
+    gap: 8px;
   }
 
   .stat-card {
-    background: linear-gradient(180deg, rgba(212, 175, 55, 0.12), rgba(20, 24, 36, 0.7));
-    border: 1px solid rgba(212, 175, 55, 0.24);
+    background: linear-gradient(180deg, rgba(212, 175, 55, 0.11), rgba(16, 20, 30, 0.68));
+    border: 1px solid rgba(212, 175, 55, 0.22);
     border-radius: 12px;
-    padding: 10px 6px;
+    padding: 9px 6px;
+    text-align: center;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(212, 175, 55, 0.5);
   }
 
   .stat-value {
-    font-size: 20px;
-    font-weight: 800;
+    font-size: 21px;
+    font-weight: 900;
     color: var(--gold-bright);
-    line-height: 1.2;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
   }
 
   .stat-label {
-    font-size: 11px;
+    font-size: 10.5px;
     color: var(--text-muted);
-    margin-top: 4px;
+    margin-top: 3px;
     font-weight: 700;
+  }
+
+  /* اختصار آخر نموذج مفتوح */
+  .recent-bar {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(212, 175, 55, 0.08);
+    border: 1px dashed rgba(212, 175, 55, 0.35);
+    border-radius: 11px;
+    padding: 7px 12px;
+    margin-bottom: 13px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .recent-bar a {
+    color: var(--gold-bright);
+    text-decoration: none;
+    font-weight: 800;
+  }
+
+  .recent-bar a:hover {
+    text-decoration: underline;
+  }
+
+  /* البحث السريع */
+  .search-wrap {
+    position: relative;
+    margin-bottom: 13px;
+  }
+
+  .search-input {
+    width: 100%;
+    background: rgba(8, 10, 16, 0.88);
+    border: 1px solid rgba(212, 175, 55, 0.24);
+    border-radius: 12px;
+    padding: 10px 38px 10px 52px;
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    outline: none;
+    transition: 0.22s ease;
+  }
+
+  .search-input::placeholder {
+    color: rgba(176, 167, 143, 0.65);
+  }
+
+  .search-input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.16);
+    background: rgba(12, 15, 23, 0.96);
+  }
+
+  .search-icon {
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gold);
+    font-size: 15px;
+    pointer-events: none;
+  }
+
+  .shortcut-kbd {
+    position: absolute;
+    left: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--gold-bright);
+    background: rgba(212, 175, 55, 0.12);
+    border: 1px solid rgba(212, 175, 55, 0.28);
+    border-radius: 6px;
+    padding: 1px 7px;
+    pointer-events: none;
+  }
+
+  /* تصنيف الأقسام */
+  .section-label {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--gold-bright);
+    text-align: right;
+    margin: 13px 4px 7px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-label::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(270deg, rgba(212, 175, 55, 0.35), transparent);
   }
 
   .nav-list {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
   }
 
   .btn {
+    position: relative;
     display: flex;
     align-items: center;
-    justify-content: center;
-    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-bright) 100%);
-    color: #090a0f;
+    justify-content: space-between;
     text-decoration: none;
-    padding: 12px 16px;
-    border-radius: 12px;
+    padding: 11px 14px;
+    border-radius: var(--radius-md);
     font-weight: 800;
-    font-size: 15px;
-    border: 1px solid rgba(255, 236, 179, 0.45);
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-    transition: 0.25s ease;
+    font-size: 13.8px;
+    overflow: hidden;
+    transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
   }
 
-  .btn:hover {
-    transform: translateY(-2px) scale(1.015);
-    box-shadow: 0 10px 24px rgba(212, 175, 55, 0.28);
-    filter: brightness(1.05);
+  .btn-main {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .btn-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+
+  .btn-arrow {
+    font-size: 13px;
+    opacity: 0.65;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  .btn:hover .btn-arrow {
+    transform: translateX(-4px);
+    opacity: 1;
+  }
+
+  .btn.primary {
+    background: linear-gradient(135deg, #c9a227 0%, #f6da7e 52%, #d4af37 100%);
+    color: #090b10;
+    border: 1px solid rgba(255, 243, 198, 0.65);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.44), 0 0 18px rgba(212, 175, 55, 0.16);
+  }
+
+  .btn.primary .btn-icon {
+    background: rgba(9, 11, 16, 0.15);
+  }
+
+  .btn.primary::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 68%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.36), transparent);
+    transform: skewX(-22deg);
+    transition: left 0.58s ease;
+  }
+
+  .btn.primary:hover::after {
+    left: 140%;
+  }
+
+  .btn.primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(212, 175, 55, 0.32);
   }
 
   .btn.secondary {
-    background: rgba(212, 175, 55, 0.09);
-    color: var(--gold-bright);
-    border: 1px solid var(--border-gold);
-    box-shadow: none;
+    background: rgba(212, 175, 55, 0.068);
+    color: var(--text-main);
+    border: 1px solid rgba(212, 175, 55, 0.24);
+  }
+
+  .btn.secondary .btn-icon {
+    background: rgba(212, 175, 55, 0.13);
+    border: 1px solid rgba(212, 175, 55, 0.22);
   }
 
   .btn.secondary:hover {
-    background: rgba(212, 175, 55, 0.18);
+    background: rgba(212, 175, 55, 0.15);
+    border-color: rgba(212, 175, 55, 0.56);
+    color: var(--gold-bright);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.36);
+  }
+
+  .btn:active {
+    transform: scale(0.985) !important;
+  }
+
+  .empty-state {
+    display: none;
+    text-align: center;
+    padding: 20px 10px;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 700;
   }
 
   footer {
-    margin-top: 22px;
-    padding-top: 14px;
+    margin-top: 18px;
+    padding-top: 12px;
     border-top: 1px solid rgba(212, 175, 55, 0.18);
-    font-size: 12px;
+    text-align: center;
+    font-size: 11.5px;
     color: var(--text-muted);
+    font-weight: 600;
   }
 
-  ::-webkit-scrollbar {
-    width: 8px;
+  footer strong {
+    color: var(--gold-bright);
   }
 
-  ::-webkit-scrollbar-track {
-    background: #0c0e15;
-    border-radius: 10px;
+  /* إشعار التوست */
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: rgba(14, 18, 28, 0.96);
+    border: 1px solid var(--gold);
+    color: var(--gold-bright);
+    padding: 9px 18px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 800;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    z-index: 999;
   }
 
-  ::-webkit-scrollbar-thumb {
-    background: var(--gold);
-    border-radius: 10px;
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
   }
+
+  ::-webkit-scrollbar { width: 7px; }
+  ::-webkit-scrollbar-track { background: #080a10; }
+  ::-webkit-scrollbar-thumb { background: var(--gold-deep); border-radius: 10px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
 
   @media (max-width: 768px) {
-    body::before, body::after {
-      display: none;
-    }
-
-    .container {
-      padding: 24px 18px;
-    }
-
-    .stats-grid {
-      gap: 7px;
-    }
-
-    .stat-value {
-      font-size: 17px;
-    }
+    body::before, body::after { display: none; }
+    .container { padding: 20px 16px 18px; border-radius: 20px; }
+    h1 { font-size: 24px; }
+    .btn { padding: 11px 12px; font-size: 13px; }
   }
 </style>
 </head>
 <body>
 
-<div class="container">
-  <div class="badge">بوليتو • قطاع إدارة الشيرف</div>
-  <h1>الشرطة العسكرية</h1>
+<main class="container" id="panel">
+  <div class="top-meta">
+    <span class="status-online"><span class="badge-dot"></span>النظام جاهز</span>
+    <span class="live-clock" id="live-clock">--:--:--</span>
+  </div>
+
+  <header class="header">
+    <div class="emblem-frame" aria-hidden="true">
+      <div class="emblem-inner">
+        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="goldGrad" x1="15" y1="10" x2="105" y2="110" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFF2C2"/>
+              <stop offset="48%" stop-color="#E5BE46"/>
+              <stop offset="100%" stop-color="#9B7516"/>
+            </linearGradient>
+          </defs>
+          <path d="M24 84C14 66 16 42 32 26" stroke="url(#goldGrad)" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 6"/>
+          <path d="M96 84C106 66 104 42 88 26" stroke="url(#goldGrad)" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 6"/>
+          <path d="M60 18L94 31V61C94 82 79 97 60 104C41 97 26 82 26 61V31L60 18Z" fill="#0D111B" stroke="url(#goldGrad)" stroke-width="3.6"/>
+          <path d="M36 42L84 82M84 42L36 82" stroke="url(#goldGrad)" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M60 35L66.5 49.5L82 51.5L70.8 62.3L73.6 77.8L60 70.2L46.4 77.8L49.2 62.3L38 51.5L53.5 49.5L60 35Z" fill="url(#goldGrad)" stroke="#0D111B" stroke-width="1.5"/>
+          <circle cx="60" cy="57" r="5" fill="#0D111B" stroke="#FFF2C2" stroke-width="1.5"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="badge">بوليتو • قطاع إدارة الشيرف</div>
+    <h1>الشرطة العسكرية</h1>
+    <p class="subtitle">بوابة النماذج والملفات والأحكام العسكرية</p>
+  </header>
 
   <section class="stats-box" aria-label="إحصائيات النسخ">
     <div class="stats-header">
-      <span>📊 سجل مرات النسخ</span>
-      <button type="button" class="reset-stats-btn" onclick="resetStats()">تصفير</button>
+      <div class="stats-title">
+        <span>📊 سجل مرات النسخ</span>
+        <span class="total-pill" id="count-total">الإجمالي: 0</span>
+      </div>
+      <button type="button" class="reset-stats-btn" id="reset-btn">تصفير</button>
     </div>
     <div class="stats-grid">
       <div class="stat-card">
         <div class="stat-value" id="count-judgment">0</div>
-        <div class="stat-label">نسخ تحويل لحكم</div>
+        <div class="stat-label">تحويل لحكم</div>
       </div>
       <div class="stat-card">
         <div class="stat-value" id="count-file">0</div>
@@ -286,67 +637,257 @@
     </div>
   </section>
 
-  <div class="nav-list">
-    <a href="الاستدعاء.html" class="btn secondary">📢 استدعاء</a>
-    <a href="ملف.html" class="btn">📂 ملف التحقيق</a>
-    <a href="قضاء.html" class="btn secondary">⚖️ حكم عسكري (مجلس القضاء )</a>
-    <a href="مسؤولين.html" class="btn secondary">⚖️ حكم عسكري (المسؤولين )</a>
-    <a href="رئاسة.html" class="btn secondary">⚖️ حكم عسكري (الرئاسة )</a>
-    <a href="تقارير.html" class="btn">📝 تقارير الشرطة العسكرية</a>
-    <a href="اسقاط.html" class="btn secondary">🔽 إسقاط حكم عسكري</a>
-    <a href="تحويل ملف تحقيق إلى قرار حكم.html" class="btn">⚖️ تحويل ملف تحقيق إلى قرار حكم</a>
+  <div class="recent-bar" id="recent-bar">
+    <span>آخر نموذج فتحته:</span>
+    <a href="#" id="recent-link">-</a>
   </div>
 
-  <footer>الشرطة العسكرية التابعة لقطاع إدارة الشيرف بمقاطعة بوليتو © 2026</footer>
-</div>
+  <div class="search-wrap">
+    <span class="search-icon" aria-hidden="true">⌕</span>
+    <input
+      type="search"
+      id="nav-search"
+      class="search-input"
+      placeholder="ابحث سريعاً عن نموذج أو حكم..."
+      autocomplete="off"
+      aria-label="البحث في النماذج"
+    >
+    <span class="shortcut-kbd">/</span>
+  </div>
+
+  <nav id="nav-container" aria-label="روابط النماذج">
+    <div class="nav-group" data-group>
+      <div class="section-label">التحقيق والتقارير</div>
+      <div class="nav-list">
+        <a href="الاستدعاء.html" class="btn secondary" data-label="استدعاء">
+          <span class="btn-main"><span class="btn-icon">📢</span><span>استدعاء</span></span>
+          <span class="btn-arrow">❮</span>
+        </a>
+        <a href="ملف.html" class="btn primary" data-label="ملف التحقيق">
+          <span class="btn-main"><span class="btn-icon">📂</span><span>ملف التحقيق</span></span>
+          <span class="btn-arrow">❮</span>
+        </a>
+        <a href="تقارير.html" class="btn primary" data-label="تقارير">
+          <span class="btn-main"><span class="btn-icon">📝</span><span>تقارير</span></span>
+          <span class="btn-arrow">❮</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="nav-group" data-group>
+      <div class="section-label">الأحكام العسكرية</div>
+      <div class="nav-list">
+        <a href="تحويل ملف تحقيق إلى قرار حكم.html" class="btn primary" data-label="ملف تحقيق ( تحويل حكم عسكري )">
+          <span class="btn-main"><span class="btn-icon">⚖️</span><span>ملف تحقيق ( تحويل حكم عسكري )</span></span>
+          <span class="btn-arrow">❮</span>
+        </a>
+        <a href="قضاء.html" class="btn secondary" data-label="حكم عسكري للمجلس">
+          <span class="btn-main"><span class="btn-icon">🏛️</span><span>حكم عسكري للمجلس</span></span>
+          <span class="btn-arrow">❮</span>
+        </a>
+        <a href="رئاسة.html" class="btn secondary" data-label="حكم عسكرية للرئاسه">
+          <span class="btn-main"><span class="btn-icon">👑</span><span>حكم عسكرية للرئاسه</span></span>
+          <span class="btn-arrow">❮</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="nav-group" data-group>
+      <div class="section-label">الإجراءات الإدارية</div>
+      <div class="nav-list">
+        <a href="اسقاط.html" class="btn secondary" data-label="اسقاط حكم">
+          <span class="btn-main"><span class="btn-icon">🔽</span><span>اسقاط حكم</span></span>
+          <span class="btn-arrow">❮</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="empty-state" id="empty-state">لا توجد نتائج مطابقة لبحثك.</div>
+
+  <footer>
+    الشرطة العسكرية التابعة لقطاع إدارة الشيرف بمقاطعة بوليتو © <strong>2026</strong>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-  const STATS_KEY = "mp_copy_stats_v1";
+  (() => {
+    const STATS_KEY = "mp_copy_stats_v1";
+    const RECENT_KEY = "mp_last_opened_v1";
 
-  function getStats() {
-    try {
-      const parsed = JSON.parse(localStorage.getItem(STATS_KEY) || "{}");
-      return {
-        judgment: Number(parsed.judgment) || 0,
-        file: Number(parsed.file) || 0,
-        report: Number(parsed.report) || 0
-      };
-    } catch {
-      return { judgment: 0, file: 0, report: 0 };
+    const $panel = document.getElementById("panel");
+    const $clock = document.getElementById("live-clock");
+    const $judgment = document.getElementById("count-judgment");
+    const $file = document.getElementById("count-file");
+    const $report = document.getElementById("count-report");
+    const $total = document.getElementById("count-total");
+    const $resetBtn = document.getElementById("reset-btn");
+    const $search = document.getElementById("nav-search");
+    const $emptyState = document.getElementById("empty-state");
+    const $recentBar = document.getElementById("recent-bar");
+    const $recentLink = document.getElementById("recent-link");
+    const $toast = document.getElementById("toast");
+    const $groups = Array.from(document.querySelectorAll("[data-group]"));
+    const $links = Array.from(document.querySelectorAll("nav a.btn"));
+
+    let confirmTimer = null;
+    let toastTimer = null;
+
+    function showToast(msg) {
+      $toast.textContent = msg;
+      $toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => $toast.classList.remove("show"), 2200);
     }
-  }
 
-  function renderStats() {
-    const s = getStats();
-    document.getElementById("count-judgment").textContent = s.judgment;
-    document.getElementById("count-file").textContent = s.file;
-    document.getElementById("count-report").textContent = s.report;
-  }
+    // الساعة الحية
+    function updateClock() {
+      const now = new Date();
+      $clock.textContent = now.toLocaleTimeString("ar-SA", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
 
-  function incrementStat(type) {
-    if (!["judgment", "file", "report"].includes(type)) return;
-    const s = getStats();
-    s[type] += 1;
-    localStorage.setItem(STATS_KEY, JSON.stringify(s));
+    // إضاءة تتبع المؤشر داخل البطاقة
+    $panel.addEventListener("pointermove", (e) => {
+      const rect = $panel.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 100;
+      const y = ((e.clientY - rect.top) / rect.height) * 100;
+      $panel.style.setProperty("--mouse-x", `${x.toFixed(1)}%`);
+      $panel.style.setProperty("--mouse-y", `${y.toFixed(1)}%`);
+    });
+
+    // حفظ وعرض آخر نموذج تم فتحه
+    function renderRecent() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(RECENT_KEY) || "null");
+        if (saved && saved.href && saved.label) {
+          $recentLink.href = saved.href;
+          $recentLink.textContent = `${saved.label} ❮`;
+          $recentBar.style.display = "flex";
+        }
+      } catch {}
+    }
+
+    $links.forEach((link) => {
+      link.addEventListener("click", () => {
+        const payload = {
+          href: link.getAttribute("href"),
+          label: link.getAttribute("data-label") || link.textContent.trim()
+        };
+        try {
+          localStorage.setItem(RECENT_KEY, JSON.stringify(payload));
+        } catch {}
+      });
+    });
+
+    // الإحصائيات
+    function getStats() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(STATS_KEY) || "{}");
+        return {
+          judgment: Math.max(0, Number(parsed.judgment) || 0),
+          file: Math.max(0, Number(parsed.file) || 0),
+          report: Math.max(0, Number(parsed.report) || 0)
+        };
+      } catch {
+        return { judgment: 0, file: 0, report: 0 };
+      }
+    }
+
+    function renderStats() {
+      const s = getStats();
+      $judgment.textContent = s.judgment;
+      $file.textContent = s.file;
+      $report.textContent = s.report;
+      $total.textContent = `الإجمالي: ${s.judgment + s.file + s.report}`;
+    }
+
+    function incrementStat(type) {
+      if (!["judgment", "file", "report"].includes(type)) return;
+      const s = getStats();
+      s[type] += 1;
+      localStorage.setItem(STATS_KEY, JSON.stringify(s));
+      renderStats();
+    }
+
+    function resetStats() {
+      localStorage.setItem(STATS_KEY, JSON.stringify({ judgment: 0, file: 0, report: 0 }));
+      renderStats();
+      showToast("تم تصفير سجل الإحصائيات بنجاح");
+    }
+
+    $resetBtn.addEventListener("click", () => {
+      if (!$resetBtn.classList.contains("confirming")) {
+        $resetBtn.classList.add("confirming");
+        $resetBtn.textContent = "تأكيد؟";
+        clearTimeout(confirmTimer);
+        confirmTimer = setTimeout(() => {
+          $resetBtn.classList.remove("confirming");
+          $resetBtn.textContent = "تصفير";
+        }, 3000);
+        return;
+      }
+      clearTimeout(confirmTimer);
+      $resetBtn.classList.remove("confirming");
+      $resetBtn.textContent = "تصفير";
+      resetStats();
+    });
+
+    // البحث الفوري
+    $search.addEventListener("input", () => {
+      const query = $search.value.trim().toLowerCase();
+      let anyVisible = false;
+
+      $groups.forEach((group) => {
+        const links = Array.from(group.querySelectorAll("a.btn"));
+        let groupVisible = false;
+
+        links.forEach((link) => {
+          const text = link.textContent.toLowerCase();
+          const match = !query || text.includes(query);
+          link.style.display = match ? "flex" : "none";
+          if (match) groupVisible = true;
+        });
+
+        group.style.display = groupVisible ? "block" : "none";
+        if (groupVisible) anyVisible = true;
+      });
+
+      $emptyState.style.display = anyVisible ? "none" : "block";
+    });
+
+    // اختصارات الكيبورد: "/" للبحث، و "Esc" لمسح البحث
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "/" && document.activeElement !== $search) {
+        e.preventDefault();
+        $search.focus();
+      } else if (e.key === "Escape" && document.activeElement === $search) {
+        $search.value = "";
+        $search.dispatchEvent(new Event("input"));
+        $search.blur();
+      }
+    });
+
+    window.mpStats = {
+      get: getStats,
+      increment: incrementStat,
+      reset: resetStats
+    };
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === STATS_KEY) renderStats();
+    });
+
+    renderRecent();
     renderStats();
-  }
-
-  function resetStats() {
-    localStorage.setItem(STATS_KEY, JSON.stringify({ judgment: 0, file: 0, report: 0 }));
-    renderStats();
-  }
-
-  window.mpStats = {
-    get: getStats,
-    increment: incrementStat,
-    reset: resetStats
-  };
-
-  window.addEventListener("storage", (e) => {
-    if (e.key === STATS_KEY) renderStats();
-  });
-
-  renderStats();
+  })();
 </script>
 </body>
 </html>
