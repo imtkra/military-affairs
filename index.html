@@ -529,7 +529,6 @@
     font-weight: 700;
   }
 
-  /* خانة عداد الزوار أسفل القائمة */
   .visitors-box {
     margin-top: 16px;
     background: rgba(6, 8, 13, 0.86);
@@ -735,8 +734,12 @@
           <span class="btn-main"><span class="btn-icon">🏛️</span><span>حكم عسكري للمجلس</span></span>
           <span class="btn-arrow">❮</span>
         </a>
-        <a href="رئاسة.html" class="btn secondary" data-label="حكم عسكري للرئاسه">
-          <span class="btn-main"><span class="btn-icon">👑</span><span>حكم عسكرية للرئاسه</span></span>
+        <a href="رئاسة.html" class="btn secondary" data-label="حكم عسكري للرئاسة">
+          <span class="btn-main"><span class="btn-icon">👑</span><span>حكم عسكري للرئاسة</span></span>
+          <span class="btn-arrow">❮</span>
+        </a>
+        <a href="مسؤولين.html" class="btn secondary" data-label="حكم مسؤولين الشرطة العسكرية">
+          <span class="btn-main"><span class="btn-icon">🎖️</span><span>حكم مسؤولين الشرطة العسكرية</span></span>
           <span class="btn-arrow">❮</span>
         </a>
       </div>
@@ -747,6 +750,10 @@
       <div class="nav-list">
         <a href="اسقاط.html" class="btn secondary" data-label="اسقاط حكم">
           <span class="btn-main"><span class="btn-icon">🔽</span><span>اسقاط حكم</span></span>
+          <span class="btn-arrow">❮</span>
+        </a>
+        <a href="فصل.html" class="btn secondary" data-label="فصل">
+          <span class="btn-main"><span class="btn-icon">🚫</span><span>فصل</span></span>
           <span class="btn-arrow">❮</span>
         </a>
       </div>
@@ -823,7 +830,6 @@
       }
     }
 
-    // منع بسيط للكليك يمين واختصارات النسخ خارج حقول الإدخال
     document.addEventListener("contextmenu", (e) => {
       if (e.target.closest("input, textarea")) return;
       e.preventDefault();
@@ -846,7 +852,6 @@
       }
     });
 
-    // الساعة الحية
     function updateClock() {
       const now = new Date();
       $clock.textContent = now.toLocaleTimeString("ar-SA", {
@@ -858,7 +863,6 @@
     updateClock();
     setInterval(updateClock, 1000);
 
-    // إضاءة تتبع المؤشر داخل البطاقة
     $panel.addEventListener("pointermove", (e) => {
       const rect = $panel.getBoundingClientRect();
       const x = ((e.clientX - rect.left) / rect.width) * 100;
@@ -867,7 +871,6 @@
       $panel.style.setProperty("--mouse-y", `${y.toFixed(1)}%`);
     });
 
-    // عداد الزوار المحلي
     function updateVisitorCount() {
       let current = 0;
       try {
@@ -879,7 +882,6 @@
       $visitorCount.textContent = current.toLocaleString("ar-SA");
     }
 
-    // حفظ وعرض آخر نموذج تم فتحه
     function renderRecent() {
       try {
         const saved = JSON.parse(localStorage.getItem(RECENT_KEY) || "null");
@@ -904,7 +906,6 @@
       });
     });
 
-    // الإحصائيات
     function getStats() {
       try {
         const parsed = JSON.parse(localStorage.getItem(STATS_KEY) || "{}");
@@ -959,7 +960,6 @@
       resetStats();
     });
 
-    // البحث الفوري
     $search.addEventListener("input", () => {
       const query = $search.value.trim().toLowerCase();
       let anyVisible = false;
