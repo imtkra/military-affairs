@@ -3,7 +3,15 @@
   const RECENT_KEY = "mp_last_opened_v1";
   const THEME_KEY = "mp_portal_theme_v1";
   const LOG_ENDPOINT = "https://weathered-pond-3909.jkla-at-1119.workers.dev";
-  const THEME_COLORS = { sand: "#080a0c", steel: "#06090f", olive: "#080a08" };
+
+  const THEMES = [
+    { id: "sand", label: "صحراوي", bg: "#080a0c", swatch: "#d4af37" },
+    { id: "steel", label: "فولاذي", bg: "#06090f", swatch: "#5aa2e8" },
+    { id: "olive", label: "زيتي", bg: "#080a08", swatch: "#8fa85b" },
+    { id: "mono", label: "مونوكروم", bg: "#09090b", swatch: "#e4e4e7" },
+    { id: "slate", label: "فضي", bg: "#080a0e", swatch: "#94a3b8" },
+    { id: "midnight", label: "كحلي", bg: "#05070d", swatch: "#6388d8" }
+  ];
 
   const REASONS_SHERIFF = {
     "بنود الدرجة الأولى": [
@@ -129,6 +137,18 @@
 
   let toastTimer = null;
 
+  function renderThemeButtons() {
+    document.querySelectorAll(".theme-switcher").forEach((wrap) => {
+      wrap.innerHTML = THEMES.map(
+        (t) =>
+          `<button type="button" class="theme-btn" data-set-theme="${t.id}"><span class="swatch swatch-${t.id}" style="background:${t.swatch}"></span><span class="t-label">${t.label}</span></button>`
+      ).join("");
+      wrap.querySelectorAll("[data-set-theme]").forEach((btn) => {
+        btn.addEventListener("click", () => applyTheme(btn.getAttribute("data-set-theme")));
+      });
+    });
+  }
+
   function getReasons(variant) {
     if (variant !== "police") return REASONS_SHERIFF;
     const out = {};
@@ -210,14 +230,14 @@
   }
 
   function applyTheme(theme) {
-    const valid = ["sand", "steel", "olive"].includes(theme) ? theme : "sand";
-    document.documentElement.setAttribute("data-theme", valid);
+    const found = THEMES.find((t) => t.id === theme) || THEMES[0];
+    document.documentElement.setAttribute("data-theme", found.id);
     document.querySelectorAll("[data-set-theme]").forEach((btn) => {
-      btn.classList.toggle("active", btn.getAttribute("data-set-theme") === valid);
+      btn.classList.toggle("active", btn.getAttribute("data-set-theme") === found.id);
     });
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", THEME_COLORS[valid]);
-    try { localStorage.setItem(THEME_KEY, valid); } catch {}
+    if (meta) meta.setAttribute("content", found.bg);
+    try { localStorage.setItem(THEME_KEY, found.id); } catch {}
   }
 
   function showToast(msg, isError = false) {
@@ -465,10 +485,8 @@
   };
 
   document.addEventListener("DOMContentLoaded", () => {
+    renderThemeButtons();
     try { applyTheme(localStorage.getItem(THEME_KEY) || "sand"); } catch { applyTheme("sand"); }
-    document.querySelectorAll("[data-set-theme]").forEach((btn) => {
-      btn.addEventListener("click", () => applyTheme(btn.getAttribute("data-set-theme")));
-    });
     document.querySelectorAll(".panel").forEach((panel) => {
       panel.addEventListener("pointermove", (e) => {
         const rect = panel.getBoundingClientRect();
