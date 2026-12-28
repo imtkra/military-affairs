@@ -5,9 +5,9 @@
   const LOG_ENDPOINT = "https://weathered-pond-3909.jkla-at-1119.workers.dev";
 
   const THEMES = [
-    { id: "sand", label: "صحراوي", bg: "#080a0c", swatch: "#d4af37" },
-    { id: "steel", label: "فولاذي", bg: "#06090f", swatch: "#5aa2e8" },
-    { id: "olive", label: "زيتي", bg: "#080a08", swatch: "#8fa85b" },
+    { id: "sand", label: "صحراوي", bg: "#080a0c", swatch: "#c9b88f" },
+    { id: "steel", label: "فولاذي", bg: "#06090f", swatch: "#6ea4d8" },
+    { id: "olive", label: "زيتي", bg: "#080a08", swatch: "#9bb583" },
     { id: "mono", label: "مونوكروم", bg: "#09090b", swatch: "#e4e4e7" },
     { id: "slate", label: "فضي", bg: "#080a0e", swatch: "#94a3b8" },
     { id: "midnight", label: "كحلي", bg: "#05070d", swatch: "#6388d8" }
