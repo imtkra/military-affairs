@@ -1,31 +1,90 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="sand">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#06070b">
-<title>الشرطة العسكرية | قطاع إدارة الشيرف</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 6L54 15v21c0 13-9 21-22 25-13-4-22-12-22-25V15L32 6z' fill='%230d111b' stroke='%23e5be46' stroke-width='4'/%3E%3Cpath d='M32 18l4 8 9 1-7 6 2 9-8-4-8 4 2-9-7-6 9-1 4-8z' fill='%23f8de84'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#080a0c">
+<title>الشرطة العسكرية</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0e12'/%3E%3Cpath d='M32 7L52 15.5V33c0 12.2-8.4 19.6-20 23.5C20.4 52.6 12 45.2 12 33V15.5L32 7z' fill='%23161b22' stroke='%23c9b88f' stroke-width='3'/%3E%3Cpath d='M32 20l3.4 7.1 7.8.9-5.7 5.3 1.5 7.7-7-3.8-7 3.8 1.5-7.7-5.7-5.3 7.8-.9L32 20z' fill='%23e5d8b8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 
 <style>
+  :root,
+  [data-theme="sand"] {
+    --bg: #080a0c;
+    --panel: rgba(16, 19, 24, 0.84);
+    --panel-solid: #11151a;
+    --card: rgba(20, 24, 30, 0.78);
+    --card-hover: rgba(27, 32, 39, 0.96);
+    --accent: #c9b88f;
+    --accent-bright: #e9dec1;
+    --accent-soft: rgba(201, 184, 143, 0.11);
+    --accent-border: rgba(201, 184, 143, 0.34);
+    --accent-glow: rgba(201, 184, 143, 0.16);
+    --accent-ink: #0d0e0a;
+    --ambient-1: rgba(201, 184, 143, 0.11);
+    --ambient-2: rgba(94, 114, 138, 0.09);
+    --crest-top: #f7eed6;
+    --crest-mid: #c9b88f;
+    --crest-bot: #6d5f41;
+  }
+
+  [data-theme="steel"] {
+    --bg: #06090f;
+    --panel: rgba(13, 18, 28, 0.85);
+    --panel-solid: #0f1521;
+    --card: rgba(17, 24, 36, 0.78);
+    --card-hover: rgba(24, 33, 49, 0.96);
+    --accent: #6ea4d8;
+    --accent-bright: #b6d6f5;
+    --accent-soft: rgba(110, 164, 216, 0.12);
+    --accent-border: rgba(110, 164, 216, 0.36);
+    --accent-glow: rgba(110, 164, 216, 0.18);
+    --accent-ink: #06101a;
+    --ambient-1: rgba(110, 164, 216, 0.12);
+    --ambient-2: rgba(51, 65, 85, 0.14);
+    --crest-top: #dcecfb;
+    --crest-mid: #6ea4d8;
+    --crest-bot: #2e5275;
+  }
+
+  [data-theme="olive"] {
+    --bg: #080a08;
+    --panel: rgba(15, 19, 15, 0.85);
+    --panel-solid: #101510;
+    --card: rgba(20, 25, 20, 0.78);
+    --card-hover: rgba(27, 34, 26, 0.96);
+    --accent: #9bb583;
+    --accent-bright: #cfe0be;
+    --accent-soft: rgba(155, 181, 131, 0.12);
+    --accent-border: rgba(155, 181, 131, 0.35);
+    --accent-glow: rgba(155, 181, 131, 0.17);
+    --accent-ink: #0a1008;
+    --ambient-1: rgba(155, 181, 131, 0.11);
+    --ambient-2: rgba(74, 88, 66, 0.14);
+    --crest-top: #e6f0dc;
+    --crest-mid: #9bb583;
+    --crest-bot: #4b5d3b;
+  }
+
   :root {
-    --bg-void: #040508;
-    --bg-dark: #080a10;
-    --gold: #d4af37;
-    --gold-bright: #f8de84;
-    --gold-deep: #967318;
-    --gold-soft: rgba(212, 175, 55, 0.13);
-    --border-gold: rgba(212, 175, 55, 0.34);
-    --text-main: #faf8f3;
-    --text-muted: #b0a78f;
-    --danger: #ef4444;
-    --radius-lg: 26px;
-    --radius-md: 14px;
-    --mouse-x: 50%;
-    --mouse-y: 0%;
+    --ink: #f3f5f8;
+    --ink-soft: #a0aab8;
+    --ink-muted: #687382;
+    --line: rgba(255, 255, 255, 0.075);
+    --line-strong: rgba(255, 255, 255, 0.14);
+    --ok: #34d399;
+    --danger: #f87171;
+    --radius-2xl: 22px;
+    --radius-xl: 16px;
+    --radius-lg: 13px;
+    --radius-md: 10px;
+    --font-ar: "Alexandria", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    --mx: 50%;
+    --my: 0%;
   }
 
   * {
@@ -35,26 +94,27 @@
     -webkit-tap-highlight-color: transparent;
   }
 
-  body {
-    background-color: var(--bg-void);
-    background-image:
-      radial-gradient(circle at 50% -12%, rgba(212, 175, 55, 0.25), transparent 55%),
-      radial-gradient(circle at 12% 88%, rgba(212, 175, 55, 0.08), transparent 42%),
-      radial-gradient(circle at 88% 82%, rgba(212, 175, 55, 0.07), transparent 42%),
-      linear-gradient(rgba(212, 175, 55, 0.032) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(212, 175, 55, 0.032) 1px, transparent 1px);
-    background-size: 100% 100%, 100% 100%, 100% 100%, 40px 40px, 40px 40px;
-    color: var(--text-main);
-    font-family: "Cairo", system-ui, -apple-system, sans-serif;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    padding: 22px 14px;
+  html, body {
+    min-height: 100%;
     overflow-x: hidden;
-    position: relative;
+  }
+
+  body {
+    font-family: var(--font-ar);
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(ellipse 85% 48% at 50% -12%, var(--ambient-1), transparent 62%),
+      radial-gradient(circle at 8% 90%, var(--ambient-2), transparent 44%),
+      radial-gradient(circle at 92% 78%, var(--ambient-1), transparent 46%),
+      linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 52px 52px, 52px 52px;
+    color: var(--ink);
+    line-height: 1.5;
+    padding: 20px 18px 40px;
     user-select: none;
     -webkit-user-select: none;
+    transition: background-color 0.35s ease;
   }
 
   input, textarea {
@@ -62,552 +122,1267 @@
     -webkit-user-select: text;
   }
 
-  body::before,
-  body::after {
-    content: "";
-    position: fixed;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 34vw;
-    height: 76vh;
-    background-repeat: no-repeat;
-    background-size: contain;
-    opacity: 0.06;
-    pointer-events: none;
-    z-index: 0;
-    filter: drop-shadow(0 0 28px rgba(212, 175, 55, 0.22));
-  }
+  /* SVG theme stop fills */
+  .crest-stop-1 { stop-color: var(--crest-top); transition: stop-color 0.3s ease; }
+  .crest-stop-2 { stop-color: var(--crest-mid); transition: stop-color 0.3s ease; }
+  .crest-stop-3 { stop-color: var(--crest-bot); transition: stop-color 0.3s ease; }
 
-  body::before {
-    left: -2%;
-    background-image: url("https://i.postimg.cc/sgqktMqH/111.png");
-    background-position: left center;
-  }
-
-  body::after {
-    right: -2%;
-    background-image: url("https://i.postimg.cc/FKJBwgHW/Chat-GPT-Image-21-2026-08-52-13.png");
-    background-position: right center;
-  }
-
-  .container {
-    width: 500px;
-    max-width: 100%;
-    background:
-      radial-gradient(420px circle at var(--mouse-x) var(--mouse-y), rgba(248, 222, 132, 0.09), transparent 55%),
-      linear-gradient(165deg, rgba(19, 23, 35, 0.95), rgba(7, 9, 15, 0.98));
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid var(--border-gold);
-    border-radius: var(--radius-lg);
-    padding: 24px 24px 20px;
-    box-shadow:
-      0 32px 76px rgba(0, 0, 0, 0.88),
-      0 0 0 1px rgba(255, 255, 255, 0.04) inset,
-      0 0 46px rgba(212, 175, 55, 0.1);
-    position: relative;
-    z-index: 1;
-    animation: panelEnter 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    opacity: 0;
-    transform: translateY(16px) scale(0.985);
-  }
-
-  .container::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 16%;
-    right: 16%;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
-    border-radius: 999px;
-  }
-
-  @keyframes panelEnter {
-    to { opacity: 1; transform: translateY(0) scale(1); }
-  }
-
-  .top-meta {
+  .shell {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--text-muted);
-    margin-bottom: 14px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid rgba(212, 175, 55, 0.14);
+    flex-direction: column;
+    gap: 16px;
+    animation: slideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    opacity: 0;
+    transform: translateY(12px);
   }
 
-  .status-online {
+  @keyframes slideIn {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Micro utility strip */
+  .utility-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 4px;
+    font-size: 11.5px;
+    color: var(--ink-muted);
+  }
+
+  .status-line {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .live-pill {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    color: var(--gold-bright);
+    gap: 7px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: rgba(52, 211, 153, 0.08);
+    border: 1px solid rgba(52, 211, 153, 0.24);
+    color: var(--ok);
+    font-size: 11px;
+    font-weight: 600;
   }
 
-  .badge-dot {
+  .live-dot {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: var(--gold-bright);
-    box-shadow: 0 0 9px var(--gold-bright);
-    animation: pulseDot 2.2s infinite;
+    background: var(--ok);
+    box-shadow: 0 0 8px var(--ok);
+    animation: blink 2.2s ease-in-out infinite;
   }
 
-  @keyframes pulseDot {
+  @keyframes blink {
     0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.45; transform: scale(0.8); }
+    50% { opacity: 0.4; transform: scale(0.8); }
   }
 
-  .live-clock {
-    font-variant-numeric: tabular-nums;
-    letter-spacing: 0.4px;
-  }
-
-  .header {
-    text-align: center;
-    margin-bottom: 18px;
-  }
-
-  .emblem-frame {
-    width: 88px;
-    height: 88px;
-    margin: 0 auto 10px;
-    border-radius: 50%;
-    padding: 3px;
-    background: linear-gradient(135deg, #fff1be, var(--gold), var(--gold-deep));
-    box-shadow: 0 0 30px rgba(212, 175, 55, 0.32);
-  }
-
-  .emblem-inner {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    background: radial-gradient(circle at 50% 35%, #191f2e, #07090f 78%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid rgba(255, 236, 179, 0.25);
-  }
-
-  .emblem-inner svg {
-    width: 82%;
-    height: 82%;
-    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.65));
-  }
-
-  .badge {
+  .sys-date {
+    color: var(--ink-soft);
+    font-weight: 500;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 3px 13px;
-    border-radius: 999px;
-    background: var(--gold-soft);
-    border: 1px solid var(--border-gold);
-    color: var(--gold-bright);
-    font-size: 11px;
-    font-weight: 800;
-    margin-bottom: 6px;
-  }
-
-  h1 {
-    font-size: 28px;
-    font-weight: 900;
-    background: linear-gradient(180deg, #fff6d6 0%, var(--gold-bright) 50%, var(--gold) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    line-height: 1.25;
-  }
-
-  .subtitle {
-    color: var(--text-muted);
-    font-size: 12px;
-    font-weight: 600;
-    margin-top: 2px;
-  }
-
-  .stats-box {
-    background: rgba(6, 8, 13, 0.84);
-    border: 1px solid rgba(212, 175, 55, 0.26);
-    border-radius: 16px;
-    padding: 13px;
-    margin-bottom: 14px;
-  }
-
-  .stats-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 10px;
-  }
-
-  .stats-title {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    font-size: 12.5px;
-    font-weight: 800;
-    color: var(--gold-bright);
-  }
-
-  .total-pill {
-    background: rgba(212, 175, 55, 0.16);
-    border: 1px solid rgba(212, 175, 55, 0.28);
-    color: var(--text-main);
-    font-size: 11px;
-    font-weight: 700;
-    padding: 1px 9px;
-    border-radius: 999px;
-  }
-
-  .reset-stats-btn {
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(212, 175, 55, 0.28);
-    color: var(--text-muted);
-    border-radius: 8px;
-    padding: 3px 10px;
-    font-size: 11px;
-    font-weight: 700;
-    font-family: inherit;
-    cursor: pointer;
-    transition: 0.2s ease;
-  }
-
-  .reset-stats-btn:hover {
-    color: #fff;
-    border-color: var(--danger);
-    background: rgba(239, 68, 68, 0.16);
-  }
-
-  .reset-stats-btn.confirming {
-    background: var(--danger);
-    border-color: var(--danger);
-    color: #fff;
-  }
-
-  .stats-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
     gap: 8px;
   }
 
-  .stat-card {
-    background: linear-gradient(180deg, rgba(212, 175, 55, 0.11), rgba(16, 20, 30, 0.68));
-    border: 1px solid rgba(212, 175, 55, 0.22);
-    border-radius: 12px;
-    padding: 9px 6px;
-    text-align: center;
-    transition: transform 0.2s ease, border-color 0.2s ease;
+  .sys-sep {
+    opacity: 0.35;
   }
 
-  .stat-card:hover {
-    transform: translateY(-2px);
-    border-color: rgba(212, 175, 55, 0.5);
+  .theme-switcher {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--line);
   }
 
-  .stat-value {
-    font-size: 21px;
-    font-weight: 900;
-    color: var(--gold-bright);
+  .theme-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: none;
+    background: transparent;
+    color: var(--ink-muted);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .theme-btn:hover {
+    color: var(--ink);
+  }
+
+  .theme-btn.active {
+    background: rgba(255, 255, 255, 0.09);
+    color: var(--ink);
+  }
+
+  .swatch {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .swatch-sand { background: #c9b88f; }
+  .swatch-steel { background: #6ea4d8; }
+  .swatch-olive { background: #9bb583; }
+
+  /* Top Command Deck (Hero + Telemetry) */
+  .command-deck {
+    display: grid;
+    grid-template-columns: minmax(0, 1.48fr) minmax(300px, 0.92fr);
+    gap: 16px;
+  }
+
+  /* Hero Card */
+  .hero {
+    position: relative;
+    padding: 28px 30px;
+    border-radius: var(--radius-2xl);
+    background:
+      radial-gradient(ellipse 75% 110% at 88% 50%, var(--accent-soft), transparent 60%),
+      linear-gradient(155deg, rgba(22, 26, 33, 0.9), rgba(10, 12, 16, 0.96));
+    border: 1px solid var(--line-strong);
+    box-shadow:
+      0 26px 60px rgba(0, 0, 0, 0.58),
+      inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  /* Subtle topographic SVG grid background */
+  .hero-pattern {
+    position: absolute;
+    inset: 0;
+    opacity: 0.14;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg width='320' height='200' viewBox='0 0 320 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='0.7' opacity='0.5'%3E%3Cpath d='M-20 140 Q 60 80, 140 130 T 340 100'/%3E%3Cpath d='M-20 160 Q 70 95, 160 150 T 340 120'/%3E%3Cpath d='M-20 120 Q 50 60, 130 105 T 340 80'/%3E%3Cpath d='M-20 95 Q 80 35, 170 85 T 340 50'/%3E%3Ccircle cx='255' cy='46' r='34' stroke-dasharray='3 5'/%3E%3Ccircle cx='255' cy='46' r='54' stroke-dasharray='2 8'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: cover;
+    background-position: left center;
+  }
+
+  /* Slow radar scan beam */
+  .hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 140px;
+    left: -160px;
+    background: linear-gradient(90deg, transparent, var(--accent-soft), transparent);
+    transform: skewX(-18deg);
+    animation: radarSweep 9s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes radarSweep {
+    0%, 20% { left: -180px; opacity: 0; }
+    35% { opacity: 0.7; }
+    65% { left: 115%; opacity: 0; }
+    100% { left: 115%; opacity: 0; }
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 14%;
+    right: 14%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent-bright), transparent);
+    opacity: 0.65;
+  }
+
+  /* Corner tactical brackets */
+  .tick {
+    position: absolute;
+    width: 13px;
+    height: 13px;
+    border-color: var(--accent-border);
+    border-style: solid;
+    pointer-events: none;
+    transition: border-color 0.3s ease;
+  }
+  .tick.tr { top: 10px; right: 10px; border-width: 1.5px 1.5px 0 0; border-top-right-radius: 3px; }
+  .tick.tl { top: 10px; left: 10px; border-width: 1.5px 0 0 1.5px; border-top-left-radius: 3px; }
+  .tick.br { bottom: 10px; right: 10px; border-width: 0 1.5px 1.5px 0; border-bottom-right-radius: 3px; }
+  .tick.bl { bottom: 10px; left: 10px; border-width: 0 0 1.5px 1.5px; border-bottom-left-radius: 3px; }
+
+  .hero-main {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    min-width: 0;
+  }
+
+  .crest-wrap {
+    width: 96px;
+    height: 96px;
+    border-radius: 24px;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.45));
+    border: 1px solid var(--accent-border);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    box-shadow:
+      0 14px 32px rgba(0, 0, 0, 0.55),
+      0 0 34px var(--accent-glow),
+      inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .crest-wrap svg {
+    width: 72px;
+    height: 72px;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.55));
+  }
+
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent-bright);
+    letter-spacing: 0.01em;
+  }
+
+  .hero-kicker .code {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 5px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    color: var(--accent-bright);
+    direction: ltr;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(26px, 3vw, 34px);
+    font-weight: 800;
     line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .hero-copy p {
+    font-size: 13px;
+    color: var(--ink-soft);
+    font-weight: 400;
+  }
+
+  .hero-clock-box {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    padding: 12px 16px;
+    border-radius: var(--radius-lg);
+    background: rgba(8, 10, 14, 0.62);
+    border: 1px solid var(--line);
+    flex-shrink: 0;
+  }
+
+  .clock-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    letter-spacing: 0.04em;
+  }
+
+  .hero-clock {
+    font-family: var(--font-mono);
+    font-size: 23px;
+    font-weight: 700;
+    color: var(--accent-bright);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+    direction: ltr;
+    line-height: 1.15;
+  }
+
+  .hero-greg {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--ink-muted);
+    direction: ltr;
+  }
+
+  /* Telemetry Panel */
+  .telemetry {
+    position: relative;
+    padding: 20px 22px;
+    border-radius: var(--radius-2xl);
+    background: var(--panel);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--line);
+    border-top-color: var(--line-strong);
+    box-shadow: 0 24px 56px rgba(0, 0, 0, 0.54);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .tel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .tel-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .tel-total-badge {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent-bright);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    padding: 2px 9px;
+    border-radius: 999px;
     font-variant-numeric: tabular-nums;
   }
 
-  .stat-label {
-    font-size: 10.5px;
-    color: var(--text-muted);
-    margin-top: 3px;
+  .reset-btn {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--line-strong);
+    color: var(--ink-soft);
+    border-radius: 8px;
+    padding: 5px 11px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .reset-btn:hover {
+    color: var(--ink);
+    border-color: rgba(248, 113, 113, 0.5);
+    background: rgba(248, 113, 113, 0.12);
+  }
+
+  .reset-btn.confirming {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: #0b0e12;
     font-weight: 700;
   }
 
+  .tel-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  .bar-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .bar-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+  }
+
+  .bar-name {
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+
+  .bar-values {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 7px;
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bar-values strong {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    transition: transform 0.2s ease;
+  }
+
+  .bar-values strong.bump {
+    transform: scale(1.16);
+    color: var(--accent-bright);
+  }
+
+  .bar-pct {
+    font-size: 10px;
+    color: var(--ink-muted);
+    min-width: 28px;
+    text-align: left;
+    direction: ltr;
+  }
+
+  .bar-track {
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(270deg, var(--accent-bright), var(--accent));
+    box-shadow: 0 0 10px var(--accent-glow);
+    transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease;
+  }
+
+  /* Main Board */
+  .board {
+    position: relative;
+    padding: 22px 24px 20px;
+    border-radius: var(--radius-2xl);
+    background:
+      radial-gradient(640px circle at var(--mx) var(--my), var(--accent-soft), transparent 55%),
+      var(--panel);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--line);
+    border-top-color: var(--line-strong);
+    box-shadow: 0 26px 64px rgba(0, 0, 0, 0.62);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* Recent resume bar */
   .recent-bar {
     display: none;
     align-items: center;
     justify-content: space-between;
-    background: rgba(212, 175, 55, 0.08);
-    border: 1px dashed rgba(212, 175, 55, 0.35);
-    border-radius: 11px;
-    padding: 7px 12px;
-    margin-bottom: 13px;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--text-muted);
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: var(--radius-md);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .recent-bar-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
   }
 
   .recent-bar a {
-    color: var(--gold-bright);
+    color: var(--accent-bright);
+    font-weight: 700;
     text-decoration: none;
-    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
   }
 
   .recent-bar a:hover {
     text-decoration: underline;
   }
 
-  .search-wrap {
-    position: relative;
-    margin-bottom: 13px;
-  }
-
-  .search-input {
-    width: 100%;
-    background: rgba(8, 10, 16, 0.88);
-    border: 1px solid rgba(212, 175, 55, 0.24);
-    border-radius: 12px;
-    padding: 10px 38px 10px 52px;
-    color: var(--text-main);
-    font-family: inherit;
-    font-size: 13px;
+  .recent-label {
+    color: var(--ink);
     font-weight: 600;
-    outline: none;
-    transition: 0.22s ease;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
-  .search-input::placeholder {
-    color: rgba(176, 167, 143, 0.65);
-  }
-
-  .search-input:focus {
-    border-color: var(--gold);
-    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.16);
-    background: rgba(12, 15, 23, 0.96);
-  }
-
-  .search-icon {
-    position: absolute;
-    right: 13px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--gold);
-    font-size: 15px;
-    pointer-events: none;
-  }
-
-  .shortcut-kbd {
-    position: absolute;
-    left: 11px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 10.5px;
-    font-weight: 800;
-    color: var(--gold-bright);
-    background: rgba(212, 175, 55, 0.12);
-    border: 1px solid rgba(212, 175, 55, 0.28);
-    border-radius: 6px;
-    padding: 1px 7px;
-    pointer-events: none;
-  }
-
-  .section-label {
-    font-size: 11.5px;
-    font-weight: 800;
-    color: var(--gold-bright);
-    text-align: right;
-    margin: 13px 4px 7px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .section-label::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(270deg, rgba(212, 175, 55, 0.35), transparent);
-  }
-
-  .nav-list {
+  /* Search & Filter Toolbar */
+  .toolbar {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 12px;
   }
 
-  .btn {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    text-decoration: none;
-    padding: 11px 14px;
-    border-radius: var(--radius-md);
-    font-weight: 800;
-    font-size: 13.8px;
-    overflow: hidden;
-    transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-  }
-
-  .btn-main {
+  .search-row {
     display: flex;
     align-items: center;
     gap: 10px;
   }
 
-  .btn-icon {
-    width: 30px;
-    height: 30px;
-    border-radius: 9px;
+  .search-wrap {
+    position: relative;
+    flex: 1;
+  }
+
+  .search-icon {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 17px;
+    height: 17px;
+    stroke: var(--accent);
+    pointer-events: none;
+    transition: stroke 0.2s ease;
+  }
+
+  .search-input {
+    width: 100%;
+    background: rgba(7, 9, 12, 0.85);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-lg);
+    padding: 12px 44px 12px 56px;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 500;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  }
+
+  .search-input::placeholder {
+    color: var(--ink-muted);
+  }
+
+  .search-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+    background: rgba(10, 12, 16, 0.96);
+  }
+
+  .kbd {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 2px 8px;
+    pointer-events: none;
+  }
+
+  .cmd-btn {
+    height: 46px;
+    padding: 0 16px;
+    border-radius: var(--radius-lg);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    color: var(--accent-bright);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    font-size: 15px;
-    flex-shrink: 0;
+    gap: 9px;
+    white-space: nowrap;
+    transition: all 0.2s ease;
   }
 
-  .btn-arrow {
-    font-size: 13px;
-    opacity: 0.65;
-    transition: transform 0.2s ease, opacity 0.2s ease;
+  .cmd-btn:hover {
+    background: rgba(255, 255, 255, 0.09);
+    border-color: var(--accent-bright);
   }
 
-  .btn:hover .btn-arrow {
-    transform: translateX(-4px);
-    opacity: 1;
+  .cmd-kbd {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid var(--accent-border);
+    color: var(--accent-bright);
+    direction: ltr;
   }
 
-  .btn.primary {
-    background: linear-gradient(135deg, #c9a227 0%, #f6da7e 52%, #d4af37 100%);
-    color: #090b10;
-    border: 1px solid rgba(255, 243, 198, 0.65);
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.44), 0 0 18px rgba(212, 175, 55, 0.16);
+  .filter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
   }
 
-  .btn.primary .btn-icon {
-    background: rgba(9, 11, 16, 0.15);
+  .tabs {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 12px;
+    background: rgba(7, 9, 12, 0.72);
+    border: 1px solid var(--line);
   }
 
-  .btn.primary::after {
+  .tab {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--ink-soft);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+  }
+
+  .tab:hover {
+    color: var(--ink);
+  }
+
+  .tab.active {
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 700;
+  }
+
+  .view-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 3px;
+    border-radius: 10px;
+    background: rgba(7, 9, 12, 0.72);
+    border: 1px solid var(--line);
+  }
+
+  .view-btn {
+    width: 32px;
+    height: 30px;
+    border-radius: 7px;
+    border: none;
+    background: transparent;
+    color: var(--ink-muted);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+
+  .view-btn:hover { color: var(--ink); }
+  .view-btn.active { background: var(--accent-soft); color: var(--accent-bright); }
+  .view-btn svg { width: 15px; height: 15px; }
+
+  /* Sections & Cards */
+  .nav-area {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .group-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .group-code {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--accent-bright);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    padding: 2px 8px;
+    border-radius: 6px;
+    direction: ltr;
+  }
+
+  .group-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .group-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(270deg, var(--line-strong), transparent);
+  }
+
+  .group-count {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-muted);
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .cards-grid.cols-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 18px 18px;
+    border-radius: var(--radius-lg);
+    background: var(--card);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    text-decoration: none;
+    overflow: hidden;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+    transition:
+      transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
+      border-color 0.22s ease,
+      background 0.22s ease,
+      box-shadow 0.22s ease;
+  }
+
+  .card::before {
     content: "";
     position: absolute;
     top: 0;
-    left: -120%;
-    width: 68%;
+    right: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--accent);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-2px);
+    background: var(--card-hover);
+    border-color: var(--accent-border);
+    box-shadow:
+      0 14px 32px rgba(0, 0, 0, 0.46),
+      0 0 0 1px var(--accent-soft);
+  }
+
+  .card:hover::before {
+    opacity: 1;
+  }
+
+  .card:active {
+    transform: scale(0.985);
+  }
+
+  .card.span-2 {
+    grid-column: span 2;
+  }
+
+  /* Accent-featured cards */
+  .card.featured {
+    background:
+      radial-gradient(ellipse 80% 100% at 95% 50%, var(--accent-soft), transparent 65%),
+      linear-gradient(155deg, rgba(28, 33, 40, 0.94), rgba(16, 20, 25, 0.96));
+    border-color: var(--accent-border);
+    box-shadow:
+      0 12px 28px rgba(0, 0, 0, 0.44),
+      inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  }
+
+  .card.featured::before {
+    opacity: 0.7;
+  }
+
+  /* Primary Hero CTA Card (تحويل لحكم) */
+  .card.hero-cta {
+    background: linear-gradient(125deg, var(--accent-bright) 0%, var(--accent) 62%, var(--crest-bot) 100%);
+    color: var(--accent-ink);
+    border-color: var(--accent-bright);
+    box-shadow:
+      0 14px 34px rgba(0, 0, 0, 0.48),
+      0 0 28px var(--accent-glow);
+  }
+
+  .card.hero-cta::before {
+    display: none;
+  }
+
+  .card.hero-cta::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -90%;
+    width: 55%;
     height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.36), transparent);
-    transform: skewX(-22deg);
-    transition: left 0.58s ease;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.34), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.6s ease;
+    pointer-events: none;
   }
 
-  .btn.primary:hover::after {
-    left: 140%;
+  .card.hero-cta:hover::after {
+    left: 145%;
   }
 
-  .btn.primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 12px 28px rgba(212, 175, 55, 0.32);
+  .card.hero-cta:hover {
+    border-color: #ffffff;
+    box-shadow:
+      0 18px 40px rgba(0, 0, 0, 0.56),
+      0 0 36px var(--accent-glow);
   }
 
-  .btn.secondary {
-    background: rgba(212, 175, 55, 0.068);
-    color: var(--text-main);
-    border: 1px solid rgba(212, 175, 55, 0.24);
+  .card-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
   }
 
-  .btn.secondary .btn-icon {
-    background: rgba(212, 175, 55, 0.13);
-    border: 1px solid rgba(212, 175, 55, 0.22);
+  .card-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid var(--line-strong);
+    color: var(--accent-bright);
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
   }
 
-  .btn.secondary:hover {
-    background: rgba(212, 175, 55, 0.15);
-    border-color: rgba(212, 175, 55, 0.56);
-    color: var(--gold-bright);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.36);
+  .card:hover .card-icon {
+    transform: scale(1.05);
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
   }
 
-  .btn:active {
-    transform: scale(0.985) !important;
+  .card.hero-cta .card-icon {
+    background: rgba(0, 0, 0, 0.14);
+    border-color: rgba(0, 0, 0, 0.18);
+    color: var(--accent-ink);
+  }
+
+  .card.hero-cta:hover .card-icon {
+    background: rgba(0, 0, 0, 0.2);
+    border-color: rgba(0, 0, 0, 0.24);
+  }
+
+  .card-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  .card-top-meta {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .card-code {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    letter-spacing: 0.05em;
+    direction: ltr;
+  }
+
+  .card.featured .card-code {
+    color: var(--accent-bright);
+  }
+
+  .card.hero-cta .card-code {
+    color: rgba(13, 14, 10, 0.65);
+  }
+
+  .card-pill {
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    color: var(--accent-bright);
+  }
+
+  .card.hero-cta .card-pill {
+    background: rgba(0, 0, 0, 0.16);
+    border-color: rgba(0, 0, 0, 0.18);
+    color: var(--accent-ink);
+  }
+
+  .card-title {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .card-desc {
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    font-weight: 400;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .card.hero-cta .card-desc {
+    color: rgba(13, 14, 10, 0.72);
+    font-weight: 500;
+  }
+
+  .card-arrow {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid var(--line);
+    color: var(--ink-muted);
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+  }
+
+  .card:hover .card-arrow {
+    transform: translateX(-3px);
+    color: var(--accent-bright);
+    border-color: var(--accent-border);
+    background: var(--accent-soft);
+  }
+
+  .card.hero-cta .card-arrow {
+    background: rgba(0, 0, 0, 0.12);
+    border-color: rgba(0, 0, 0, 0.15);
+    color: var(--accent-ink);
+  }
+
+  .card.hero-cta:hover .card-arrow {
+    background: rgba(0, 0, 0, 0.22);
+    border-color: rgba(0, 0, 0, 0.26);
+    color: var(--accent-ink);
+  }
+
+  .card-arrow svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  /* List View Mode */
+  .nav-area.is-list .cards-grid,
+  .nav-area.is-list .cards-grid.cols-2 {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .nav-area.is-list .card {
+    padding: 12px 16px;
+    border-radius: 12px;
+  }
+
+  .nav-area.is-list .card.span-2 {
+    grid-column: auto;
+  }
+
+  .nav-area.is-list .card-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+
+  .nav-area.is-list .card-icon svg { width: 17px; height: 17px; }
+
+  .nav-area.is-list .card-body {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
   }
 
   .empty-state {
     display: none;
     text-align: center;
-    padding: 20px 10px;
-    color: var(--text-muted);
-    font-size: 13px;
-    font-weight: 700;
+    padding: 40px 16px;
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--radius-lg);
+    color: var(--ink-soft);
+    font-size: 13.5px;
+    font-weight: 500;
   }
 
-  .visitors-box {
-    margin-top: 16px;
-    background: rgba(6, 8, 13, 0.86);
-    border: 1px solid rgba(212, 175, 55, 0.28);
-    border-radius: 14px;
-    padding: 10px 14px;
+  /* Footer */
+  .footer {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-  }
-
-  .visitors-left {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .visitors-icon {
-    width: 34px;
-    height: 34px;
-    border-radius: 10px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 16px;
-    background: rgba(212, 175, 55, 0.14);
-    border: 1px solid rgba(212, 175, 55, 0.3);
-    color: var(--gold-bright);
-  }
-
-  .visitors-label {
-    font-size: 12px;
-    font-weight: 800;
-    color: var(--text-muted);
-  }
-
-  .visitors-count {
-    font-size: 17px;
-    font-weight: 900;
-    color: var(--gold-bright);
-    font-variant-numeric: tabular-nums;
-    background: rgba(212, 175, 55, 0.12);
-    border: 1px solid rgba(212, 175, 55, 0.25);
-    padding: 2px 12px;
-    border-radius: 999px;
-  }
-
-  footer {
-    margin-top: 14px;
-    padding-top: 12px;
-    border-top: 1px solid rgba(212, 175, 55, 0.18);
-    text-align: center;
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
     font-size: 11.5px;
-    color: var(--text-muted);
+    color: var(--ink-muted);
+  }
+
+  .footer strong {
+    color: var(--accent-bright);
     font-weight: 600;
   }
 
-  footer strong {
-    color: var(--gold-bright);
+  .footer-hints {
+    display: flex;
+    align-items: center;
+    gap: 12px;
   }
 
+  .footer-hints span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .footer-hints kbd {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 1px 6px;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid var(--line);
+    color: var(--ink-soft);
+    direction: ltr;
+  }
+
+  /* Command Palette */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(4, 6, 8, 0.8);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: none;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 11vh 16px 24px;
+    z-index: 1000;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .cmd-dialog {
+    width: 100%;
+    max-width: 560px;
+    background: var(--panel-solid);
+    border: 1px solid var(--accent-border);
+    border-radius: 18px;
+    box-shadow: 0 36px 90px rgba(0, 0, 0, 0.88), 0 0 40px var(--accent-glow);
+    overflow: hidden;
+    animation: popIn 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.97) translateY(-8px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .cmd-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .cmd-head svg {
+    width: 18px;
+    height: 18px;
+    stroke: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .cmd-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .cmd-input::placeholder { color: var(--ink-muted); }
+
+  .cmd-close {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--line);
+    color: var(--ink-soft);
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    cursor: pointer;
+  }
+
+  .cmd-close:hover { color: var(--ink); border-color: var(--line-strong); }
+
+  .cmd-list {
+    max-height: 360px;
+    overflow-y: auto;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .cmd-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 13px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--ink-soft);
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid transparent;
+    transition: all 0.14s ease;
+  }
+
+  .cmd-item.selected,
+  .cmd-item:hover {
+    background: var(--accent-soft);
+    color: var(--ink);
+    border-color: var(--accent-border);
+  }
+
+  .cmd-item-left {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .cmd-item-sub {
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--ink-muted);
+  }
+
+  .cmd-item-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .cmd-item-code {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--accent-bright);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 2px 6px;
+    direction: ltr;
+  }
+
+  .cmd-empty {
+    padding: 26px 16px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--ink-muted);
+    display: none;
+  }
+
+  .cmd-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 16px;
+    border-top: 1px solid var(--line);
+    background: rgba(0, 0, 0, 0.28);
+    font-size: 11px;
+    color: var(--ink-muted);
+  }
+
+  /* Toast */
   .toast {
     position: fixed;
-    bottom: 22px;
+    bottom: 24px;
     left: 50%;
-    transform: translateX(-50%) translateY(20px);
-    background: rgba(14, 18, 28, 0.96);
-    border: 1px solid var(--gold);
-    color: var(--gold-bright);
-    padding: 9px 18px;
+    transform: translateX(-50%) translateY(16px);
+    background: var(--panel-solid);
+    border: 1px solid var(--accent-border);
+    color: var(--accent-bright);
+    padding: 10px 20px;
     border-radius: 999px;
     font-size: 12.5px;
-    font-weight: 800;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+    font-weight: 600;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.72), 0 0 22px var(--accent-glow);
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.25s ease, transform 0.25s ease;
-    z-index: 999;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+    z-index: 1200;
   }
 
   .toast.show {
@@ -615,165 +1390,530 @@
     transform: translateX(-50%) translateY(0);
   }
 
-  ::-webkit-scrollbar { width: 7px; }
-  ::-webkit-scrollbar-track { background: #080a10; }
-  ::-webkit-scrollbar-thumb { background: var(--gold-deep); border-radius: 10px; }
-  ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+  ::-webkit-scrollbar { width: 7px; height: 7px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: #262d36; border-radius: 99px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
 
-  @media (max-width: 768px) {
-    body::before, body::after { display: none; }
-    .container { padding: 20px 16px 18px; border-radius: 20px; }
-    h1 { font-size: 24px; }
-    .btn { padding: 11px 12px; font-size: 13px; }
+  /* Tablet */
+  @media (max-width: 1020px) {
+    .command-deck {
+      grid-template-columns: 1fr;
+    }
+    .cards-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .card.span-2 {
+      grid-column: span 2;
+    }
+  }
+
+  /* Mobile Compact */
+  @media (max-width: 680px) {
+    body {
+      padding: 10px 10px 28px;
+    }
+    .shell { gap: 12px; }
+
+    .utility-strip {
+      gap: 8px;
+      padding: 0 2px;
+    }
+    .sys-date { display: none; }
+    .theme-btn span.t-label { display: none; }
+    .theme-btn { padding: 5px 7px; }
+
+    .hero {
+      padding: 16px 16px;
+      border-radius: 18px;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+    }
+    .hero-main {
+      gap: 13px;
+    }
+    .crest-wrap {
+      width: 58px;
+      height: 58px;
+      border-radius: 15px;
+    }
+    .crest-wrap svg {
+      width: 44px;
+      height: 44px;
+    }
+    .hero-copy h1 { font-size: 21px; }
+    .hero-copy p { font-size: 11.5px; }
+    .hero-clock-box {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border-radius: 11px;
+    }
+    .clock-label { display: none; }
+    .hero-clock { font-size: 16px; }
+    .tick { width: 9px; height: 9px; }
+
+    .telemetry {
+      padding: 14px 14px;
+      border-radius: 18px;
+      gap: 10px;
+    }
+    .tel-bars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .bar-meta {
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      text-align: center;
+    }
+    .bar-name { font-size: 10px; white-space: nowrap; }
+    .bar-values strong { font-size: 14px; }
+    .bar-pct { display: none; }
+    .bar-track { height: 4px; }
+
+    .board {
+      padding: 14px 12px 16px;
+      border-radius: 18px;
+      gap: 14px;
+    }
+    .recent-bar {
+      padding: 8px 11px;
+      font-size: 11.5px;
+    }
+    .search-input {
+      padding: 10px 38px 10px 14px;
+      font-size: 13px;
+    }
+    .kbd, .cmd-kbd, .view-toggle, .footer-hints { display: none; }
+    .cmd-btn { height: 42px; padding: 0 13px; font-size: 12px; }
+
+    .tabs {
+      width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab { font-size: 11.5px; padding: 6px 12px; }
+
+    .nav-area { gap: 18px; }
+    .cards-grid,
+    .cards-grid.cols-2 {
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+    .card.span-2 { grid-column: auto; }
+    .card { padding: 13px 14px; border-radius: 12px; }
+    .card-icon { width: 38px; height: 38px; border-radius: 10px; }
+    .card-icon svg { width: 18px; height: 18px; }
+    .card-title { font-size: 13.5px; }
+    .card-desc { font-size: 11px; }
+    .card-arrow { width: 26px; height: 26px; }
+
+    .footer {
+      flex-direction: column;
+      text-align: center;
+      font-size: 11px;
+      gap: 4px;
+    }
   }
 </style>
 </head>
 <body>
 
-<main class="container" id="panel">
-  <div class="top-meta">
-    <span class="status-online"><span class="badge-dot"></span>النظام جاهز</span>
-    <span class="live-clock" id="live-clock">--:--:--</span>
+<div class="shell">
+  <!-- Micro Utility Bar -->
+  <div class="utility-strip">
+    <div class="status-line">
+      <span class="live-pill"><span class="live-dot"></span>غرفة العمليات • متصل</span>
+      <span class="sys-date">
+        <span id="date-hijri">—</span>
+        <span class="sys-sep">|</span>
+        <span id="date-greg">—</span>
+      </span>
+    </div>
+
+    <div class="theme-switcher" role="group" aria-label="اختيار مظهر البوابة">
+      <button type="button" class="theme-btn active" data-set-theme="sand" title="صحراوي تكتيكي">
+        <span class="swatch swatch-sand"></span>
+        <span class="t-label">صحراوي</span>
+      </button>
+      <button type="button" class="theme-btn" data-set-theme="steel" title="فولاذي أمني">
+        <span class="swatch swatch-steel"></span>
+        <span class="t-label">فولاذي</span>
+      </button>
+      <button type="button" class="theme-btn" data-set-theme="olive" title="عسكري زيتي">
+        <span class="swatch swatch-olive"></span>
+        <span class="t-label">زيتي</span>
+      </button>
+    </div>
   </div>
 
-  <header class="header">
-    <div class="emblem-frame" aria-hidden="true">
-      <div class="emblem-inner">
-        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="goldGrad" x1="15" y1="10" x2="105" y2="110" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#FFF2C2"/>
-              <stop offset="48%" stop-color="#E5BE46"/>
-              <stop offset="100%" stop-color="#9B7516"/>
-            </linearGradient>
-          </defs>
-          <path d="M24 84C14 66 16 42 32 26" stroke="url(#goldGrad)" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 6"/>
-          <path d="M96 84C106 66 104 42 88 26" stroke="url(#goldGrad)" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 6"/>
-          <path d="M60 18L94 31V61C94 82 79 97 60 104C41 97 26 82 26 61V31L60 18Z" fill="#0D111B" stroke="url(#goldGrad)" stroke-width="3.6"/>
-          <path d="M36 42L84 82M84 42L36 82" stroke="url(#goldGrad)" stroke-width="3.2" stroke-linecap="round"/>
-          <path d="M60 35L66.5 49.5L82 51.5L70.8 62.3L73.6 77.8L60 70.2L46.4 77.8L49.2 62.3L38 51.5L53.5 49.5L60 35Z" fill="url(#goldGrad)" stroke="#0D111B" stroke-width="1.5"/>
-          <circle cx="60" cy="57" r="5" fill="#0D111B" stroke="#FFF2C2" stroke-width="1.5"/>
-        </svg>
-      </div>
-    </div>
+  <!-- Top Command Deck -->
+  <div class="command-deck">
+    <header class="hero">
+      <div class="hero-pattern" aria-hidden="true"></div>
+      <span class="tick tr" aria-hidden="true"></span>
+      <span class="tick tl" aria-hidden="true"></span>
+      <span class="tick br" aria-hidden="true"></span>
+      <span class="tick bl" aria-hidden="true"></span>
 
-    <div class="badge">بوليتو • قطاع إدارة الشيرف</div>
-    <h1>الشرطة العسكرية</h1>
-    <p class="subtitle">بوابة النماذج والملفات والأحكام العسكرية</p>
-  </header>
+      <div class="hero-main">
+        <div class="crest-wrap" aria-hidden="true">
+          <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="mpCrestGrad" x1="16" y1="10" x2="104" y2="112" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" class="crest-stop-1"/>
+                <stop offset="52%" class="crest-stop-2"/>
+                <stop offset="100%" class="crest-stop-3"/>
+              </linearGradient>
+            </defs>
+            <!-- Outer tactical ring ticks -->
+            <circle cx="60" cy="60" r="54" stroke="url(#mpCrestGrad)" stroke-width="1.4" stroke-dasharray="3 7" opacity="0.55"/>
+            <!-- Side chevrons / wings -->
+            <path d="M16 54L24 48M16 64L24 58M104 54L96 48M104 64L96 58" stroke="url(#mpCrestGrad)" stroke-width="2.4" stroke-linecap="round"/>
+            <!-- Main armored shield -->
+            <path d="M60 13L92 25.5V59C92 81.5 78 96.5 60 105C42 96.5 28 81.5 28 59V25.5L60 13Z" fill="#0B0E12" stroke="url(#mpCrestGrad)" stroke-width="3.6" stroke-linejoin="round"/>
+            <!-- Inner bevel -->
+            <path d="M60 21L85 30.8V58C85 76.2 74 88.4 60 95.6C46 88.4 35 76.2 35 58V30.8L60 21Z" fill="rgba(255,255,255,0.035)" stroke="url(#mpCrestGrad)" stroke-width="1.2" opacity="0.8"/>
+            <!-- Military chevrons bottom -->
+            <path d="M44 74L60 83L76 74" stroke="url(#mpCrestGrad)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M48 67L60 74L72 67" stroke="url(#mpCrestGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/>
+            <!-- Command star -->
+            <path d="M60 32L65.4 43.8L78.4 45.3L68.8 54.1L71.3 66.8L60 60.4L48.7 66.8L51.2 54.1L41.6 45.3L54.6 43.8L60 32Z" fill="url(#mpCrestGrad)" stroke="#0B0E12" stroke-width="1.4"/>
+            <circle cx="60" cy="50.5" r="3.4" fill="#0B0E12"/>
+          </svg>
+        </div>
 
-  <section class="stats-box" aria-label="إحصائيات النسخ">
-    <div class="stats-header">
-      <div class="stats-title">
-        <span>📊 سجل مرات النسخ</span>
-        <span class="total-pill" id="count-total">الإجمالي: 0</span>
+        <div class="hero-copy">
+          <div class="hero-kicker">
+            <span class="code">MP • PB</span>
+            <span>بوليتو • قطاع إدارة الشيرف</span>
+          </div>
+          <h1>الشرطة العسكرية</h1>
+          <p>البوابة الموحدة للنماذج والتحقيقات والأحكام العسكرية</p>
+        </div>
       </div>
-      <button type="button" class="reset-stats-btn" id="reset-btn">تصفير</button>
-    </div>
-    <div class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-value" id="count-judgment">0</div>
-        <div class="stat-label">تحويل لحكم</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-value" id="count-file">0</div>
-        <div class="stat-label">نسخ الملف</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-value" id="count-report">0</div>
-        <div class="stat-label">نسخ التقرير</div>
-      </div>
-    </div>
-  </section>
 
-  <div class="recent-bar" id="recent-bar">
-    <span>آخر نموذج فتحته:</span>
-    <a href="#" id="recent-link">-</a>
+      <div class="hero-clock-box">
+        <span class="clock-label">التوقيت المحلي</span>
+        <span class="hero-clock" id="live-clock">--:--:--</span>
+        <span class="hero-greg" id="live-greg">----/--/--</span>
+      </div>
+    </header>
+
+    <section class="telemetry" aria-label="إحصائيات النسخ">
+      <div class="tel-head">
+        <div class="tel-title">
+          <span>سجل عمليات النسخ</span>
+          <span class="tel-total-badge" id="count-total">0</span>
+        </div>
+        <button type="button" class="reset-btn" id="reset-btn">تصفير السجل</button>
+      </div>
+
+      <div class="tel-bars">
+        <div class="bar-item">
+          <div class="bar-meta">
+            <span class="bar-name">تحويل لحكم</span>
+            <span class="bar-values">
+              <strong id="count-judgment">0</strong>
+              <span class="bar-pct" id="pct-judgment">0%</span>
+            </span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" id="bar-judgment"></div></div>
+        </div>
+
+        <div class="bar-item">
+          <div class="bar-meta">
+            <span class="bar-name">نسخ الملف</span>
+            <span class="bar-values">
+              <strong id="count-file">0</strong>
+              <span class="bar-pct" id="pct-file">0%</span>
+            </span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" id="bar-file"></div></div>
+        </div>
+
+        <div class="bar-item">
+          <div class="bar-meta">
+            <span class="bar-name">نسخ التقرير</span>
+            <span class="bar-values">
+              <strong id="count-report">0</strong>
+              <span class="bar-pct" id="pct-report">0%</span>
+            </span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" id="bar-report"></div></div>
+        </div>
+      </div>
+    </section>
   </div>
 
-  <div class="search-wrap">
-    <span class="search-icon" aria-hidden="true">⌕</span>
-    <input
-      type="search"
-      id="nav-search"
-      class="search-input"
-      placeholder="ابحث سريعاً عن نموذج أو حكم..."
-      autocomplete="off"
-      aria-label="البحث في النماذج"
-    >
-    <span class="shortcut-kbd">/</span>
+  <!-- Main Workspace -->
+  <main class="board" id="board">
+    <div class="recent-bar" id="recent-bar">
+      <div class="recent-bar-left">
+        <span>آخر نموذج تم فتحه:</span>
+        <span class="recent-label" id="recent-name">—</span>
+      </div>
+      <a href="#" id="recent-link">فتح الآن ❮</a>
+    </div>
+
+    <div class="toolbar">
+      <div class="search-row">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input
+            type="search"
+            id="nav-search"
+            class="search-input"
+            placeholder="ابحث بالاسم أو الكود مثل INV أو حكم..."
+            autocomplete="off"
+            aria-label="البحث في النماذج"
+          >
+          <span class="kbd">/</span>
+        </div>
+
+        <button type="button" class="cmd-btn" id="open-cmd" aria-haspopup="dialog">
+          <span>أوامر سريعة</span>
+          <span class="cmd-kbd">Ctrl+K</span>
+        </button>
+      </div>
+
+      <div class="filter-bar">
+        <div class="tabs" role="tablist" aria-label="تصفية الأقسام">
+          <button type="button" class="tab active" role="tab" aria-selected="true" data-filter="all">الكل</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-filter="investigation">التحقيق والتقارير</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-filter="judgments">الأحكام العسكرية</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-filter="admin">إدارة القرارات</button>
+        </div>
+
+        <div class="view-toggle" aria-label="طريقة العرض">
+          <button type="button" class="view-btn active" id="view-grid" title="عرض شبكة" aria-pressed="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          </button>
+          <button type="button" class="view-btn" id="view-list" title="عرض قائمة" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <nav class="nav-area" id="nav-area" aria-label="روابط النماذج">
+      <!-- 01 -->
+      <section class="group" data-group="investigation">
+        <div class="group-head">
+          <span class="group-code">SEC-01</span>
+          <span class="group-title">التحقيق والتقارير</span>
+          <span class="group-line"></span>
+          <span class="group-count" data-count>3</span>
+        </div>
+        <div class="cards-grid">
+          <a href="الاستدعاء.html" class="card" data-code="INV-01" data-label="استدعاء" data-cat="التحقيق" data-desc="إصدار تبليغ استدعاء رسمي">
+            <div class="card-left">
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+              </span>
+              <div class="card-body">
+                <div class="card-top-meta"><span class="card-code">INV-01</span></div>
+                <span class="card-title">استدعاء</span>
+                <span class="card-desc">إصدار تبليغ استدعاء رسمي</span>
+              </div>
+            </div>
+            <span class="card-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </span>
+          </a>
+
+          <a href="ملف.html" class="card featured" data-code="INV-02" data-label="ملف التحقيق" data-cat="التحقيق" data-desc="إنشاء وتوثيق محضر التحقيق">
+            <div class="card-left">
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>
+              </span>
+              <div class="card-body">
+                <div class="card-top-meta">
+                  <span class="card-code">INV-02</span>
+                  <span class="card-pill">أساسي</span>
+                </div>
+                <span class="card-title">ملف التحقيق</span>
+                <span class="card-desc">إنشاء وتوثيق محضر التحقيق</span>
+              </div>
+            </div>
+            <span class="card-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </span>
+          </a>
+
+          <a href="تقارير.html" class="card featured" data-code="INV-03" data-label="تقارير" data-cat="التقارير" data-desc="إعداد ورفع التقرير الميداني">
+            <div class="card-left">
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg>
+              </span>
+              <div class="card-body">
+                <div class="card-top-meta">
+                  <span class="card-code">INV-03</span>
+                  <span class="card-pill">أساسي</span>
+                </div>
+                <span class="card-title">تقارير</span>
+                <span class="card-desc">إعداد ورفع التقرير الميداني</span>
+              </div>
+            </div>
+            <span class="card-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 02 -->
+      <section class="group" data-group="judgments">
+        <div class="group-head">
+          <span class="group-code">SEC-02</span>
+          <span class="group-title">الأحكام العسكرية</span>
+          <span class="group-line"></span>
+          <span class="group-count" data-count>4</span>
+        </div>
+        <div class="cards-grid cols-2">
+          <a href="تحويل ملف تحقيق إلى قرار حكم.html" class="card hero-cta span-2" data-code="JUD-01" data-label="ملف تحقيق ( تحويل حكم عسكري )" data-cat="الأحكام" data-desc="تحليل القضية وتوليد قرار الحكم الجاهز تلقائياً">
+            <div class="card-left">
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="m19 8 3 8a5 5 0 0 1-6 0z"/><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"/><path d="m5 8 3 8a5 5 0 0 1-6 0z"/><path d="M7 21h10"/></svg>
+              </span>
+              <div class="card-body">
+                <div class="card-top-meta">
+                  <span class="card-code">JUD-01</span>
+                  <span class="card-pill">الأداة الرئيسية</span>
+                </div>
+                <span class="card-title">ملف تحقيق ( تحويل حكم عسكري )</span>
+                <span class="card-desc">تحليل القضية وتوليد قرار الحكم الجاهز تلقائياً</span>
+              </div>
+            </div>
+            <span class="card-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </span>
+          </a>
+
+          <a href="قضاء.html" class="card" data-code="JUD-02" data-label="حكم عسكري للمجلس" data-cat="الأحكام" data-desc="صياغة قرارات المجلس العسكري">
+            <div class="card-left">
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>
+              </span>
+              <div class="card-body">
+                <div class="card-top-meta"><span class="card-code">JUD-02</span></div>
+                <span class="card-title">حكم عسكري للمجلس</span>
+                <span class="card-desc">صياغة قرارات المجلس العسكري</span>
+              </div>
+            </div>
+            <span class="card-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </span>
+          </a>
+
+          <a href="رئاسة.html" class="card" data-code="JUD-03" data-label="حكم عسكري للرئاسة" data-cat="الأحكام" data-desc="القرارات المرفوعة للرئاسة">
+            <div class="card-left">
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7z"/><path d="M5 20h14"/></svg>
+              </span>
+              <div class="card-body">
+                <div class="card-top-meta"><span class="card-code">JUD-03</span></div>
+                <span class="card-title">حكم عسكري للرئاسة</span>
+                <span class="card-desc">القرارات المرفوعة للرئاسة</span>
+              </div>
+            </div>
+            <span class="card-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </span>
+          </a>
+
+          <a href="مسؤولين.html" class="card span-2" data-code="JUD-04" data-label="حكم مسؤولين الشرطة العسكرية" data-cat="الأحكام" data-desc="القرارات الخاصة بالقيادات والمسؤولين">
+            <div class="card-left">
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+              </span>
+              <div class="card-body">
+                <div class="card-top-meta"><span class="card-code">JUD-04</span></div>
+                <span class="card-title">حكم مسؤولين الشرطة العسكرية</span>
+                <span class="card-desc">القرارات الخاصة بالقيادات والمسؤولين</span>
+              </div>
+            </div>
+            <span class="card-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 03 -->
+      <section class="group" data-group="admin">
+        <div class="group-head">
+          <span class="group-code">SEC-03</span>
+          <span class="group-title">إدارة القرارات</span>
+          <span class="group-line"></span>
+          <span class="group-count" data-count>1</span>
+        </div>
+        <div class="cards-grid cols-2">
+          <a href="اسقاط.html" class="card span-2" data-code="ADM-01" data-label="اسقاط حكم" data-cat="الإدارة" data-desc="إلغاء أو تخفيف حكم عسكري قائم">
+            <div class="card-left">
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+              </span>
+              <div class="card-body">
+                <div class="card-top-meta"><span class="card-code">ADM-01</span></div>
+                <span class="card-title">اسقاط حكم</span>
+                <span class="card-desc">إلغاء أو تخفيف حكم عسكري قائم</span>
+              </div>
+            </div>
+            <span class="card-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </span>
+          </a>
+        </div>
+      </section>
+    </nav>
+
+    <div class="empty-state" id="empty-state">لا توجد نماذج مطابقة لبحثك.</div>
+
+    <footer class="footer">
+      <span><strong>الشرطة العسكرية</strong> © 2026 — قطاع إدارة الشيرف بمقاطعة بوليتو</span>
+      <div class="footer-hints">
+        <span>بحث <kbd>/</kbd></span>
+        <span>أوامر <kbd>Ctrl+K</kbd></span>
+        <span>إغلاق <kbd>Esc</kbd></span>
+      </div>
+    </footer>
+  </main>
+</div>
+
+<!-- Command Palette -->
+<div class="modal-backdrop" id="cmd-modal" aria-hidden="true">
+  <div class="cmd-dialog" role="dialog" aria-modal="true" aria-label="الأوامر السريعة">
+    <div class="cmd-head">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+      </svg>
+      <input
+        type="text"
+        id="cmd-input"
+        class="cmd-input"
+        placeholder="اكتب اسم النموذج أو الكود للانتقال المباشر..."
+        autocomplete="off"
+      >
+      <button type="button" class="cmd-close" id="close-cmd" aria-label="إغلاق">ESC</button>
+    </div>
+    <div class="cmd-list" id="cmd-list"></div>
+    <div class="cmd-empty" id="cmd-empty">لا يوجد نموذج مطابق.</div>
+    <div class="cmd-foot">
+      <span>التنقل بالأسهم ↑ ↓</span>
+      <span>فتح النموذج بـ Enter</span>
+    </div>
   </div>
-
-  <nav id="nav-container" aria-label="روابط النماذج">
-    <div class="nav-group" data-group>
-      <div class="section-label">التحقيق والتقارير</div>
-      <div class="nav-list">
-        <a href="الاستدعاء.html" class="btn secondary" data-label="استدعاء">
-          <span class="btn-main"><span class="btn-icon">📢</span><span>استدعاء</span></span>
-          <span class="btn-arrow">❮</span>
-        </a>
-        <a href="ملف.html" class="btn primary" data-label="ملف التحقيق">
-          <span class="btn-main"><span class="btn-icon">📂</span><span>ملف التحقيق</span></span>
-          <span class="btn-arrow">❮</span>
-        </a>
-        <a href="تقارير.html" class="btn primary" data-label="تقارير">
-          <span class="btn-main"><span class="btn-icon">📝</span><span>تقارير</span></span>
-          <span class="btn-arrow">❮</span>
-        </a>
-      </div>
-    </div>
-
-    <div class="nav-group" data-group>
-      <div class="section-label">الأحكام العسكرية</div>
-      <div class="nav-list">
-        <a href="تحويل ملف تحقيق إلى قرار حكم.html" class="btn primary" data-label="ملف تحقيق ( تحويل حكم عسكري )">
-          <span class="btn-main"><span class="btn-icon">⚖️</span><span>ملف تحقيق ( تحويل حكم عسكري )</span></span>
-          <span class="btn-arrow">❮</span>
-        </a>
-        <a href="قضاء.html" class="btn secondary" data-label="حكم عسكري للمجلس">
-          <span class="btn-main"><span class="btn-icon">🏛️</span><span>حكم عسكري للمجلس</span></span>
-          <span class="btn-arrow">❮</span>
-        </a>
-        <a href="رئاسة.html" class="btn secondary" data-label="حكم عسكري للرئاسة">
-          <span class="btn-main"><span class="btn-icon">👑</span><span>حكم عسكري للرئاسة</span></span>
-          <span class="btn-arrow">❮</span>
-        </a>
-        <a href="مسؤولين.html" class="btn secondary" data-label="حكم مسؤولين الشرطة العسكرية">
-          <span class="btn-main"><span class="btn-icon">🎖️</span><span>حكم مسؤولين الشرطة العسكرية</span></span>
-          <span class="btn-arrow">❮</span>
-        </a>
-      </div>
-    </div>
-
-    <div class="nav-group" data-group>
-      <div class="section-label">الإجراءات الإدارية</div>
-      <div class="nav-list">
-        <a href="اسقاط.html" class="btn secondary" data-label="اسقاط حكم">
-          <span class="btn-main"><span class="btn-icon">🔽</span><span>اسقاط حكم</span></span>
-          <span class="btn-arrow">❮</span>
-        </a>
-        <a href="فصل.html" class="btn secondary" data-label="فصل">
-          <span class="btn-main"><span class="btn-icon">🚫</span><span>فصل</span></span>
-          <span class="btn-arrow">❮</span>
-        </a>
-      </div>
-    </div>
-  </nav>
-
-  <div class="empty-state" id="empty-state">لا توجد نتائج مطابقة لبحثك.</div>
-
-  <section class="visitors-box" aria-label="عدد الزوار">
-    <div class="visitors-left">
-      <span class="visitors-icon" aria-hidden="true">👁️</span>
-      <span class="visitors-label">عدد الزوار</span>
-    </div>
-    <span class="visitors-count" id="visitor-count">0</span>
-  </section>
-
-  <footer>
-    الشرطة العسكرية التابعة لقطاع إدارة الشيرف بمقاطعة بوليتو © <strong>2026</strong>
-  </footer>
-</main>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -781,27 +1921,63 @@
   (() => {
     const STATS_KEY = "mp_copy_stats_v1";
     const RECENT_KEY = "mp_last_opened_v1";
-    const VISITORS_KEY = "mp_visitors_count_v1";
+    const VIEW_KEY = "mp_portal_view_v2";
+    const THEME_KEY = "mp_portal_theme_v1";
     const LOG_ENDPOINT = "https://weathered-pond-3909.jkla-at-1119.workers.dev";
 
-    const $panel = document.getElementById("panel");
+    const $html = document.documentElement;
+    const $board = document.getElementById("board");
+    const $navArea = document.getElementById("nav-area");
     const $clock = document.getElementById("live-clock");
+    const $liveGreg = document.getElementById("live-greg");
+    const $dateHijri = document.getElementById("date-hijri");
+    const $dateGreg = document.getElementById("date-greg");
+
     const $judgment = document.getElementById("count-judgment");
     const $file = document.getElementById("count-file");
     const $report = document.getElementById("count-report");
     const $total = document.getElementById("count-total");
+    const $pctJudgment = document.getElementById("pct-judgment");
+    const $pctFile = document.getElementById("pct-file");
+    const $pctReport = document.getElementById("pct-report");
+    const $barJudgment = document.getElementById("bar-judgment");
+    const $barFile = document.getElementById("bar-file");
+    const $barReport = document.getElementById("bar-report");
     const $resetBtn = document.getElementById("reset-btn");
-    const $search = document.getElementById("nav-search");
-    const $emptyState = document.getElementById("empty-state");
+
     const $recentBar = document.getElementById("recent-bar");
     const $recentLink = document.getElementById("recent-link");
-    const $visitorCount = document.getElementById("visitor-count");
+    const $recentName = document.getElementById("recent-name");
+    const $search = document.getElementById("nav-search");
+    const $emptyState = document.getElementById("empty-state");
     const $toast = document.getElementById("toast");
-    const $groups = Array.from(document.querySelectorAll("[data-group]"));
-    const $links = Array.from(document.querySelectorAll("nav a.btn"));
 
+    const $groups = Array.from(document.querySelectorAll("[data-group]"));
+    const $tabs = Array.from(document.querySelectorAll(".tab"));
+    const $cards = Array.from(document.querySelectorAll("nav a.card"));
+    const $themeBtns = Array.from(document.querySelectorAll("[data-set-theme]"));
+    const $viewGrid = document.getElementById("view-grid");
+    const $viewList = document.getElementById("view-list");
+
+    const $cmdModal = document.getElementById("cmd-modal");
+    const $cmdInput = document.getElementById("cmd-input");
+    const $cmdList = document.getElementById("cmd-list");
+    const $cmdEmpty = document.getElementById("cmd-empty");
+    const $openCmd = document.getElementById("open-cmd");
+    const $closeCmd = document.getElementById("close-cmd");
+
+    const allForms = $cards.map((card) => ({
+      href: card.getAttribute("href"),
+      code: card.getAttribute("data-code") || "",
+      label: card.getAttribute("data-label") || card.textContent.trim(),
+      desc: card.getAttribute("data-desc") || "",
+      cat: card.getAttribute("data-cat") || ""
+    }));
+
+    let activeFilter = "all";
     let confirmTimer = null;
     let toastTimer = null;
+    let cmdSelectedIndex = 0;
 
     function showToast(msg) {
       $toast.textContent = msg;
@@ -830,6 +2006,276 @@
       }
     }
 
+    // Theme switcher
+    const themeColors = { sand: "#080a0c", steel: "#06090f", olive: "#080a08" };
+    function applyTheme(theme) {
+      const valid = ["sand", "steel", "olive"].includes(theme) ? theme : "sand";
+      $html.setAttribute("data-theme", valid);
+      $themeBtns.forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-set-theme") === valid);
+      });
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute("content", themeColors[valid]);
+      try {
+        localStorage.setItem(THEME_KEY, valid);
+      } catch {}
+    }
+
+    $themeBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const chosen = btn.getAttribute("data-set-theme");
+        applyTheme(chosen);
+      });
+    });
+
+    try {
+      const savedTheme = localStorage.getItem(THEME_KEY);
+      if (savedTheme) applyTheme(savedTheme);
+    } catch {}
+
+    // Date & Clock
+    function updateDateTime() {
+      const now = new Date();
+      $clock.textContent = now.toLocaleTimeString("en-GB", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false
+      });
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      $liveGreg.textContent = `${y}/${m}/${d}`;
+      $dateGreg.textContent = now.toLocaleDateString("ar-SA", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      });
+      try {
+        $dateHijri.textContent = new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura", {
+          day: "numeric",
+          month: "long",
+          year: "numeric"
+        }).format(now);
+      } catch {
+        $dateHijri.textContent = `${y}/${m}/${d}`;
+      }
+    }
+    updateDateTime();
+    setInterval(updateDateTime, 1000);
+
+    // Subtle pointer spotlight on board
+    $board.addEventListener("pointermove", (e) => {
+      const rect = $board.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 100;
+      const y = ((e.clientY - rect.top) / rect.height) * 100;
+      $board.style.setProperty("--mx", `${x.toFixed(1)}%`);
+      $board.style.setProperty("--my", `${y.toFixed(1)}%`);
+    });
+
+    // Recent opened
+    function recordRecent(href, label) {
+      try {
+        localStorage.setItem(RECENT_KEY, JSON.stringify({ href, label }));
+      } catch {}
+    }
+
+    function renderRecent() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(RECENT_KEY) || "null");
+        if (saved && saved.href && saved.label) {
+          $recentLink.href = saved.href;
+          $recentName.textContent = saved.label;
+          $recentBar.style.display = "flex";
+        }
+      } catch {}
+    }
+
+    $cards.forEach((card) => {
+      card.addEventListener("click", () => {
+        const href = card.getAttribute("href");
+        const label = card.getAttribute("data-label") || card.textContent.trim();
+        recordRecent(href, label);
+        sendAuditLog("open_form", label);
+      });
+    });
+
+    // View mode
+    function setViewMode(mode) {
+      const isList = mode === "list";
+      $navArea.classList.toggle("is-list", isList);
+      $viewGrid.classList.toggle("active", !isList);
+      $viewGrid.setAttribute("aria-pressed", String(!isList));
+      $viewList.classList.toggle("active", isList);
+      $viewList.setAttribute("aria-pressed", String(isList));
+      try {
+        localStorage.setItem(VIEW_KEY, isList ? "list" : "grid");
+      } catch {}
+    }
+
+    $viewGrid.addEventListener("click", () => setViewMode("grid"));
+    $viewList.addEventListener("click", () => setViewMode("list"));
+
+    try {
+      const savedView = localStorage.getItem(VIEW_KEY);
+      if (savedView === "list" || savedView === "grid") setViewMode(savedView);
+    } catch {}
+
+    // Filtering & search
+    function applyFilters() {
+      const query = $search.value.trim().toLowerCase();
+      let anyVisible = false;
+
+      $groups.forEach((group) => {
+        const groupName = group.getAttribute("data-group");
+        const allowed = activeFilter === "all" || activeFilter === groupName;
+        const cards = Array.from(group.querySelectorAll("a.card"));
+        let visibleCount = 0;
+
+        if (allowed) {
+          cards.forEach((card) => {
+            const haystack = `${card.getAttribute("data-code") || ""} ${card.getAttribute("data-label") || ""} ${card.getAttribute("data-desc") || ""} ${card.getAttribute("data-cat") || ""}`.toLowerCase();
+            const match = !query || haystack.includes(query);
+            card.style.display = match ? "flex" : "none";
+            if (match) visibleCount += 1;
+          });
+        }
+
+        const badge = group.querySelector("[data-count]");
+        if (badge) badge.textContent = String(visibleCount);
+        group.style.display = visibleCount > 0 ? "block" : "none";
+        if (visibleCount > 0) anyVisible = true;
+      });
+
+      $emptyState.style.display = anyVisible ? "none" : "block";
+    }
+
+    $tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        $tabs.forEach((t) => {
+          t.classList.remove("active");
+          t.setAttribute("aria-selected", "false");
+        });
+        tab.classList.add("active");
+        tab.setAttribute("aria-selected", "true");
+        activeFilter = tab.getAttribute("data-filter");
+        applyFilters();
+      });
+    });
+
+    $search.addEventListener("input", applyFilters);
+
+    // Command Palette (Ctrl+K)
+    function renderCmdList(filterText) {
+      const q = (filterText || "").trim().toLowerCase();
+      const filtered = allForms.filter((item) => {
+        if (!q) return true;
+        return `${item.code} ${item.label} ${item.desc} ${item.cat}`.toLowerCase().includes(q);
+      });
+
+      $cmdList.textContent = "";
+      cmdSelectedIndex = 0;
+
+      if (filtered.length === 0) {
+        $cmdEmpty.style.display = "block";
+        return;
+      }
+
+      $cmdEmpty.style.display = "none";
+
+      filtered.forEach((item, idx) => {
+        const a = document.createElement("a");
+        a.href = item.href;
+        a.className = idx === 0 ? "cmd-item selected" : "cmd-item";
+
+        const left = document.createElement("div");
+        left.className = "cmd-item-left";
+
+        const title = document.createElement("span");
+        title.textContent = item.label;
+
+        const sub = document.createElement("span");
+        sub.className = "cmd-item-sub";
+        sub.textContent = item.desc;
+
+        left.appendChild(title);
+        left.appendChild(sub);
+
+        const right = document.createElement("div");
+        right.className = "cmd-item-right";
+
+        const code = document.createElement("span");
+        code.className = "cmd-item-code";
+        code.textContent = item.code;
+
+        right.appendChild(code);
+
+        a.appendChild(left);
+        a.appendChild(right);
+
+        a.addEventListener("mouseenter", () => {
+          Array.from($cmdList.querySelectorAll(".cmd-item")).forEach((el) => el.classList.remove("selected"));
+          a.classList.add("selected");
+          cmdSelectedIndex = idx;
+        });
+
+        a.addEventListener("click", () => {
+          recordRecent(item.href, item.label);
+          sendAuditLog("open_form", item.label);
+        });
+
+        $cmdList.appendChild(a);
+      });
+    }
+
+    function toggleCmd(state) {
+      $cmdModal.classList.toggle("open", state);
+      $cmdModal.setAttribute("aria-hidden", String(!state));
+      if (state) {
+        $cmdInput.value = "";
+        renderCmdList("");
+        setTimeout(() => $cmdInput.focus(), 10);
+      }
+    }
+
+    $openCmd.addEventListener("click", () => toggleCmd(true));
+    $closeCmd.addEventListener("click", () => toggleCmd(false));
+    $cmdModal.addEventListener("click", (e) => {
+      if (e.target === $cmdModal) toggleCmd(false);
+    });
+
+    $cmdInput.addEventListener("input", () => renderCmdList($cmdInput.value));
+
+    $cmdInput.addEventListener("keydown", (e) => {
+      const items = Array.from($cmdList.querySelectorAll(".cmd-item"));
+      if (items.length === 0) return;
+
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        items[cmdSelectedIndex]?.classList.remove("selected");
+        cmdSelectedIndex = (cmdSelectedIndex + 1) % items.length;
+        items[cmdSelectedIndex].classList.add("selected");
+        items[cmdSelectedIndex].scrollIntoView({ block: "nearest" });
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        items[cmdSelectedIndex]?.classList.remove("selected");
+        cmdSelectedIndex = (cmdSelectedIndex - 1 + items.length) % items.length;
+        items[cmdSelectedIndex].classList.add("selected");
+        items[cmdSelectedIndex].scrollIntoView({ block: "nearest" });
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        const target = items[cmdSelectedIndex];
+        if (!target) return;
+        const href = target.getAttribute("href");
+        const label = target.querySelector("span")?.textContent || href;
+        recordRecent(href, label);
+        sendAuditLog("open_form", label);
+        window.location.href = href;
+      }
+    });
+
+    // Protection & keyboard shortcuts
     document.addEventListener("contextmenu", (e) => {
       if (e.target.closest("input, textarea")) return;
       e.preventDefault();
@@ -838,74 +2284,30 @@
 
     document.addEventListener("keydown", (e) => {
       const key = e.key.toLowerCase();
+      if ((e.ctrlKey || e.metaKey) && key === "k") {
+        e.preventDefault();
+        toggleCmd(!$cmdModal.classList.contains("open"));
+        return;
+      }
       if ((e.ctrlKey || e.metaKey) && ["u", "s", "c"].includes(key) && !e.target.closest("input, textarea")) {
         e.preventDefault();
         sendAuditLog("blocked_shortcut", key);
       }
-      if (e.key === "/" && document.activeElement !== $search) {
+      if (e.key === "/" && !e.target.closest("input, textarea") && !$cmdModal.classList.contains("open")) {
         e.preventDefault();
         $search.focus();
-      } else if (e.key === "Escape" && document.activeElement === $search) {
-        $search.value = "";
-        $search.dispatchEvent(new Event("input"));
-        $search.blur();
-      }
-    });
-
-    function updateClock() {
-      const now = new Date();
-      $clock.textContent = now.toLocaleTimeString("ar-SA", {
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit"
-      });
-    }
-    updateClock();
-    setInterval(updateClock, 1000);
-
-    $panel.addEventListener("pointermove", (e) => {
-      const rect = $panel.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width) * 100;
-      const y = ((e.clientY - rect.top) / rect.height) * 100;
-      $panel.style.setProperty("--mouse-x", `${x.toFixed(1)}%`);
-      $panel.style.setProperty("--mouse-y", `${y.toFixed(1)}%`);
-    });
-
-    function updateVisitorCount() {
-      let current = 0;
-      try {
-        current = Math.max(0, Number(localStorage.getItem(VISITORS_KEY) || 0)) + 1;
-        localStorage.setItem(VISITORS_KEY, String(current));
-      } catch {
-        current = 1;
-      }
-      $visitorCount.textContent = current.toLocaleString("ar-SA");
-    }
-
-    function renderRecent() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(RECENT_KEY) || "null");
-        if (saved && saved.href && saved.label) {
-          $recentLink.href = saved.href;
-          $recentLink.textContent = `${saved.label} ❮`;
-          $recentBar.style.display = "flex";
+      } else if (e.key === "Escape") {
+        if ($cmdModal.classList.contains("open")) {
+          toggleCmd(false);
+        } else if (document.activeElement === $search) {
+          $search.value = "";
+          applyFilters();
+          $search.blur();
         }
-      } catch {}
-    }
-
-    $links.forEach((link) => {
-      link.addEventListener("click", () => {
-        const payload = {
-          href: link.getAttribute("href"),
-          label: link.getAttribute("data-label") || link.textContent.trim()
-        };
-        try {
-          localStorage.setItem(RECENT_KEY, JSON.stringify(payload));
-        } catch {}
-        sendAuditLog("open_form", payload.label);
-      });
+      }
     });
 
+    // Stats storage & API
     function getStats() {
       try {
         const parsed = JSON.parse(localStorage.getItem(STATS_KEY) || "{}");
@@ -919,25 +2321,55 @@
       }
     }
 
-    function renderStats() {
+    function bump(el) {
+      el.classList.remove("bump");
+      void el.offsetWidth;
+      el.classList.add("bump");
+      setTimeout(() => el.classList.remove("bump"), 240);
+    }
+
+    function renderStats(changedType) {
       const s = getStats();
+      const total = s.judgment + s.file + s.report;
+      const pct = (v) => (total > 0 ? Math.round((v / total) * 100) : 0);
+
+      const pJ = pct(s.judgment);
+      const pF = pct(s.file);
+      const pR = pct(s.report);
+
       $judgment.textContent = s.judgment;
       $file.textContent = s.file;
       $report.textContent = s.report;
-      $total.textContent = `الإجمالي: ${s.judgment + s.file + s.report}`;
+      $total.textContent = `الإجمالي: ${total}`;
+
+      $pctJudgment.textContent = `${pJ}%`;
+      $pctFile.textContent = `${pF}%`;
+      $pctReport.textContent = `${pR}%`;
+
+      $barJudgment.style.width = `${pJ}%`;
+      $barFile.style.width = `${pF}%`;
+      $barReport.style.width = `${pR}%`;
+
+      if (changedType === "judgment") bump($judgment);
+      if (changedType === "file") bump($file);
+      if (changedType === "report") bump($report);
     }
 
     function incrementStat(type) {
       if (!["judgment", "file", "report"].includes(type)) return;
       const s = getStats();
       s[type] += 1;
-      localStorage.setItem(STATS_KEY, JSON.stringify(s));
-      renderStats();
+      try {
+        localStorage.setItem(STATS_KEY, JSON.stringify(s));
+      } catch {}
+      renderStats(type);
       sendAuditLog("copy_increment", type);
     }
 
     function resetStats() {
-      localStorage.setItem(STATS_KEY, JSON.stringify({ judgment: 0, file: 0, report: 0 }));
+      try {
+        localStorage.setItem(STATS_KEY, JSON.stringify({ judgment: 0, file: 0, report: 0 }));
+      } catch {}
       renderStats();
       showToast("تم تصفير سجل الإحصائيات بنجاح");
       sendAuditLog("stats_reset", "manual");
@@ -946,40 +2378,18 @@
     $resetBtn.addEventListener("click", () => {
       if (!$resetBtn.classList.contains("confirming")) {
         $resetBtn.classList.add("confirming");
-        $resetBtn.textContent = "تأكيد؟";
+        $resetBtn.textContent = "تأكيد التصفير؟";
         clearTimeout(confirmTimer);
         confirmTimer = setTimeout(() => {
           $resetBtn.classList.remove("confirming");
-          $resetBtn.textContent = "تصفير";
+          $resetBtn.textContent = "تصفير السجل";
         }, 3000);
         return;
       }
       clearTimeout(confirmTimer);
       $resetBtn.classList.remove("confirming");
-      $resetBtn.textContent = "تصفير";
+      $resetBtn.textContent = "تصفير السجل";
       resetStats();
-    });
-
-    $search.addEventListener("input", () => {
-      const query = $search.value.trim().toLowerCase();
-      let anyVisible = false;
-
-      $groups.forEach((group) => {
-        const links = Array.from(group.querySelectorAll("a.btn"));
-        let groupVisible = false;
-
-        links.forEach((link) => {
-          const text = link.textContent.toLowerCase();
-          const match = !query || text.includes(query);
-          link.style.display = match ? "flex" : "none";
-          if (match) groupVisible = true;
-        });
-
-        group.style.display = groupVisible ? "block" : "none";
-        if (groupVisible) anyVisible = true;
-      });
-
-      $emptyState.style.display = anyVisible ? "none" : "block";
     });
 
     window.mpStats = {
@@ -992,7 +2402,6 @@
       if (e.key === STATS_KEY) renderStats();
     });
 
-    updateVisitorCount();
     renderRecent();
     renderStats();
     sendAuditLog("portal_open", document.title);
