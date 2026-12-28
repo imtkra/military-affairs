@@ -1,315 +1,136 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="sand">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>إسقاط حكم عسكري</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080a0c">
+<title>إسقاط حكم عسكري | الشرطة العسكرية</title>
 <link rel="icon" type="image/png" href="https://i.postimg.cc/28B0910P/snapedit-1754626983902.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg-dark: #07080c;
-    --gold: #d4af37;
-    --gold-bright: #f3d26b;
-    --gold-soft: rgba(212, 175, 55, 0.16);
-    --border-gold: rgba(212, 175, 55, 0.34);
-    --text-main: #f8f6f0;
-    --text-muted: #b5ad96;
-  }
-
-  * {
-    box-sizing: border-box;
-  }
-
-  body {
-    background:
-      radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.14), transparent 55%),
-      linear-gradient(180deg, #050609 0%, var(--bg-dark) 100%);
-    color: var(--text-main);
-    font-family: "Cairo", Tahoma, Arial, sans-serif;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    margin: 0;
-    padding: 20px;
-    position: relative;
-    overflow-x: hidden;
-    overflow-y: auto;
-  }
-
-  body::before {
-    content: "";
-    position: fixed;
-    top: 11%;
-    left: -4%;
-    width: 75%;
-    height: 100%;
-    background: url(https://i.postimg.cc/sgqktMqH/111.png) no-repeat;
-    background-size: 40%;
-    background-position: left top;
-    opacity: 0.06;
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  body::after {
-    content: "";
-    position: fixed;
-    top: 11%;
-    right: -4%;
-    width: 100%;
-    height: 100%;
-    background: url(https://i.postimg.cc/FKJBwgHW/Chat-GPT-Image-21-2026-08-52-13.png) no-repeat;
-    background-size: 50%;
-    background-position: right top;
-    opacity: 0.06;
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  .container {
-    background: linear-gradient(165deg, rgba(20, 24, 36, 0.96), rgba(11, 13, 20, 0.98));
-    padding: 34px 26px;
-    border-radius: 22px;
-    border: 1px solid var(--border-gold);
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), 0 0 28px rgba(212, 175, 55, 0.08);
-    width: 410px;
-    max-width: 100%;
-    position: relative;
-    z-index: 1;
-    max-height: 92vh;
-    overflow-y: auto;
-    opacity: 0;
-    transform: translateY(18px);
-    animation: fadeIn 0.75s ease forwards;
-  }
-
-  @keyframes fadeIn {
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .badge {
-    display: block;
-    width: fit-content;
-    margin: 0 auto 10px;
-    padding: 4px 12px;
-    border-radius: 999px;
-    background: var(--gold-soft);
-    border: 1px solid var(--border-gold);
-    color: var(--gold-bright);
-    font-size: 12px;
-    font-weight: 700;
-  }
-
-  h2 {
-    color: var(--gold-bright);
-    text-align: center;
-    margin: 0 0 20px;
-    font-size: 24px;
-    font-weight: 800;
-    text-shadow: 0 2px 14px rgba(212, 175, 55, 0.22);
-  }
-
-  label {
-    display: block;
-    margin-top: 14px;
-    font-weight: 700;
-    font-size: 14px;
-    color: #e6eefc;
-    text-align: right;
-  }
-
-  input {
-    width: 100%;
-    margin-top: 6px;
-    padding: 11px 12px;
-    border-radius: 11px;
-    border: 1px solid rgba(212, 175, 55, 0.26);
-    background: #0d1018;
-    color: var(--text-main);
-    font-family: "Cairo", sans-serif;
-    font-size: 14px;
-    text-align: center;
-    outline: none;
-    transition: 0.25s ease;
-  }
-
-  input::placeholder {
-    color: #8b8575;
-  }
-
-  input:focus {
-    border-color: var(--gold-bright);
-    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.16);
-  }
-
-  .btn-banner {
-    width: 100%;
-    background: rgba(212, 175, 55, 0.12);
-    color: var(--gold-bright);
-    border: 1px solid var(--border-gold);
-    padding: 11px;
-    border-radius: 12px;
-    font-family: "Cairo", sans-serif;
-    font-size: 15px;
-    font-weight: 800;
-    cursor: pointer;
-    transition: 0.25s ease;
-    margin-top: 18px;
-  }
-
-  .btn-banner:hover {
-    background: rgba(212, 175, 55, 0.22);
-    transform: translateY(-1px);
-  }
-
-  .btn-msg {
-    width: 100%;
-    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-bright) 100%);
-    color: #090a0f;
-    border: 1px solid rgba(255, 236, 179, 0.45);
-    padding: 12px;
-    border-radius: 12px;
-    font-family: "Cairo", sans-serif;
-    font-size: 15px;
-    font-weight: 800;
-    cursor: pointer;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-    transition: 0.25s ease;
-    margin-top: 10px;
-  }
-
-  .btn-msg:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 24px rgba(212, 175, 55, 0.28);
-    filter: brightness(1.05);
-  }
-
-  .toast {
-    position: fixed;
-    bottom: 24px;
-    left: 50%;
-    transform: translateX(-50%) translateY(20px);
-    background: linear-gradient(135deg, var(--gold), var(--gold-bright));
-    color: #090a0f;
-    padding: 11px 22px;
-    border-radius: 11px;
-    font-size: 14px;
-    font-weight: 800;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
-    opacity: 0;
-    pointer-events: none;
-    transition: all 0.25s ease;
-    z-index: 999;
-  }
-
-  .toast.show {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-  }
-
-  ::-webkit-scrollbar {
-    width: 8px;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: #0c0e15;
-    border-radius: 10px;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: var(--gold);
-    border-radius: 10px;
-  }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("mp_portal_theme_v1")||"sand")}catch{}</script>
+<link rel="stylesheet" href="mp-ui.css">
+<script src="mp-ui.js" defer></script>
 </head>
-<body>
+<body data-page-href="اسقاط.html" data-page-label="إسقاط حكم عسكري">
 
-<div class="container">
-  <div class="badge">الشرطة العسكرية • بوليتو</div>
-  <h2>إسقاط حكم عسكري</h2>
+<div class="shell">
+  <div class="utility-strip">
+    <div class="status-line">
+      <span class="live-pill"><span class="live-dot"></span>غرفة العمليات • متصل</span>
+      <span class="sys-date"><span id="date-hijri">—</span><span class="sys-sep">|</span><span id="date-greg">—</span></span>
+    </div>
+    <div class="theme-switcher" role="group" aria-label="اختيار المظهر">
+      <button type="button" class="theme-btn" data-set-theme="sand"><span class="swatch swatch-sand"></span><span class="t-label">صحراوي</span></button>
+      <button type="button" class="theme-btn" data-set-theme="steel"><span class="swatch swatch-steel"></span><span class="t-label">فولاذي</span></button>
+      <button type="button" class="theme-btn" data-set-theme="olive"><span class="swatch swatch-olive"></span><span class="t-label">زيتي</span></button>
+    </div>
+  </div>
 
-  <label>ايدي القاضي مصدر القرار:</label>
-  <input type="text" id="judgeId" placeholder="مثال : 287728977362288640">
+  <header class="topbar">
+    <span class="tick tr" aria-hidden="true"></span><span class="tick tl" aria-hidden="true"></span>
+    <span class="tick br" aria-hidden="true"></span><span class="tick bl" aria-hidden="true"></span>
+    <div class="topbar-main">
+      <a href="index.html" class="back-btn" aria-label="العودة للرئيسية">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        <span>الرئيسية</span>
+      </a>
+      <div class="crest-sm" aria-hidden="true">
+        <svg viewBox="0 0 120 120" fill="none"><defs><linearGradient id="cg" x1="16" y1="10" x2="104" y2="112" gradientUnits="userSpaceOnUse"><stop offset="0%" class="crest-stop-1"/><stop offset="52%" class="crest-stop-2"/><stop offset="100%" class="crest-stop-3"/></linearGradient></defs><path d="M60 13L92 25.5V59C92 81.5 78 96.5 60 105C42 96.5 28 81.5 28 59V25.5L60 13Z" fill="#0B0E12" stroke="url(#cg)" stroke-width="4"/><path d="M60 32L65.4 43.8L78.4 45.3L68.8 54.1L71.3 66.8L60 60.4L48.7 66.8L51.2 54.1L41.6 45.3L54.6 43.8L60 32Z" fill="url(#cg)"/></svg>
+      </div>
+      <div class="topbar-copy">
+        <div class="kicker"><span class="code-tag">ADM-01</span><span>إدارة القرارات • بوليتو</span></div>
+        <h1>إسقاط حكم عسكري</h1>
+        <p>نسخ بانر وبرقية إسقاط الحكم بصيغتك المعتمدة للدسكورد</p>
+      </div>
+    </div>
+    <div class="topbar-clock">
+      <span class="clock-val" id="live-clock">--:--:--</span>
+      <span class="clock-sub" id="live-greg">----/--/--</span>
+    </div>
+  </header>
 
-  <label>ايدي صاحب أمر إسقاط الحكم:</label>
-  <input type="text" id="orderGiver" placeholder="مثال : 1110595924767555654">
+  <main class="workspace">
+    <section class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title"><span class="dot-accent"></span>بيانات إسقاط الحكم</h2>
+        <span class="panel-tag">DISMISSAL</span>
+      </div>
 
-  <label>ايدي العسكري عليه الحكم:</label>
-  <input type="text" id="soldierId" placeholder="مثال : 1277226689528856631">
+      <form id="mp-form" class="form-grid" onsubmit="return false;">
+        <div class="field full">
+          <label for="judgeId">ايدي القاضي مصدر القرار</label>
+          <input type="text" id="judgeId" placeholder="مثال : 287728977362288640">
+        </div>
+        <div class="field full">
+          <label for="orderGiver">ايدي صاحب أمر إسقاط الحكم</label>
+          <input type="text" id="orderGiver" placeholder="مثال : 1110595924767555654">
+        </div>
+        <div class="field full">
+          <label for="soldierId">ايدي العسكري عليه الحكم</label>
+          <input type="text" id="soldierId" placeholder="مثال : 1277226689528856631">
+        </div>
+        <div class="field full">
+          <label for="judgment">الحكم</label>
+          <input type="text" id="judgment" placeholder="مثال : غرامة 200 ألف">
+        </div>
+        <div class="field full">
+          <label for="judgmentLink">رابط الحكم</label>
+          <input type="text" id="judgmentLink" placeholder="ضع هنا رابط الحكم">
+        </div>
+      </form>
 
-  <label>الحكم:</label>
-  <input type="text" id="judgment" placeholder="مثال : غرامة 200 ألف">
+      <div class="btn-row">
+        <button type="button" class="btn btn-secondary" id="banner-btn">📜 نسخ البانر</button>
+        <button type="button" class="btn btn-primary grow" id="copy-btn">📋 نسخ البرقية</button>
+        <button type="button" class="btn btn-danger" id="reset-btn">مسح الحقول</button>
+      </div>
+    </section>
 
-  <label>رابط الحكم:</label>
-  <input type="text" id="judgmentLink" placeholder="ضع هنا رابط الحكم">
+    <aside class="panel preview-col">
+      <div class="panel-head">
+        <h2 class="panel-title"><span class="dot-accent"></span>معاينة البرقية</h2>
+        <span class="panel-tag">DISCORD</span>
+      </div>
+      <div class="preview-box"><pre class="preview-text" id="preview"></pre></div>
+      <div class="preview-meta">
+        <span>مطابق لقالب الدسكورد المعتمد</span>
+        <span class="mono" id="char-count">0 حرف</span>
+      </div>
+      <div class="mini-stats" aria-label="إحصائيات البوابة">
+        <div class="mini-stat"><span>تحويل لحكم</span><strong id="stat-j">0</strong></div>
+        <div class="mini-stat"><span>نسخ الملف</span><strong id="stat-f">0</strong></div>
+        <div class="mini-stat"><span>نسخ التقرير</span><strong id="stat-r">0</strong></div>
+        <div class="mini-stat"><span>الإجمالي</span><strong id="stat-total">0</strong></div>
+      </div>
+    </aside>
+  </main>
 
-  <button type="button" class="btn-banner" onclick="copyBanner()">📜 نسخ البانر</button>
-  <button type="button" class="btn-msg" onclick="generateMessage()">📋 نسخ البرقية</button>
+  <footer class="footer">
+    <span><strong>الشرطة العسكرية</strong> © 2026 — قطاع إدارة الشيرف بمقاطعة بوليتو</span>
+    <div class="footer-hints"><span>نسخ سريع <kbd>Ctrl+Enter</kbd></span></div>
+  </footer>
 </div>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-let toastTimer;
+document.addEventListener("DOMContentLoaded", () => {
+  const BANNER_URL = "https://cdn.discordapp.com/attachments/1432435129430708275/1537567898653171783/d27cec1580b2b89b.gif";
+  const form = document.getElementById("mp-form");
+  const preview = document.getElementById("preview");
+  const countEl = document.getElementById("char-count");
+  const { copyWithFeedback, showToast } = window.mpUI;
 
-function showToast(msg) {
-  const t = document.getElementById("toast");
-  t.textContent = msg;
-  t.className = "toast show";
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => {
-    t.className = "toast";
-  }, 2200);
-}
+  function buildMsg() {
+    const judge = document.getElementById("judgeId").value || "xxxxxxxxxxxxxxxxxxx";
+    const orderGiver = document.getElementById("orderGiver").value || "xxxxxxxxxxxxxxxxxxx";
+    const soldier = document.getElementById("soldierId").value || "xxxxxxxxxxxxxxxxxxx";
+    const judgment = document.getElementById("judgment").value || "غير محدد";
+    const link = document.getElementById("judgmentLink").value || "—";
 
-function copyText(text, successMsg) {
-  const fallback = () => {
-    const ta = document.createElement("textarea");
-    ta.value = text;
-    ta.style.position = "fixed";
-    ta.style.top = "-9999px";
-    ta.style.left = "-9999px";
-    document.body.appendChild(ta);
-    ta.focus();
-    ta.select();
-    try {
-      document.execCommand("copy");
-      showToast(successMsg);
-    } catch {
-      showToast("تعذر النسخ، حاول مرة أخرى");
-    }
-    document.body.removeChild(ta);
-  };
-
-  if (navigator.clipboard && window.isSecureContext) {
-    navigator.clipboard.writeText(text).then(
-      () => showToast(successMsg),
-      () => fallback()
-    );
-  } else {
-    fallback();
-  }
-}
-
-function copyBanner() {
-  copyText(
-    "https://cdn.discordapp.com/attachments/1432435129430708275/1537567898653171783/d27cec1580b2b89b.gif",
-    "تم نسخ البانر ✅"
-  );
-}
-
-function generateMessage() {
-  const judge = document.getElementById("judgeId").value || "xxxxxxxxxxxxxxxxxxx";
-  const orderGiver = document.getElementById("orderGiver").value || "xxxxxxxxxxxxxxxxxxx";
-  const soldier = document.getElementById("soldierId").value || "xxxxxxxxxxxxxxxxxxx";
-  const judgment = document.getElementById("judgment").value || "غير محدد";
-  const link = document.getElementById("judgmentLink").value || "—";
-
-  const msg = `**﷽**
+    return `**﷽**
 
 **بعد مراجعة الانظمه والقوانين فقد امرنا بما هو ات **
 
@@ -344,10 +165,35 @@ ${link}
 <@&1071933294473662505> 
 
 <@697432773639536661>`;
+  }
 
-  copyText(msg, "تم نسخ البرقية ✅");
-}
+  function refresh() {
+    const txt = buildMsg();
+    preview.textContent = txt;
+    countEl.textContent = `${txt.length} حرف`;
+    return txt;
+  }
+
+  form.addEventListener("input", refresh);
+  document.getElementById("banner-btn").addEventListener("click", () => {
+    copyWithFeedback(BANNER_URL, "تم نسخ البانر ✅", null, "بانر إسقاط حكم");
+  });
+  document.getElementById("copy-btn").addEventListener("click", () => {
+    copyWithFeedback(refresh(), "تم نسخ البرقية ✅", null, "إسقاط حكم عسكري");
+  });
+  document.getElementById("reset-btn").addEventListener("click", () => {
+    form.reset();
+    refresh();
+    showToast("تم مسح الحقول");
+  });
+  document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+      e.preventDefault();
+      copyWithFeedback(refresh(), "تم نسخ البرقية ✅", null, "إسقاط حكم عسكري");
+    }
+  });
+  refresh();
+});
 </script>
-
 </body>
 </html>
