@@ -180,7 +180,6 @@ body {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* Utility strip */
 .utility-strip {
   display: flex;
   align-items: center;
@@ -273,7 +272,6 @@ body {
 .swatch-slate { background: #94a3b8; }
 .swatch-midnight { background: #6388d8; }
 
-/* Page Header */
 .topbar {
   position: relative;
   padding: 18px 24px;
@@ -405,7 +403,6 @@ body {
 
 .topbar-clock .clock-sub { font-family: var(--font-mono); font-size: 10px; color: var(--ink-muted); direction: ltr; }
 
-/* Workspace Grid */
 .workspace {
   display: grid;
   grid-template-columns: minmax(0, 1.18fr) minmax(330px, 0.82fr);
@@ -454,7 +451,6 @@ body {
   direction: ltr;
 }
 
-/* Notice & Parser boxes */
 .notice-banner {
   display: none;
   align-items: center;
@@ -483,7 +479,6 @@ body {
 
 .parser-box label { font-size: 12px; font-weight: 700; color: var(--accent-bright); }
 
-/* Forms */
 .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
 .field.full { grid-column: 1 / -1; }
@@ -546,7 +541,6 @@ select option { background: #11151a; color: #f3f5f8; }
 
 .section-divider::after { content: ""; flex: 1; height: 1px; background: linear-gradient(270deg, var(--line-strong), transparent); }
 
-/* Buttons */
 .btn-row { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
 
 .btn {
@@ -587,7 +581,6 @@ select option { background: #11151a; color: #f3f5f8; }
 .btn-danger:hover { color: var(--ink); border-color: rgba(248, 113, 113, 0.5); background: rgba(248, 113, 113, 0.12); }
 .btn-danger.confirming { background: var(--danger); border-color: var(--danger); color: #0b0e12; }
 
-/* Preview column */
 .preview-col { position: sticky; top: 16px; }
 
 .preview-box {
@@ -619,13 +612,11 @@ select option { background: #11151a; color: #f3f5f8; }
 .preview-meta .mono { font-family: var(--font-mono); direction: ltr; }
 .sub-head { font-size: 12px; font-weight: 700; color: var(--accent-bright); margin-top: 2px; }
 
-/* Mini stats strip */
 .mini-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
 .mini-stat { padding: 8px 6px; border-radius: 10px; background: rgba(255, 255, 255, 0.025); border: 1px solid var(--line); text-align: center; }
 .mini-stat span { display: block; font-size: 9.5px; color: var(--ink-muted); white-space: nowrap; }
 .mini-stat strong { font-family: var(--font-mono); font-size: 15px; font-weight: 700; color: var(--accent-bright); font-variant-numeric: tabular-nums; }
 
-/* Footer */
 .footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 6px 0; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--ink-muted); }
 .footer strong { color: var(--accent-bright); font-weight: 600; }
 .footer-hints { display: flex; align-items: center; gap: 10px; }
@@ -641,7 +632,6 @@ select option { background: #11151a; color: #f3f5f8; }
   direction: ltr;
 }
 
-/* Toast */
 .toast {
   position: fixed;
   bottom: 22px;
