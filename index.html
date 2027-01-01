@@ -69,6 +69,63 @@
     --crest-bot: #4b5d3b;
   }
 
+  [data-theme="mono"] {
+    --bg: #070708;
+    --panel: rgba(16, 16, 18, 0.86);
+    --panel-solid: #111113;
+    --card: rgba(21, 21, 24, 0.78);
+    --card-hover: rgba(29, 29, 33, 0.96);
+    --accent: #d4d4d8;
+    --accent-bright: #fafafa;
+    --accent-soft: rgba(212, 212, 216, 0.11);
+    --accent-border: rgba(212, 212, 216, 0.34);
+    --accent-glow: rgba(212, 212, 216, 0.16);
+    --accent-ink: #09090b;
+    --ambient-1: rgba(212, 212, 216, 0.09);
+    --ambient-2: rgba(82, 82, 91, 0.12);
+    --crest-top: #ffffff;
+    --crest-mid: #d4d4d8;
+    --crest-bot: #52525b;
+  }
+
+  [data-theme="slate"] {
+    --bg: #080a0d;
+    --panel: rgba(15, 19, 24, 0.86);
+    --panel-solid: #11151b;
+    --card: rgba(20, 25, 32, 0.78);
+    --card-hover: rgba(27, 34, 43, 0.96);
+    --accent: #94a3b8;
+    --accent-bright: #e2e8f0;
+    --accent-soft: rgba(148, 163, 184, 0.12);
+    --accent-border: rgba(148, 163, 184, 0.35);
+    --accent-glow: rgba(148, 163, 184, 0.17);
+    --accent-ink: #0b1117;
+    --ambient-1: rgba(148, 163, 184, 0.11);
+    --ambient-2: rgba(51, 65, 85, 0.14);
+    --crest-top: #f1f5f9;
+    --crest-mid: #94a3b8;
+    --crest-bot: #475569;
+  }
+
+  [data-theme="midnight"] {
+    --bg: #060913;
+    --panel: rgba(12, 17, 30, 0.86);
+    --panel-solid: #0e1424;
+    --card: rgba(16, 23, 39, 0.78);
+    --card-hover: rgba(23, 32, 54, 0.96);
+    --accent: #5b82f6;
+    --accent-bright: #aec8ff;
+    --accent-soft: rgba(91, 130, 246, 0.12);
+    --accent-border: rgba(91, 130, 246, 0.38);
+    --accent-glow: rgba(91, 130, 246, 0.19);
+    --accent-ink: #060c1a;
+    --ambient-1: rgba(91, 130, 246, 0.13);
+    --ambient-2: rgba(30, 58, 138, 0.15);
+    --crest-top: #dbeafe;
+    --crest-mid: #5b82f6;
+    --crest-bot: #1e3a8a;
+  }
+
   :root {
     --ink: #f3f5f8;
     --ink-soft: #a0aab8;
@@ -245,6 +302,9 @@
   .swatch-sand { background: #c9b88f; }
   .swatch-steel { background: #6ea4d8; }
   .swatch-olive { background: #9bb583; }
+  .swatch-mono { background: #e4e4e7; }
+  .swatch-slate { background: #94a3b8; }
+  .swatch-midnight { background: #5b82f6; }
 
   /* Top Command Deck (Hero + Telemetry) */
   .command-deck {
@@ -1551,6 +1611,18 @@
         <span class="swatch swatch-olive"></span>
         <span class="t-label">زيتي</span>
       </button>
+      <button type="button" class="theme-btn" data-set-theme="mono" title="مونوكروم">
+        <span class="swatch swatch-mono"></span>
+        <span class="t-label">مونوكروم</span>
+      </button>
+      <button type="button" class="theme-btn" data-set-theme="slate" title="فضي">
+        <span class="swatch swatch-slate"></span>
+        <span class="t-label">فضي</span>
+      </button>
+      <button type="button" class="theme-btn" data-set-theme="midnight" title="كحلي">
+        <span class="swatch swatch-midnight"></span>
+        <span class="t-label">كحلي</span>
+      </button>
     </div>
   </div>
 
@@ -2007,9 +2079,16 @@
     }
 
     // Theme switcher
-    const themeColors = { sand: "#080a0c", steel: "#06090f", olive: "#080a08" };
+    const themeColors = {
+      sand: "#080a0c",
+      steel: "#06090f",
+      olive: "#080a08",
+      mono: "#070708",
+      slate: "#080a0d",
+      midnight: "#060913"
+    };
     function applyTheme(theme) {
-      const valid = ["sand", "steel", "olive"].includes(theme) ? theme : "sand";
+      const valid = ["sand", "steel", "olive", "mono", "slate", "midnight"].includes(theme) ? theme : "sand";
       $html.setAttribute("data-theme", valid);
       $themeBtns.forEach((btn) => {
         btn.classList.toggle("active", btn.getAttribute("data-set-theme") === valid);
